@@ -7,9 +7,9 @@
   // Theme toggle (not stored anywhere)
   var tb = document.getElementById('theme');
   if (tb) tb.addEventListener('click', function () {
-    var light = root.getAttribute('data-theme') === 'light';
-    if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
-    tb.setAttribute('aria-pressed', String(!light));
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
+    tb.setAttribute('aria-pressed', String(!dark));
   });
 
   // Reveal on scroll
