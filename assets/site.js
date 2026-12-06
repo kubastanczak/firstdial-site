@@ -143,7 +143,7 @@
 /* Sample request form. With a Web3Forms access key it sends straight to our inbox; without one, or if sending fails,
    it writes the answers into an email in the visitor's own email app. */
 (function () {
-  var KEY = '';
+  var KEY = '1db6ab9e-0094-4ff6-892d-78953c690be8';
   var f = document.getElementById('brief'); if (!f) return;
   var err = document.getElementById('brief-err'), ok = document.getElementById('brief-ok'), how = document.getElementById('brief-how');
   var btn = f.querySelector('button[type=submit]');
