@@ -46,16 +46,30 @@
       <p>Every account is checked by a person before it reaches you. If we cannot find two separate sources, the account does not go on the list.</p>
       <p>To start, we need three things: <strong>the client,</strong> <strong>their target customer profile with countries,</strong> and <strong>the job titles</strong> you call. Everything else is optional.</p>
     </div>
-    <div class="contact-card">
-      <h2>Start with one campaign.</h2>
-      <p>Email us the client and who they sell to. We will tell you plainly whether we think RQLs will help, and if they will, your first 3 sample RQLs are free. One sample per agency.</p>
-      <a class="email" href="mailto:contact@firstdial.co.uk?subject=First%20Dial%3A%20a%20campaign%20to%20look%20at">contact@firstdial.co.uk</a>
-      <a class="btn" href="mailto:contact@firstdial.co.uk?subject=First%20Dial%3A%20a%20campaign%20to%20look%20at">Email us</a>
-      <ol class="steps">
-        <li>You send the client, the profile and the job titles.</li>
-        <li>We agree the brief on a short call, including the signals to look for. They are chosen around what your client sells.</li>
-        <li>Your first drop arrives with a handover call.</li>
-      </ol>
+    <div class="contact-card" id="sample">
+      <h2>Get 3 sample RQLs free.</h2>
+      <p>Tell us about one live campaign. We will say plainly whether RQLs will help, and if they will, we research 3 sample accounts for it. One sample per agency.</p>
+      <form class="brief" id="brief" novalidate>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Agency<input name="agency" autocomplete="organization" required></label>
+        <label>What does your client sell?<textarea name="sells" rows="2" required placeholder="One or two sentences is enough."></textarea></label>
+        <label>Who do they sell to?<textarea name="profile" rows="2" required placeholder="Industry, company size and countries."></textarea></label>
+        <label>Job titles your callers ask for<input name="titles" required placeholder="For example: Head of People, Payroll Manager"></label>
+        <details>
+          <summary>Optional, but it helps</summary>
+          <label>Signals you already have in mind<textarea name="signals" rows="2" placeholder="Anything that makes an account worth ringing now."></textarea></label>
+          <label>Accounts or sectors to leave out<textarea name="exclude" rows="2"></textarea></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+          <label>Anything else<textarea name="notes" rows="2"></textarea></label>
+        </details>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-err" id="brief-err" role="alert" hidden>Please fill in the six boxes above the optional section.</p>
+        <button class="btn" type="submit">Send my request</button>
+        <p class="form-ok" id="brief-ok" role="status" hidden>Thank you. Your request has reached us and we will reply by email.</p>
+        <p class="form-note"><span id="brief-how">This opens a ready-written email in your email app. Press send there and it reaches us straight away.</span> We use your details only to reply to you. See the <a href="/privacy.html">privacy notice</a>.</p>
+      </form>
+      <p class="form-alt">Prefer to write your own? <a href="mailto:contact@firstdial.co.uk?subject=First%20Dial%3A%20a%20campaign%20to%20look%20at">contact@firstdial.co.uk</a></p>
     </div>
   </div>
 </section></main>

@@ -139,3 +139,36 @@
     });
   }
 })();
+
+/* Sample request form. With a Web3Forms access key it sends straight to our inbox; without one, or if sending fails,
+   it writes the answers into an email in the visitor's own email app. */
+(function () {
+  var KEY = '';
+  var f = document.getElementById('brief'); if (!f) return;
+  var err = document.getElementById('brief-err'), ok = document.getElementById('brief-ok'), how = document.getElementById('brief-how');
+  var btn = f.querySelector('button[type=submit]');
+  var rows = [['name', 'Name'], ['email', 'Work email'], ['agency', 'Agency'], ['sells', 'What the client sells'], ['profile', 'Who they sell to'], ['titles', 'Job titles to call'], ['signals', 'Signals in mind'], ['exclude', 'Leave out'], ['phone', 'Phone'], ['notes', 'Anything else']];
+  if (KEY && how) how.textContent = 'Press send and your request reaches us straight away.';
+  var viaEmailApp = function (subject, lines) {
+    window.location.href = 'mailto:contact@firstdial.co.uk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  };
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    f.classList.add('tried');
+    if (!f.checkValidity()) { err.textContent = 'Please fill in the six boxes above the optional section.'; err.hidden = false; var bad = f.querySelector(':invalid'); if (bad) bad.focus(); return; }
+    err.hidden = true;
+    var subject = 'Sample request: ' + f.elements.agency.value.trim();
+    var lines = ['Request for 3 sample RQLs', ''], data = { access_key: KEY, subject: subject, botcheck: f.elements.botcheck.checked };
+    rows.forEach(function (r) { var v = (f.elements[r[0]].value || '').trim(); if (v) { lines.push(r[1] + ': ' + v); data[r[1]] = v; } });
+    data.email = f.elements.email.value.trim();
+    if (!KEY) { viaEmailApp(subject, lines); return; }
+    btn.disabled = true; btn.textContent = 'Sending';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (r.status !== 200) throw new Error('not sent'); f.reset(); f.classList.remove('tried'); ok.hidden = false; btn.textContent = 'Sent'; })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Send my request';
+        err.textContent = 'That did not send. We have opened it in your email app instead, or you can write to contact@firstdial.co.uk.'; err.hidden = false;
+        viaEmailApp(subject, lines);
+      });
+  });
+})();

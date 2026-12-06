@@ -494,3 +494,21 @@ main > section:last-child { border-bottom: 0; }
 
 .founding + .founding { margin-top: 0.8rem; }
 .founding a { color: inherit; font-weight: 650; }
+
+/* Sample request form */
+.brief { display: grid; gap: 0.95rem; }
+.brief label { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.brief input, .brief textarea { font: inherit; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.65rem 0.8rem; width: 100%; resize: vertical; }
+.brief input::placeholder, .brief textarea::placeholder { color: var(--muted); opacity: 0.75; }
+.brief input:focus-visible, .brief textarea:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; border-color: var(--signal); }
+.brief.tried input:invalid, .brief.tried textarea:invalid { border-color: #b3402f; }
+.brief details { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.brief summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--signal); }
+.brief details[open] summary { margin-bottom: 0.95rem; }
+.brief details label + label { margin-top: 0.95rem; }
+.brief .btn { justify-self: start; cursor: pointer; font: inherit; font-weight: 650; }
+.contact-card .form-note, .contact-card .form-alt, .contact-card .form-err { font-size: 0.85rem; margin: 0; }
+.contact-card .form-err { color: #b3402f; font-weight: 600; }
+.contact-card .form-alt { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.brief .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-card .form-ok { font-size: 0.95rem; margin: 0; color: var(--signal); font-weight: 650; }
