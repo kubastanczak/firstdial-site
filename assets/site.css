@@ -467,3 +467,8 @@ main > section:last-child { border-bottom: 0; }
 .funnel li:nth-child(4) { transition-delay: 0.45s; }
 .funnel li:nth-child(5) { transition-delay: 0.6s; }
 .funnel li.last { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); font-family: var(--display); font-weight: 500; font-size: 1.05rem; box-shadow: 0 20px 50px -20px color-mix(in srgb, var(--signal) 70%, transparent); }
+
+/* One signal, three angles */
+.angles p { margin: 0 0 0.8rem; }
+.angles b { display: block; font-size: 0.78rem; font-weight: 650; color: var(--signal); margin-bottom: 0.2rem; }
+.angles q { display: block; border-left: 2px solid var(--signal); padding-left: 0.75rem; font-size: 0.93rem; line-height: 1.45; }
