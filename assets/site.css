@@ -491,3 +491,6 @@ main > section:last-child { border-bottom: 0; }
 .nums b { color: var(--signal); }
 
 .site-footer svg.avatar { width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; border: 1px solid var(--line); flex: none; display: block; }
+
+.founding + .founding { margin-top: 0.8rem; }
+.founding a { color: inherit; font-weight: 650; }
