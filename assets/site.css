@@ -436,3 +436,13 @@ main > section:last-child { border-bottom: 0; }
 .tabs + .rule { font-size: clamp(0.95rem, 1.7vw, 1.15rem); }
 .founding b { color: var(--text); }
 .founding b::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--signal); margin-right: 0.55em; }
+
+/* Value propositions */
+.props { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 1000px) { .props { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .props { grid-template-columns: 1fr; } }
+.prop { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem 1.4rem 1.6rem; transition: border-color 0.2s ease, transform 0.2s ease; }
+.prop:hover { border-color: color-mix(in srgb, var(--signal) 55%, var(--line)); transform: translateY(-3px); }
+.prop em { font-family: var(--display); font-style: normal; font-size: 0.85rem; color: var(--signal); display: block; margin-bottom: 1.4rem; }
+.prop h3 { font-size: 1.08rem; }
+.prop p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin: 0.7rem 0 0; }
