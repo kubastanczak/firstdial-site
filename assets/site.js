@@ -30,7 +30,7 @@
   } else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05, rootMargin: '0px 0px 12% 0px' });
     items.forEach(function (el) { io.observe(el); });
   }
 
@@ -103,40 +103,58 @@
   // Signal field behind the hero: a grid of accounts, a few of which light up
   var cv = document.getElementById('field');
   if (cv && cv.getContext) {
-    var ctx = cv.getContext('2d'), W, H, dpr, pts = [], pulses = [], gap = 34, raf;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr, pts = [], pulses = [], gap = 34, raf = 0, seen = true, dotC, sigC;
+    var bg = document.createElement('canvas'), bctx = bg.getContext('2d');
     var col = function (n) { return getComputedStyle(root).getPropertyValue(n).trim(); };
+    // The dot grid never changes, so it is painted once and reused for every frame.
+    var paint = function () {
+      dotC = col('--text'); sigC = col('--signal');
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.clearRect(0, 0, W, H);
+      bctx.fillStyle = dotC; bctx.globalAlpha = 0.09; bctx.beginPath();
+      for (var i = 0; i < pts.length; i++) { bctx.moveTo(pts[i][0] + 1.2, pts[i][1]); bctx.arc(pts[i][0], pts[i][1], 1.2, 0, 6.3); }
+      bctx.fill();
+    };
     var size = function () {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+      var w = cv.clientWidth, h = cv.clientHeight;
+      if (w === W && Math.abs(h - H) < 120) return false;
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      W = w; H = h; cv.width = bg.width = W * dpr; cv.height = bg.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); pts = [];
       for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) pts.push([x, y]);
+      paint(); return true;
     };
     var draw = function (t) {
       ctx.clearRect(0, 0, W, H);
-      var dot = col('--text'), sig = col('--signal');
-      ctx.fillStyle = dot; ctx.globalAlpha = 0.09;
-      for (var i = 0; i < pts.length; i++) { ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 1.2, 0, 6.3); ctx.fill(); }
+      ctx.globalAlpha = 1; ctx.drawImage(bg, 0, 0, W, H);
       for (var j = pulses.length - 1; j >= 0; j--) {
         var p = pulses[j], a = (t - p.t) / 2600;
         if (a > 1) { pulses.splice(j, 1); continue; }
-        ctx.globalAlpha = (1 - a) * 0.9; ctx.fillStyle = sig;
+        ctx.globalAlpha = (1 - a) * 0.9; ctx.fillStyle = sigC;
         ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.3); ctx.fill();
-        ctx.globalAlpha = (1 - a) * 0.35; ctx.strokeStyle = sig; ctx.lineWidth = 1;
+        ctx.globalAlpha = (1 - a) * 0.35; ctx.strokeStyle = sigC; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(p.x, p.y, 4 + a * 26, 0, 6.3); ctx.stroke();
       }
       ctx.globalAlpha = 1;
     };
     var spawn = function (t) { var q = pts[(Math.random() * pts.length) | 0]; if (q) pulses.push({ x: q[0], y: q[1], t: t }); };
-    var last = 0;
-    var loop = function (t) { if (t - last > 420) { spawn(t); last = t; } draw(t); raf = requestAnimationFrame(loop); };
-    size();
-    window.addEventListener('resize', function () { size(); if (calm) still(); });
+    var last = 0, drawn = 0;
+    // About 30 frames a second is plenty for slow pulses, and it halves the work.
+    var loop = function (t) {
+      raf = requestAnimationFrame(loop);
+      if (t - drawn < 30) return; drawn = t;
+      if (t - last > 420) { spawn(t); last = t; }
+      draw(t);
+    };
     var still = function () { pulses = []; for (var k = 0; k < 9; k++) { spawn(0); pulses[k].t = -700 - k * 120; } draw(0); };
-    if (calm) still(); else raf = requestAnimationFrame(loop);
-    document.addEventListener('visibilitychange', function () {
-      if (calm) return;
-      if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(loop);
-    });
+    var start = function () { if (!raf && !calm && seen && !document.hidden) raf = requestAnimationFrame(loop); };
+    var stop = function () { cancelAnimationFrame(raf); raf = 0; };
+    size();
+    window.addEventListener('resize', function () { if (size() && calm) still(); });
+    if (tb) tb.addEventListener('click', function () { setTimeout(function () { paint(); if (calm) still(); }, 30); });
+    if (calm) still(); else start();
+    // Stop drawing when the hero is off screen or the tab is hidden.
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) start(); else stop(); }).observe(cv);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
   }
 })();
 
