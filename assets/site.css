@@ -481,3 +481,5 @@ main > section:last-child { border-bottom: 0; }
 .prop.wide em { margin: 0.2rem 0 0; }
 .prop.wide p { max-width: 86ch; }
 .guarantee + .guarantee { margin-top: 0.8rem; }
+
+.lede strong { color: var(--text); font-weight: 650; }
