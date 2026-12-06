@@ -476,3 +476,8 @@ main > section:last-child { border-bottom: 0; }
 .angles q { display: block; border-left: 2px solid var(--signal); padding-left: 0.75rem; font-size: 0.93rem; line-height: 1.45; }
 
 .site-footer img { border: 1px solid var(--line); }
+
+.prop.wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.6rem; align-items: start; border-color: color-mix(in srgb, var(--signal) 45%, var(--line)); }
+.prop.wide em { margin: 0.2rem 0 0; }
+.prop.wide p { max-width: 86ch; }
+.guarantee + .guarantee { margin-top: 0.8rem; }
