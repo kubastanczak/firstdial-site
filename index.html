@@ -38,38 +38,113 @@
 </header>
 <main id="main">
 
-<section class="hero home">
+<section class="hero v3">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
-      <p class="eyebrow">For outsourced SDR agencies</p>
-      <h1>The accounts your callers should <span class="signal">ring&nbsp;first.</span></h1>
-      <p class="lede">Tell me the client and who they sell to. Each month I send 30 companies with a checked reason to call them now, and the person to ask for.</p>
+    <div class="hero-copy">
+      <p class="eyebrow">Research Qualified Leads for SDR agencies</p>
+      <h1>Don&rsquo;t wait for qualified leads to <span class="signal">come&nbsp;to&nbsp;you.</span></h1>
+      <p class="lede">First Dial finds the accounts worth ringing now. 30 a month for each client campaign, each with a checked reason to call and a named person to ask for.</p>
       <div class="cta">
-        <a class="btn" href="/contact.html">Get in touch</a>
+        <a class="btn" href="/contact.html">Start with one campaign</a>
         <a class="btn ghost" href="/how-it-works.html">How it works</a>
       </div>
     </div>
 
-    <article class="rql" aria-label="Sample account">
-      <div class="rql-bar"><span>What your caller sees</span><span class="tag">Sample</span></div>
-      <div class="rql-top"><div><h3>Example Logistics Ltd</h3></div></div>
+    <article class="rql build" id="build" aria-label="Sample account">
+      <div class="rql-bar"><span><i class="live"></i>What your caller sees</span><span class="tag">Sample</span></div>
+      <div class="rql-top"><div><h3>Example Logistics Ltd</h3><p>Logistics &middot; United Kingdom</p></div><span class="grade"><b id="score">0</b> of 5 tests</span></div>
       <dl>
-        <div class="row"><dt>Why now</dt><dd>Bought a regional carrier, and is hiring planners.<span class="src">2 public sources &middot; Nov 2026</span></dd></div>
-        <div class="row"><dt>Ask for</dt><dd><strong>Sam Example</strong>, Operations Director</dd></div>
-        <div class="row"><dt>Say</dt><dd><q class="opener">The reason for my call is the carrier you&rsquo;ve just bought, and the planner roles you&rsquo;re hiring for.</q></dd></div>
+        <div class="row step"><dt>Why now</dt><dd>Bought a regional carrier.<span class="src">Public link &middot; 18 Nov 2026</span></dd><i class="tick"></i></div>
+        <div class="row step"><dt>Proof</dt><dd>Hiring planners for manual scheduling.<span class="src">Second public link &middot; 25 Nov 2026</span></dd><i class="tick"></i></div>
+        <div class="row step"><dt>Ask for</dt><dd><strong>Sam Example</strong>, Operations Director</dd><i class="tick"></i></div>
+        <div class="row step"><dt>Say</dt><dd><q class="opener">The reason for my call is the carrier you&rsquo;ve just bought, and the planner roles you&rsquo;re hiring for.</q></dd><i class="tick"></i></div>
       </dl>
       <p class="rql-foot">An invented example to show the format.</p>
     </article>
   </div>
 </section>
 
-<section class="next">
+<section class="band reveal">
   <div class="wrap">
-    <div class="links">
-      <a class="link-card" href="/how-it-works.html"><h2>How it works</h2><p>The five tests every account passes, and what arrives each week.</p><span>Read more</span></a>
-      <a class="link-card" href="/pricing.html"><h2>Pricing</h2><p>From &pound;375 for a trial batch. Priced per campaign, not per lead.</p><span>See prices</span></a>
-      <a class="link-card" href="/contact.html"><h2>Contact</h2><p>One person, from brief to handover. Email Jakub.</p><span>Get in touch</span></a>
+    <ul class="nums" aria-label="What every campaign gets each month">
+      <li><b data-count="30">30</b><span>accounts a month, per campaign</span></li>
+      <li><b data-count="5">5</b><span>tests every account must pass</span></li>
+      <li><b data-count="2">2</b><span>public sources behind each one</span></li>
+      <li><b data-count="3">3</b><span>named people at most, never padded</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How an account qualifies</p>
+      <h2>Five tests. Fail one and it never reaches your callers.</h2>
     </div>
+    <div class="tabs reveal" id="tabs">
+      <div class="tablist" role="tablist" aria-label="The five tests">
+        <button role="tab" aria-selected="true" id="t1" aria-controls="tp"><em>01</em><span><b>Fit</b><small>It matches the profile we agreed.</small></span></button>
+        <button role="tab" aria-selected="false" id="t2" aria-controls="tp" tabindex="-1"><em>02</em><span><b>Trigger</b><small>Something changed there, with a date and a link.</small></span></button>
+        <button role="tab" aria-selected="false" id="t3" aria-controls="tp" tabindex="-1"><em>03</em><span><b>Evidence</b><small>A second source shows they have the problem.</small></span></button>
+        <button role="tab" aria-selected="false" id="t4" aria-controls="tp" tabindex="-1"><em>04</em><span><b>Person</b><small>A named owner of the problem, checked in role.</small></span></button>
+        <button role="tab" aria-selected="false" id="t5" aria-controls="tp" tabindex="-1"><em>05</em><span><b>Opener</b><small>One sentence your caller can say aloud.</small></span></button>
+      </div>
+      <div class="stage" role="tabpanel" id="tp" aria-labelledby="t1">
+        <div class="stage-card" data-active="1">
+          <div class="s-row" data-t="1"><span class="k">Company</span><div><strong>Example Logistics Ltd</strong><div class="chips"><i>Logistics</i><i>200 to 500 staff</i><i>United Kingdom</i></div></div></div>
+          <div class="s-row" data-t="2"><span class="k">Trigger</span><div>Acquired a regional carrier.<span class="src">Public link &middot; 18 Nov 2026</span></div></div>
+          <div class="s-row" data-t="3"><span class="k">Evidence</span><div>Three adverts for planners describing manual scheduling.<span class="src">Second public link &middot; 25 Nov 2026</span></div></div>
+          <div class="s-row" data-t="4"><span class="k">Person</span><div><strong>Sam Example</strong>, Operations Director<span class="src">In role, checked 4 Dec 2026</span></div></div>
+          <div class="s-row" data-t="5"><span class="k">Opener</span><div><q class="opener">The reason for my call is the carrier you&rsquo;ve just bought, and the planner roles you&rsquo;re hiring for.</q></div></div>
+        </div>
+        <p class="stage-note">Sample account, invented to show the format.</p>
+      </div>
+    </div>
+    <p class="rule reveal">No source link, <span>no signal.</span> No two signals, <span>no RQL.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What a month looks like</p>
+      <h2>A fresh drop every week, handed over on a call.</h2>
+      <p>Each drop is one file, laid out for upload to your data tool. You add phone numbers and emails in the tools you already use.</p>
+    </div>
+    <ol class="track reveal" id="track">
+      <li><b>Brief</b><span>You send the client, the profile and the job titles.</span></li>
+      <li><b>Drop 1</b><span>7 or 8 accounts and a 20-minute handover call.</span></li>
+      <li><b>Drop 2</b><span>7 or 8 more accounts and a handover call.</span></li>
+      <li><b>Drop 3</b><span>7 or 8 more accounts and a handover call.</span></li>
+      <li><b>Drop 4</b><span>The month reaches 30 accounts.</span></li>
+    </ol>
+    <p class="more reveal"><a href="/how-it-works.html">See everything that is included, and what is not</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Priced per campaign. No price per lead.</h2>
+    </div>
+    <div class="mini reveal">
+      <a href="/pricing.html"><span>Trial batch</span><b>&pound;375</b><small>15 accounts, one-off</small></a>
+      <a href="/pricing.html" class="rec"><span>Monthly</span><b>&pound;750</b><small>30 accounts a month</small></a>
+      <a href="/pricing.html"><span>Quarterly</span><b>&pound;675</b><small>a month, 3-month minimum</small></a>
+    </div>
+    <p class="more reveal"><a href="/pricing.html">See full pricing and the founding rate</a></p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <h2>Give your callers a reason to ring.</h2>
+    <p>Email me the client and who they sell to. I will tell you plainly whether I think it will help.</p>
+    <div class="cta"><a class="btn" href="/contact.html">Start with one campaign</a></div>
   </div>
 </section>
 
@@ -90,11 +165,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script>
-(function(){var b=document.getElementById('theme'),r=document.documentElement;
-b.addEventListener('click',function(){var l=r.getAttribute('data-theme')==='light';
-if(l){r.removeAttribute('data-theme')}else{r.setAttribute('data-theme','light')}
-b.setAttribute('aria-pressed',String(!l));});})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

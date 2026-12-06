@@ -1,0 +1,130 @@
+/* First Dial. Small, dependency-free enhancements. No storage, no network calls. */
+(function () {
+  var root = document.documentElement;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+
+  // Theme toggle (not stored anywhere)
+  var tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', function () {
+    var light = root.getAttribute('data-theme') === 'light';
+    if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+    tb.setAttribute('aria-pressed', String(!light));
+  });
+
+  // Reveal on scroll
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (calm || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // Count-up for the specification numbers
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  if (!calm && nums.length && 'IntersectionObserver' in window) {
+    var no = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        no.unobserve(e.target);
+        var end = +e.target.getAttribute('data-count'), t0 = null;
+        (function step(t) {
+          if (!t0) t0 = t;
+          var p = Math.min(1, (t - t0) / 900);
+          e.target.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { n.textContent = '0'; no.observe(n); });
+  }
+
+  // Hero card: the account passes its tests one by one
+  var build = document.getElementById('build');
+  if (build) {
+    var steps = [].slice.call(build.querySelectorAll('.step')), score = document.getElementById('score');
+    if (calm) { steps.forEach(function (s) { s.classList.add('on'); }); score.textContent = '5'; build.classList.add('done'); }
+    else {
+      score.textContent = '1';
+      steps.forEach(function (s, i) {
+        setTimeout(function () {
+          s.classList.add('on'); score.textContent = String(i + 2);
+          if (i === steps.length - 1) build.classList.add('done');
+        }, 700 + i * 650);
+      });
+    }
+  }
+
+  // Tabs for the five tests, advancing on their own until someone takes over
+  var tabs = document.getElementById('tabs');
+  if (tabs) {
+    var btns = [].slice.call(tabs.querySelectorAll('[role=tab]')), card = tabs.querySelector('.stage-card'), panel = document.getElementById('tp');
+    var cur = 0, timer = null, seen = false;
+    var pick = function (i, focus) {
+      cur = (i + btns.length) % btns.length;
+      btns.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === cur)); b.tabIndex = j === cur ? 0 : -1; });
+      card.setAttribute('data-active', String(cur + 1));
+      panel.setAttribute('aria-labelledby', btns[cur].id);
+      if (focus) btns[cur].focus();
+    };
+    var stop = function () { clearInterval(timer); timer = null; tabs.classList.remove('auto'); };
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { stop(); pick(i); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); stop(); pick(cur + 1, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); pick(cur - 1, true); }
+      });
+    });
+    if (!calm && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting && !seen) {
+          seen = true; tabs.classList.add('auto');
+          timer = setInterval(function () { pick(cur + 1); }, 3200);
+        }
+      }, { threshold: 0.4 }).observe(tabs);
+      tabs.addEventListener('pointerenter', stop);
+    }
+  }
+
+  // Signal field behind the hero: a grid of accounts, a few of which light up
+  var cv = document.getElementById('field');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), W, H, dpr, pts = [], pulses = [], gap = 34, raf;
+    var col = function (n) { return getComputedStyle(root).getPropertyValue(n).trim(); };
+    var size = function () {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); pts = [];
+      for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) pts.push([x, y]);
+    };
+    var draw = function (t) {
+      ctx.clearRect(0, 0, W, H);
+      var dot = col('--text'), sig = col('--signal');
+      ctx.fillStyle = dot; ctx.globalAlpha = 0.09;
+      for (var i = 0; i < pts.length; i++) { ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 1.2, 0, 6.3); ctx.fill(); }
+      for (var j = pulses.length - 1; j >= 0; j--) {
+        var p = pulses[j], a = (t - p.t) / 2600;
+        if (a > 1) { pulses.splice(j, 1); continue; }
+        ctx.globalAlpha = (1 - a) * 0.9; ctx.fillStyle = sig;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.3); ctx.fill();
+        ctx.globalAlpha = (1 - a) * 0.35; ctx.strokeStyle = sig; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4 + a * 26, 0, 6.3); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    };
+    var spawn = function (t) { var q = pts[(Math.random() * pts.length) | 0]; if (q) pulses.push({ x: q[0], y: q[1], t: t }); };
+    var last = 0;
+    var loop = function (t) { if (t - last > 420) { spawn(t); last = t; } draw(t); raf = requestAnimationFrame(loop); };
+    size();
+    window.addEventListener('resize', function () { size(); if (calm) still(); });
+    var still = function () { pulses = []; for (var k = 0; k < 9; k++) { spawn(0); pulses[k].t = -700 - k * 120; } draw(0); };
+    if (calm) still(); else raf = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', function () {
+      if (calm) return;
+      if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(loop);
+    });
+  }
+})();
