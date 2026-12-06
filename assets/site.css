@@ -489,3 +489,5 @@ main > section:last-child { border-bottom: 0; }
 .vid figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.9rem; }
 
 .nums b { color: var(--signal); }
+
+.site-footer svg.avatar { width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; border: 1px solid var(--line); flex: none; display: block; }
