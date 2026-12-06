@@ -273,3 +273,23 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; border-bottom: 1px solid var(--
 .prose p strong { color: var(--text); }
 .prose ul { padding-left: 1.2rem; }
 .prose .updated { font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2.5rem; }
+
+/* Simple home page and sub-pages */
+h1.page { font-size: clamp(1.8rem, 4.2vw, 2.9rem); }
+.hero.home { padding: clamp(3.5rem, 9vw, 7rem) 0; }
+.hero.home .rql { font-size: 1rem; }
+.hero.home .rql .row { grid-template-columns: 4.6rem minmax(0, 1fr); padding: 1rem 1.1rem; }
+.next { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 800px) { .links { grid-template-columns: 1fr; } }
+.link-card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.6rem 1.5rem; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+.link-card:hover { border-color: var(--signal); transform: translateY(-2px); }
+.link-card h2 { font-size: 1.25rem; }
+.link-card p { color: var(--muted); margin: 0.7rem 0 1.4rem; flex: 1; }
+.link-card span { color: var(--signal); font-weight: 650; }
+.link-card span::after { content: " \2192"; }
+.cta-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.cta-strip .cta { margin-top: 0; }
+.cta-strip h2 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); }
+main > section:last-child { border-bottom: 0; }
+.site-footer { border-top: 1px solid var(--line); }
