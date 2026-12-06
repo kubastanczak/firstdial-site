@@ -483,3 +483,7 @@ main > section:last-child { border-bottom: 0; }
 .guarantee + .guarantee { margin-top: 0.8rem; }
 
 .lede strong { color: var(--text); font-weight: 650; }
+
+.vid { margin: 0; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 1.1rem; border: 1px solid var(--line); background: #e6e0d3; box-shadow: 0 40px 80px -40px var(--shade); }
+.vid figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.9rem; }

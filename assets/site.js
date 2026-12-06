@@ -12,6 +12,17 @@
     tb.setAttribute('aria-pressed', String(!dark));
   });
 
+  // Explainer video: plays only while on screen, never for reduced motion
+  var vid = document.getElementById('explainer');
+  if (vid && !calm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+        else vid.pause();
+      });
+    }, { threshold: 0.5 }).observe(vid);
+  }
+
   // Reveal on scroll
   var items = [].slice.call(document.querySelectorAll('.reveal'));
   if (calm || !('IntersectionObserver' in window)) {
