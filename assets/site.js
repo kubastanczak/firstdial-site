@@ -45,14 +45,14 @@
   // Hero card: the account passes its tests one by one
   var build = document.getElementById('build');
   if (build) {
-    var steps = [].slice.call(build.querySelectorAll('.step')), score = document.getElementById('score');
-    if (calm) { steps.forEach(function (s) { s.classList.add('on'); }); score.textContent = '5'; build.classList.add('done'); }
+    var steps = [].slice.call(build.querySelectorAll('.row.step')), why = build.querySelector('.why'), score = document.getElementById('score');
+    if (calm) { steps.forEach(function (s) { s.classList.add('on'); }); if (why) why.classList.add('on'); score.textContent = '5'; build.classList.add('done'); }
     else {
       score.textContent = '1';
       steps.forEach(function (s, i) {
         setTimeout(function () {
           s.classList.add('on'); score.textContent = String(i + 2);
-          if (i === steps.length - 1) build.classList.add('done');
+          if (i === steps.length - 1) { build.classList.add('done'); if (why) setTimeout(function () { why.classList.add('on'); }, 500); }
         }, 700 + i * 650);
       });
     }

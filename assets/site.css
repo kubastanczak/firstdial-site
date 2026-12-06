@@ -394,3 +394,9 @@ main > section:last-child { border-bottom: 0; }
 .hero.v3 .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
 .hero.v3 h1 { font-size: clamp(2.05rem, 4.3vw, 3.1rem); line-height: 1.14; }
 @media (max-width: 900px) { .hero.v3 .wrap { grid-template-columns: 1fr; } }
+.why { margin: 0; padding: 0.95rem 1.1rem 1rem; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--signal) 9%, transparent); }
+.why b { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+.why p { margin: 0.35rem 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--text); }
+.js .rql.build .why.step { opacity: 0; transform: translateY(6px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .rql.build .why.step.on { opacity: 1; transform: none; }
+.whyline { display: block; margin-top: 0.55rem; font-size: 0.86rem; color: var(--muted); }
