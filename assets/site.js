@@ -62,6 +62,7 @@
       score.textContent = '1';
       steps.forEach(function (s, i) {
         setTimeout(function () {
+          if (build.picked) return;
           s.classList.add('on'); score.textContent = String(i + 2);
           if (i === steps.length - 1) { build.classList.add('done'); if (why) setTimeout(function () { why.classList.add('on'); }, 500); }
         }, 700 + i * 650);
@@ -69,11 +70,44 @@
     }
   }
 
+  // Hero card: three invented samples, swapped by the buttons above the card. Nothing plays on its own.
+  var picks = build ? [].slice.call(build.querySelectorAll('.pick button')) : [];
+  if (picks.length) {
+    var src = function (a, b) { return '<span class="src">' + a + ' &middot; ' + b + '</span>'; };
+    var samples = [null, {
+      co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
+      trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', '30 Nov 2026'),
+      ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', '2 Dec 2026'),
+      ppl: '<strong>Alex Sample</strong>, Chief Information Security Officer, then the Head of IT',
+      open: 'I&rsquo;m calling because you&rsquo;ve just taken over security there and you&rsquo;re hiring analysts to build out-of-hours cover from nothing, and that cover is what we provide from the first day.',
+      why: 'The signal was picked for this campaign, which sells round-the-clock security monitoring. The line joins what has changed for the prospect, a first security chief, to the gap their own advert admits. The prospect hears why you are calling them, and why now, before any pitch.'
+    }, {
+      co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
+      trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', '26 Nov 2026'),
+      ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', '1 Dec 2026'),
+      ppl: '<strong>Jo Placeholder</strong>, Head of Compliance, then the Chief Operating Officer',
+      open: 'I&rsquo;m calling because you were authorised last week and the role you&rsquo;re advertising says customer checks are still done by hand, and automating those checks is what we do.',
+      why: 'The signal was picked for this campaign, which sells software that automates customer identity and money-laundering checks. The line joins what has changed for the prospect, a new authorisation, to the manual work their own advert describes. The prospect hears why you are calling them, and why now, before any pitch.'
+    }];
+    var el = function (id) { return document.getElementById(id); };
+    var keys = ['co', 'sec', 'trig', 'ev', 'ppl', 'open', 'why'];
+    samples[0] = {}; keys.forEach(function (k) { samples[0][k] = el('s-' + k).innerHTML; });
+    picks.forEach(function (b, n) {
+      b.addEventListener('click', function () {
+        build.picked = true;
+        picks.forEach(function (o, m) { o.setAttribute('aria-pressed', m === n ? 'true' : 'false'); });
+        keys.forEach(function (k) { el('s-' + k).innerHTML = samples[n][k]; });
+        [].forEach.call(build.querySelectorAll('.step'), function (s) { s.classList.add('on'); });
+        el('score').textContent = '5'; build.classList.add('done');
+      });
+    });
+  }
+
   // Tabs for the five tests, advancing on their own until someone takes over
   var tabs = document.getElementById('tabs');
   if (tabs) {
     var btns = [].slice.call(tabs.querySelectorAll('[role=tab]')), card = tabs.querySelector('.stage-card'), panel = document.getElementById('tp');
-    var cur = 0, timer = null, seen = false;
+    var cur = 0, timer = null;
     var pick = function (i, focus) {
       cur = (i + btns.length) % btns.length;
       btns.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === cur)); b.tabIndex = j === cur ? 0 : -1; });
@@ -90,13 +124,16 @@
       });
     });
     if (!calm && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting && !seen) {
-          seen = true; tabs.classList.add('auto');
-          timer = setInterval(function () { pick(cur + 1); }, 3200);
-        }
-      }, { threshold: 0.4 }).observe(tabs);
-      tabs.addEventListener('pointerenter', stop);
+      // Advance only while the tabs are on screen, and never again once someone has taken over.
+      var taken = false, tio = new IntersectionObserver(function (es) {
+        if (taken) return;
+        if (es[0].isIntersecting && !timer) { tabs.classList.add('auto'); timer = setInterval(function () { pick(cur + 1); }, 3200); }
+        else if (!es[0].isIntersecting && timer) stop();
+      }, { threshold: 0.4 });
+      tio.observe(tabs);
+      var take = function () { taken = true; tio.disconnect(); stop(); };
+      tabs.addEventListener('pointerenter', take);
+      btns.forEach(function (b) { b.addEventListener('click', take); b.addEventListener('keydown', take); });
     }
   }
 
@@ -137,24 +174,26 @@
       ctx.globalAlpha = 1;
     };
     var spawn = function (t) { var q = pts[(Math.random() * pts.length) | 0]; if (q) pulses.push({ x: q[0], y: q[1], t: t }); };
-    var last = 0, drawn = 0;
-    // About 30 frames a second is plenty for slow pulses, and it halves the work.
-    var loop = function (t) {
-      raf = requestAnimationFrame(loop);
-      if (t - drawn < 30) return; drawn = t;
-      if (t - last > 1500) { spawn(t); last = t; }
-      draw(t);
-    };
-    var still = function () { pulses = []; for (var k = 0; k < 9; k++) { spawn(0); pulses[k].t = -1200 - k * 220; } draw(0); };
-    var start = function () { if (!raf && !calm && seen && !document.hidden) raf = requestAnimationFrame(loop); };
-    var stop = function () { cancelAnimationFrame(raf); raf = 0; };
-    size();
-    window.addEventListener('resize', function () { if (size() && calm) still(); });
-    if (tb) tb.addEventListener('click', function () { setTimeout(function () { paint(); if (calm) still(); }, 30); });
-    if (calm) still(); else start();
-    // Stop drawing when the hero is off screen or the tab is hidden.
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) start(); else stop(); }).observe(cv);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    // The canvas is drawn once and left alone. In calm mode it also shows a few fixed pulses.
+    var still = function () { pulses = []; if (calm) for (var k = 0; k < 9; k++) { spawn(0); pulses[k].t = -1200 - k * 220; } draw(0); };
+    size(); still();
+    window.addEventListener('resize', function () { if (size()) still(); });
+    if (tb) tb.addEventListener('click', function () { setTimeout(function () { paint(); still(); }, 30); });
+    // Moving pulses are three small elements animated by the browser's compositor (transform and opacity only),
+    // so nothing is redrawn on the main thread. Each one hops to a new dot when its cycle restarts.
+    if (!calm) {
+      var hero = cv.parentNode, dots = [];
+      var hop = function (d) { var q = pts[(Math.random() * pts.length) | 0]; if (q) d.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)'; };
+      for (var n = 0; n < 3; n++) {
+        var d = document.createElement('i'); d.className = 'pulse'; d.setAttribute('aria-hidden', 'true');
+        d.style.animationDelay = (n * 1.5) + 's'; hop(d);
+        d.addEventListener('animationiteration', function () { hop(this); });
+        hero.insertBefore(d, cv.nextSibling); dots.push(d);
+      }
+      var run = function (on) { hero.classList.toggle('paused', !on); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(seen && !document.hidden); }).observe(cv);
+      document.addEventListener('visibilitychange', function () { run(seen && !document.hidden); });
+    }
   }
 })();
 

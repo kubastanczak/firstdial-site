@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,14 +54,14 @@
 
     <article class="rql build" id="build" aria-label="Sample account">
       <div class="rql-bar"><span><i class="live"></i>What your team sees</span><span class="tag">Sample</span></div>
-      <div class="rql-top"><div><h3>Example Software Ltd</h3><p>B2B software &middot; United Kingdom</p></div><span class="grade"><b id="score">0</b> of 5 tests</span></div>
+      <div class="rql-top"><div><h3 id="s-co">Example Software Ltd</h3><p id="s-sec">B2B software &middot; United Kingdom</p></div><span class="grade"><b id="score">0</b> of 5 tests</span></div>
       <dl>
-        <div class="row step"><dt>Trigger</dt><dd>Announced its first office in Germany.<span class="src">Public link &middot; 24 Nov 2026</span></dd><i class="tick"></i></div>
-        <div class="row step"><dt>Evidence</dt><dd>Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.<span class="src">Second public link &middot; 27 Nov 2026</span></dd><i class="tick"></i></div>
-        <div class="row step"><dt>People</dt><dd><strong>Sam Example</strong>, Head of People Operations</dd><i class="tick"></i></div>
-        <div class="row step"><dt>Opener</dt><dd><q class="opener">I&rsquo;m calling because you&rsquo;re hiring your first eight people in Germany while payroll is still run in-house from the UK, and that is exactly the problem we solve.</q></dd><i class="tick"></i></div>
+        <div class="row step"><dt>Trigger</dt><dd id="s-trig">Announced its first office in Germany.<span class="src">Public link &middot; 24 Nov 2026</span></dd><i class="tick"></i></div>
+        <div class="row step"><dt>Evidence</dt><dd id="s-ev">Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.<span class="src">Second public link &middot; 27 Nov 2026</span></dd><i class="tick"></i></div>
+        <div class="row step"><dt>People</dt><dd id="s-ppl"><strong>Sam Example</strong>, Head of People Operations</dd><i class="tick"></i></div>
+        <div class="row step"><dt>Opener</dt><dd><q class="opener" id="s-open">I&rsquo;m calling because you&rsquo;re hiring your first eight people in Germany while payroll is still run in-house from the UK, and that is exactly the problem we solve.</q></dd><i class="tick"></i></div>
       </dl>
-      <div class="why step"><b>Why this line</b><p>The signal was picked for this campaign, which sells payroll for overseas staff. The line joins what has changed for the prospect, a first office abroad, to the problem that product solves. The prospect hears why you are calling them, and why now, before any pitch.</p></div>
+      <div class="why step"><b>Why this line</b><p id="s-why">The signal was picked for this campaign, which sells payroll for overseas staff. The line joins what has changed for the prospect, a first office abroad, to the problem that product solves. The prospect hears why you are calling them, and why now, before any pitch.</p></div>
       <p class="rql-foot">An invented example to show the format.</p>
     </article>
   </div>
@@ -244,6 +244,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/site.js?v=8" defer></script>
 </body>
 </html>
