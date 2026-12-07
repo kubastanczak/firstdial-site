@@ -204,7 +204,7 @@
   var f = document.getElementById('brief'); if (!f) return;
   var err = document.getElementById('brief-err'), ok = document.getElementById('brief-ok'), how = document.getElementById('brief-how');
   var btn = f.querySelector('button[type=submit]');
-  var rows = [['name', 'Name'], ['email', 'Work email'], ['agency', 'Company'], ['sells', 'What is being sold'], ['profile', 'Who it is sold to'], ['titles', 'Job titles to call'], ['signals', 'Signals in mind'], ['exclude', 'Leave out'], ['phone', 'Phone'], ['notes', 'Anything else']];
+  var rows = [['name', 'Name'], ['email', 'Work email'], ['agency', 'Company'], ['sells', 'What is being sold'], ['profile', 'Who it is sold to'], ['titles', 'Job titles to call'], ['signals', 'Signals in mind'], ['fresh', 'Signal freshness'], ['exclude', 'Leave out'], ['phone', 'Phone'], ['notes', 'Anything else']];
   if (KEY && how) how.textContent = 'Press send and your request reaches us straight away.';
   var viaEmailApp = function (subject, lines) {
     window.location.href = 'mailto:contact@firstdial.co.uk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
