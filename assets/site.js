@@ -85,7 +85,7 @@
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
       trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', '26 Nov 2026'),
       ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', '1 Dec 2026'),
-      ppl: '<strong>Jo Placeholder</strong>, Head of Compliance, then the Chief Operating Officer',
+      ppl: '<strong>Jo Sample</strong>, Head of Compliance, then the Chief Operating Officer',
       open: 'I&rsquo;m calling because you were authorised last week and the role you&rsquo;re advertising says customer checks are still done by hand, and automating those checks is what we do.',
       why: 'The signal was picked for this campaign, which sells software that automates customer identity and money-laundering checks. The line joins what has changed for the prospect, a new authorisation, to the manual work their own advert describes. The prospect hears why you are calling them, and why now, before any pitch.'
     }];
