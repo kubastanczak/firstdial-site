@@ -127,12 +127,12 @@
       ctx.clearRect(0, 0, W, H);
       ctx.globalAlpha = 1; ctx.drawImage(bg, 0, 0, W, H);
       for (var j = pulses.length - 1; j >= 0; j--) {
-        var p = pulses[j], a = (t - p.t) / 2600;
+        var p = pulses[j], a = (t - p.t) / 4600;
         if (a > 1) { pulses.splice(j, 1); continue; }
-        ctx.globalAlpha = (1 - a) * 0.9; ctx.fillStyle = sigC;
+        ctx.globalAlpha = (1 - a) * 0.5; ctx.fillStyle = sigC;
         ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.3); ctx.fill();
-        ctx.globalAlpha = (1 - a) * 0.35; ctx.strokeStyle = sigC; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 4 + a * 26, 0, 6.3); ctx.stroke();
+        ctx.globalAlpha = (1 - a) * 0.18; ctx.strokeStyle = sigC; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4 + a * 16, 0, 6.3); ctx.stroke();
       }
       ctx.globalAlpha = 1;
     };
@@ -142,10 +142,10 @@
     var loop = function (t) {
       raf = requestAnimationFrame(loop);
       if (t - drawn < 30) return; drawn = t;
-      if (t - last > 420) { spawn(t); last = t; }
+      if (t - last > 1500) { spawn(t); last = t; }
       draw(t);
     };
-    var still = function () { pulses = []; for (var k = 0; k < 9; k++) { spawn(0); pulses[k].t = -700 - k * 120; } draw(0); };
+    var still = function () { pulses = []; for (var k = 0; k < 9; k++) { spawn(0); pulses[k].t = -1200 - k * 220; } draw(0); };
     var start = function () { if (!raf && !calm && seen && !document.hidden) raf = requestAnimationFrame(loop); };
     var stop = function () { cancelAnimationFrame(raf); raf = 0; };
     size();
