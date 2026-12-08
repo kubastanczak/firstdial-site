@@ -84,25 +84,25 @@
       trig: 'Announced its first office in Germany.' + src('Public link', 6),
       ev: 'Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.' + src('Second public link', 3),
       roles: [
-        ['Head of People Operations', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because you&rsquo;re hiring your first eight people in Germany while payroll is still run in-house from the UK, and we take German payroll off teams at exactly that point.'],
-        ['Chief Financial Officer', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because a first office in Germany means a second set of payroll rules, and yours is still run in-house from the UK.'],
-        ['Payroll Manager', 'No public name. Find in your tool: &ldquo;Example Software payroll manager&rdquo;', 'I&rsquo;m calling because eight hires in Germany means German tax and social security filings landing on your desk, and we take those off your hands.']
+        ['Head of People Operations', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because you&rsquo;ve just opened in Berlin and you&rsquo;re advertising for a payroll administrator to pay your first eight hires there, and we run German payroll for UK companies so that job never lands on your team.'],
+        ['Chief Financial Officer', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because the Berlin office puts you under German payroll rules for the first time and you&rsquo;re about to add a salaried role to handle them, and that role is the cost we take away.'],
+        ['Payroll Manager', 'No public name. Find in your tool: &ldquo;Example Software payroll manager&rdquo;', 'I&rsquo;m calling because eight Berlin hires means German tax and social security filings on your desk from their first payday, and we file those for UK payroll teams so you don&rsquo;t have to learn a second system.']
       ]
     }, {
       co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
       trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', 6),
       ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', 3),
       roles: [
-        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because you&rsquo;ve just taken over security there and you&rsquo;re hiring analysts to build out-of-hours cover from nothing, and that cover is what we provide from the first day.'],
-        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', 'I&rsquo;m calling because the firm is hiring analysts for out-of-hours cover it does not have today, and until they start those alerts land on your team, which is the gap we cover.']
+        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because you&rsquo;ve just taken over security there and your analyst advert says there is no out-of-hours cover today, and we can watch your nights and weekends while you are still hiring.'],
+        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', 'I&rsquo;m calling because your new security chief is hiring analysts for out-of-hours cover that does not exist yet, and until they start the night-time alerts land on your team, which is the gap we cover.']
       ]
     }, {
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
       trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', 6),
       ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', 3),
       roles: [
-        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because you&rsquo;ve just been authorised and the role you&rsquo;re advertising says customer checks are still done by hand, and automating those checks is what we do.'],
-        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because you&rsquo;ve just been authorised and customer checks are still done by hand, and we take that cost out before customer numbers grow.']
+        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because your authorisation has just come through and you&rsquo;re hiring analysts to check customers by hand, and we automate those checks so your team only sees the cases that need a person.'],
+        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because you&rsquo;ve just been authorised and you&rsquo;re adding headcount to check customers by hand, and that cost climbs with every customer you sign, which is the cost we take out.']
       ]
     }];
     var el = function (id) { return document.getElementById(id); };
