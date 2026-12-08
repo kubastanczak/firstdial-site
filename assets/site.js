@@ -135,19 +135,18 @@
     });
   }
 
-  // Pricing calculator: the visitor's own three numbers, worked out on the page
-  var cn = document.getElementById('c-n'), ch = document.getElementById('c-h'), cc = document.getElementById('c-c');
-  if (cn && ch && cc) {
+  // Pricing calculator: the visitor's own two numbers for one campaign, worked out on the page
+  var ch = document.getElementById('c-h'), cc = document.getElementById('c-c');
+  if (ch && cc) {
     var work = function () {
-      var n = parseFloat(cn.value), h = parseFloat(ch.value), c = parseFloat(cc.value), own = document.getElementById('c-own'), note = document.getElementById('c-note');
-      var ours = document.getElementById('c-ours');
-      if (!(n > 0) || !(h > 0) || !(c > 0)) { own.innerHTML = '&pound;&hellip;'; note.textContent = 'Type your three numbers to see it.'; if (ours) ours.hidden = true; return; }
+      var h = parseFloat(ch.value), c = parseFloat(cc.value), own = document.getElementById('c-own'), note = document.getElementById('c-note'), ours = document.getElementById('c-ours');
+      if (!(h > 0) || !(c > 0)) { own.innerHTML = '&pound;&hellip;'; note.textContent = 'Type your two numbers to see it.'; if (ours) ours.hidden = true; return; }
       if (ours) ours.hidden = false;
-      var hrs = Math.round(n * h * 52 / 12), t = Math.round(n * h * c * 52 / 12);
+      var hrs = Math.round(h * 52 / 12), t = Math.round(h * c * 52 / 12);
       own.textContent = '\u00a3' + t.toLocaleString('en-GB');
       note.textContent = 'About ' + hrs.toLocaleString('en-GB') + ' hours a month spent researching instead of dialling.';
     };
-    [cn, ch, cc].forEach(function (e) { e.addEventListener('input', work); });
+    [ch, cc].forEach(function (e) { e.addEventListener('input', work); });
     work();
   }
 
