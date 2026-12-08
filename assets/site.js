@@ -217,6 +217,8 @@
     var subject = 'Sample request: ' + f.elements.agency.value.trim();
     var lines = ['Request for 3 sample RQLs', ''], data = { access_key: KEY, subject: subject, botcheck: f.elements.botcheck.checked };
     rows.forEach(function (r) { var v = (f.elements[r[0]].value || '').trim(); if (v) { lines.push(r[1] + ': ' + v); data[r[1]] = v; } });
+    var tools = [].slice.call(f.querySelectorAll('input[name=tool]:checked')).map(function (c) { return c.value; }).join(', ');
+    if (tools) { lines.push('Data tools: ' + tools); data['Data tools'] = tools; }
     data.email = f.elements.email.value.trim();
     if (!KEY) { viaEmailApp(subject, lines); return; }
     btn.disabled = true; btn.textContent = 'Sending';
