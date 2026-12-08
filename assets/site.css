@@ -680,3 +680,14 @@ html:not(.js) .roles button { cursor: default; }
 .an-key b { color: var(--text); margin-right: 0.4rem; }
 @media (max-width: 760px) { .anatomy-grid { grid-template-columns: 1fr; } }
 .calc-out p[hidden] { display: none; }
+
+/* Calculator: even columns and rows */
+.calc { align-items: stretch; grid-template-columns: 1fr 1fr; }
+.calc-in { display: flex; flex-direction: column; }
+.calc label { flex: 1; min-height: 3.6rem; }
+.calc label:last-child { border-bottom: 1px solid var(--line); }
+.calc input { width: 7.5rem; flex: none; }
+.calc-out { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; align-content: stretch; align-items: stretch; }
+.calc-out p { justify-content: center; padding: 1.2rem 1.3rem; }
+@media (max-width: 480px) { .calc-out { grid-auto-flow: row; } .calc label { flex-wrap: nowrap; } .calc input { width: 6rem; } }
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
