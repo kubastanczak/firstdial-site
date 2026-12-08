@@ -282,6 +282,90 @@
    it writes the answers into an email in the visitor's own email app. */
 (function () {
   var KEY = '1db6ab9e-0094-4ff6-892d-78953c690be8';
+  // Game: find the qualified company. Invented companies. Nothing is stored or sent.
+  var gField = document.getElementById('g-field');
+  if (gField) {
+    var gSectors = ['Hotels', 'Logistics', 'Furniture', 'Publishing', 'Foods', 'Energy', 'Travel', 'Retail', 'Biotech', 'Games', 'Insurance', 'Packaging', 'Telecoms', 'Education', 'Design', 'Freight'];
+    var gPlaces = ['Leeds', 'Bristol', 'Glasgow', 'Cardiff', 'Manchester', 'Belfast', 'Reading', 'Norwich'];
+    var gFails = [
+      ['Company', 'Twelve staff, all in one UK office. Too small for what you sell.'],
+      ['Company', 'Every employee is in the UK. No overseas staff to pay.'],
+      ['Company', 'Already uses a payroll provider for its overseas staff, signed last year.'],
+      ['Company', 'In administration since the autumn. Not hiring anyone.'],
+      ['Trigger', 'Nothing has changed here in six months.'],
+      ['Trigger', 'Opened an office abroad, but that was 11 weeks ago. The moment has passed.'],
+      ['Trigger', 'Raised funding last week. So every other caller is ringing them too, and it says nothing about payroll.'],
+      ['Trigger', 'A rumour of expansion on a forum. No date and no source you could quote.'],
+      ['Evidence', 'One news article says they are hiring abroad. Their careers page shows no such roles.'],
+      ['Evidence', 'The overseas job advert was taken down three weeks ago.'],
+      ['Evidence', 'They did open abroad, but nothing shows who runs payroll or whether it is a problem.'],
+      ['People', 'The Head of People on your list left four months ago.'],
+      ['People', 'No one holds a people, finance or payroll role you could ask for.'],
+      ['People', 'Right name, but the job title on your list is two years out of date.'],
+      ['Openers', 'A real change and a real person, but nothing ties it to payroll. You would have nothing to say.'],
+      ['Openers', 'The only angle is "congratulations on the news". That is not a reason to take a call.']
+    ];
+    var gWins = [
+      ['Example Software Ltd', 'B2B software, 120 staff', 'Announced its first office in Germany, 6 days ago.', 'Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.', 'Head of People Operations', 'I&rsquo;m calling because you&rsquo;ve just opened in Berlin and you&rsquo;re advertising for a payroll administrator to pay your first eight hires there, and we run German payroll for UK companies so that job never lands on your team.', 'They are about to hire someone to run German payroll. Call before that hire is made and you are the alternative. Call after and the decision is taken.'],
+      ['Example Robotics Ltd', 'Robotics, 240 staff', 'Announced a new engineering site in Poland, 4 days ago.', 'An advert for a finance assistant in Krak&oacute;w lists &ldquo;preparing monthly payroll in spreadsheets&rdquo;.', 'Finance Director', 'I&rsquo;m calling because you&rsquo;re opening in Krak&oacute;w and the finance role you&rsquo;re advertising there includes running payroll in spreadsheets, and we run Polish payroll for UK companies so that work never starts.', 'Polish payroll is about to be run by hand in spreadsheets. This is the week the problem starts, so it is the week they will listen.'],
+      ['Example Media Ltd', 'Media, 310 staff', 'Bought a 40-person studio in Dublin, 9 days ago.', 'An advert for a people coordinator says the role will &ldquo;move the Dublin team onto group payroll&rdquo;.', 'Head of People', 'I&rsquo;m calling because you&rsquo;ve just taken on 40 people in Dublin and you&rsquo;re hiring someone to move them onto group payroll, and we run Irish payroll for UK companies so that move is done for you.', 'Forty people have to be paid under Irish rules from their next payday. The work is already on someone&rsquo;s desk.']
+    ];
+    var gWhy = {
+      Company: 'Why it matters: a company that does not fit will not buy, whatever has changed there.',
+      Trigger: 'Why it matters: without a recent change there is no reason to call this week instead of any other.',
+      Evidence: 'Why it matters: one source can be wrong. A second one shows the problem is real.',
+      People: 'Why it matters: a reason to call is only useful if it reaches the person who owns the problem.',
+      Openers: 'Why it matters: if the change does not tie to what you sell, the call has no first line.'
+    };
+    var gN = 96, gMax = 10, gSecs = 60;
+    var gCard = document.getElementById('g-card'), gEnd = document.getElementById('g-end'), gDials = document.getElementById('g-dials'), gTime = document.getElementById('g-time'), gHint = document.getElementById('g-hint');
+    var gLeft, gT, gTimer, gOver, gWinAt, gOrder, gUsed;
+    var gShuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+    var gFinish = function (won) {
+      gOver = true; clearInterval(gTimer); gField.classList.add('over');
+      [].forEach.call(gField.children, function (b, n) { if (gWinAt.indexOf(n) > -1 && !b.classList.contains('hit')) b.classList.add('was'); b.disabled = true; });
+      var used = gMax - gLeft;
+      document.getElementById('g-end-h').innerHTML = won ? 'You found one in ' + used + (used === 1 ? ' dial.' : ' dials.') : (gT <= 0 ? 'Out of time.' : 'Out of dials.') + ' No reason to call.';
+      document.getElementById('g-end-p').innerHTML = won
+        ? 'Well played. Now find 30 of them a month, for every campaign, and check each one against a second source first. Or let us do it: every account in an RQL drop has already passed all five tests.'
+        : 'The three in green had a reason to take your call this week. On a list they look like all the others. Every account in an RQL drop is a green one: it has already passed all five tests.';
+      gHint.textContent = won ? 'Found one.' : 'The three you were looking for are in green.';
+      document.getElementById('g-missed').innerHTML = won ? '' : '<p class="g-missed-h">The three you missed, and why each was worth a call this week</p>' + gWins.map(function (W) { return '<div class="g-miss"><h3>' + W[0] + '</h3><dl><dt>What changed</dt><dd>' + W[2] + '</dd><dt>Why it matters now</dt><dd>' + W[6] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl></div>'; }).join('');
+      gEnd.hidden = false;
+    };
+    var gDial = function (n, b) {
+      if (gOver || b.classList.contains('dead') || b.classList.contains('hit')) return;
+      if (!gTimer) gTimer = setInterval(function () { gT--; gTime.textContent = Math.max(0, gT); if (gT <= 0) gFinish(false); }, 1000);
+      gLeft--; gDials.textContent = gLeft;
+      [].forEach.call(gField.querySelectorAll('.now'), function (o) { o.classList.remove('now'); });
+      var w = gWinAt.indexOf(n);
+      if (w > -1) {
+        var W = gWins[w]; b.classList.add('hit');
+        gCard.className = 'g-card ok';
+        gCard.innerHTML = '<small>Dial ' + (gMax - gLeft) + ' of ' + gMax + '</small><h3>' + W[0] + '</h3><p class="g-sec">' + W[1] + '</p><p class="g-why"><b>Passes all five</b>A reason to call this week.</p><dl><dt>Trigger</dt><dd>' + W[2] + '</dd><dt>Evidence</dt><dd>' + W[3] + '</dd><dt>Why now</dt><dd>' + W[6] + '</dd><dt>Ask for</dt><dd>' + W[4] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl>';
+        gFinish(true); return;
+      }
+      var F = gFails[gOrder[gUsed % gOrder.length]]; gUsed++;
+      b.classList.add('dead', 'now'); b.setAttribute('aria-label', 'Dialled. Failed the ' + F[0] + ' test.');
+      gCard.className = 'g-card';
+      gCard.innerHTML = '<small>Dial ' + (gMax - gLeft) + ' of ' + gMax + '</small><h3>Example ' + gSectors[n % gSectors.length] + ' Ltd</h3><p class="g-sec">' + gPlaces[(n * 7) % gPlaces.length] + '</p><p class="g-why"><b>Fails: ' + F[0] + '</b>' + F[1] + '</p><p class="g-matter">' + gWhy[F[0]] + '</p>';
+      gHint.textContent = 'No reason to call. Try another.';
+      if (gLeft <= 0) gFinish(false);
+    };
+    var gStart = function () {
+      clearInterval(gTimer); gTimer = null; gOver = false; gLeft = gMax; gT = gSecs; gUsed = 0;
+      gOrder = gShuffle(gFails.map(function (f, n) { return n; }));
+      gWinAt = gShuffle(Array.apply(null, Array(gN)).map(function (x, n) { return n; })).slice(0, 3);
+      gShuffle(gWins);
+      gDials.textContent = gLeft; gTime.textContent = gT; gHint.textContent = 'Pick a company to dial it.';
+      gEnd.hidden = true; gField.classList.remove('over'); gField.innerHTML = '';
+      gCard.className = 'g-card'; gCard.innerHTML = '<p class="g-wait">Every dot is a company on your list. They all look the same. That is the problem.</p>';
+      for (var n = 0; n < gN; n++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Company ' + (n + 1) + ', not dialled'); b.innerHTML = '<i></i>'; (function (n, b) { b.addEventListener('click', function () { gDial(n, b); }); })(n, b); gField.appendChild(b); }
+    };
+    document.getElementById('g-again').addEventListener('click', function () { gStart(); gField.scrollIntoView({ block: 'center' }); });
+    gStart();
+  }
+
   var f = document.getElementById('brief'); if (!f) return;
   var err = document.getElementById('brief-err'), ok = document.getElementById('brief-ok'), how = document.getElementById('brief-how');
   var btn = f.querySelector('button[type=submit]');
