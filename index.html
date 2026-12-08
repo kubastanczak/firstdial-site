@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -174,16 +174,19 @@
       <p class="eyebrow">Pricing</p>
       <h2>&pound;25 per researched account. <span class="signal">No price per lead.</span></h2>
     </div>
-    <div class="calc reveal" id="calc">
+    <div class="calc check reveal" id="check">
       <div class="calc-in">
-        <h3>What does your team spend on this now?</h3>
-        <p>Two numbers of your own. Nothing you type leaves this page.</p>
-        <label for="c-h"><span>Hours a week spent researching for one campaign</span><input id="c-h" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Hours"></label>
-        <label for="c-c"><span>Cost of an hour of their time</span><input id="c-c" type="number" inputmode="decimal" min="0" step="1" placeholder="&pound;"></label>
+        <h3>Does your list pass the five tests?</h3>
+        <p>Tick what your team does for every account before a call. Nothing you tick leaves this page.</p>
+        <label><input type="checkbox" data-t="company fit"><span>Check the company fits the profile you sell to</span></label>
+        <label><input type="checkbox" data-t="change"><span>Confirm something has just changed at the company</span></label>
+        <label><input type="checkbox" data-t="second source"><span>Find a second source for it</span></label>
+        <label><input type="checkbox" data-t="people"><span>Name the people in the roles that own the problem</span></label>
+        <label><input type="checkbox" data-t="opener"><span>Write an opener that ties the change to what you sell</span></label>
       </div>
       <div class="calc-out" aria-live="polite">
-        <p><small>Your team&rsquo;s research for one campaign, each month</small><b id="c-own">&pound;&hellip;</b><span id="c-note">Type your two numbers to see it.</span></p>
-        <p class="ours" id="c-ours"><small>One First Dial campaign, each month</small><b>&pound;750</b><span>30 researched accounts at &pound;25 each, with up to three roles to reach and an opener for each.</span></p>
+        <p id="k-out" hidden><small>Your list today</small><b id="k-n">0 of 5</b><span id="k-line"></span><span id="k-miss" class="miss"></span></p>
+        <p id="k-wait"><small>Your list today</small><b>&hellip; of 5</b><span>Tick what applies to see where your list stands.</span></p>
       </div>
     </div>
     <p class="guarantee reveal"><b>The replacement guarantee</b><span>If an account fails any of the five tests, tell us within 14 days of its drop and we replace it free. That covers a person who has left the role, a signal that is wrong, or a company on your exclusion list.</span></p>
@@ -237,6 +240,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=17" defer></script>
+<script src="/assets/site.js?v=18" defer></script>
 </body>
 </html>

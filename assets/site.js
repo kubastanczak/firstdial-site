@@ -135,19 +135,27 @@
     });
   }
 
-  // Pricing calculator: the visitor's own two numbers for one campaign, worked out on the page
-  var ch = document.getElementById('c-h'), cc = document.getElementById('c-c');
-  if (ch && cc) {
-    var work = function () {
-      var h = parseFloat(ch.value), c = parseFloat(cc.value), own = document.getElementById('c-own'), note = document.getElementById('c-note'), ours = document.getElementById('c-ours');
-      if (!(h > 0) || !(c > 0)) { own.innerHTML = '&pound;&hellip;'; note.textContent = 'Type your two numbers to see it.'; if (ours) ours.hidden = true; return; }
-      if (ours) ours.hidden = false;
-      var hrs = Math.round(h * 52 / 12), t = Math.round(h * c * 52 / 12);
-      own.textContent = '\u00a3' + t.toLocaleString('en-GB');
-      note.textContent = 'About ' + hrs.toLocaleString('en-GB') + ' hours a month spent researching instead of dialling.';
+  // Five-test self-check: tick boxes, a line for every score. Nothing is stored or sent.
+  var check = document.getElementById('check');
+  if (check) {
+    var boxes = [].slice.call(check.querySelectorAll('input[type=checkbox]'));
+    var LINES = [
+      'Most lists start here: a name and a number. An RQL passes all five tests before anyone dials. \u00a3750 buys 30 of them.',
+      'Your callers know who to ring, not why now. Every RQL arrives with all five done.',
+      'The research has started, but most of it is missing when the call begins. Every RQL arrives with all five done.',
+      'Your team does real work on each account. An RQL arrives with the missing two done as well.',
+      'Close. The one test you skip is the one that lets a weak account through. An RQL passes all five before it reaches you.',
+      'You already do what we do. If it is working, you do not need us. If it is eating your callers\u2019 week, that is the work \u00a3750 takes off them.'
+    ];
+    var tally = function () {
+      var miss = boxes.filter(function (b) { return !b.checked; }).map(function (b) { return b.getAttribute('data-t'); }), n = 5 - miss.length;
+      document.getElementById('k-wait').hidden = true; document.getElementById('k-out').hidden = false;
+      document.getElementById('k-n').textContent = n + ' of 5';
+      document.getElementById('k-line').textContent = LINES[n];
+      document.getElementById('k-miss').textContent = miss.length ? 'Not ticked: ' + miss.join(', ') + '.' : '';
+      document.getElementById('k-out').className = n === 5 ? 'ours' : '';
     };
-    [ch, cc].forEach(function (e) { e.addEventListener('input', work); });
-    work();
+    boxes.forEach(function (b) { b.addEventListener('change', tally); });
   }
 
   // List against RQL: a two-way switch
