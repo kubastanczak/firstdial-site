@@ -289,7 +289,7 @@
   if (KEY && how) how.textContent = 'Press send and your request reaches us straight away.';
   // What the visitor is asking for: free samples by default, or the plan whose button they pressed on the pricing page
   var WANT = {
-    sample: ['Get 3 sample RQLs <span class="signal">free.</span>', 'Tell us about one live campaign. We reply within one working day. If RQLs will help, your 3 samples arrive within five working days. No call needed and nothing to sign. One sample per company.', 'Sample request', 'Request for 3 sample RQLs'],
+    sample: ['Get 3 sample RQLs <span class="signal">free.</span>', 'Tell us about one live campaign. We reply within one working day. If RQLs will help, your 3 samples arrive within five working days. Nothing to sign. One sample per company.', 'Sample request', 'Request for 3 sample RQLs'],
     trial: ['Ask about a <span class="signal">trial batch.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before anything is paid. Sending this form commits you to nothing.', 'Trial batch enquiry', 'Enquiry: trial batch, 15 accounts, \u00a3375'],
     monthly: ['Start a <span class="signal">monthly campaign.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Monthly enquiry', 'Enquiry: monthly, 30 accounts, \u00a3750 a month'],
     quarterly: ['Ask about <span class="signal">quarterly.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Quarterly enquiry', 'Enquiry: quarterly, 30 accounts, \u00a3675 a month']
@@ -315,6 +315,7 @@
     rows.forEach(function (r) { var v = (f.elements[r[0]].value || '').trim(); if (v) { lines.push(r[1] + ': ' + v); data[r[1]] = v; } });
     var tools = [].slice.call(f.querySelectorAll('input[name=tool]:checked')).map(function (c) { return c.value; }).join(', ');
     if (tools) { lines.push('Data tools: ' + tools); data['Data tools'] = tools; }
+    if (f.elements.call && f.elements.call.checked) { lines.push('Call: yes, wants a short call'); data['Call'] = 'Yes, wants a short call'; }
     data.email = f.elements.email.value.trim(); data['Asking for'] = W[3];
     if (!KEY) { viaEmailApp(subject, lines); return; }
     btn.disabled = true; btn.textContent = 'Sending';
