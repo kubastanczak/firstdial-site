@@ -319,23 +319,25 @@
     };
     var gN = 96, gMax = 10, gSecs = 60;
     var gCard = document.getElementById('g-card'), gEnd = document.getElementById('g-end'), gDials = document.getElementById('g-dials'), gTime = document.getElementById('g-time'), gHint = document.getElementById('g-hint');
-    var gLeft, gT, gTimer, gOver, gWinAt, gOrder, gUsed;
+    var gLeft, gT, gTimer, gOver, gWinAt, gOrder, gUsed, gHit;
     var gShuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
-    var gFinish = function (won) {
+    var gFinish = function () {
       gOver = true; clearInterval(gTimer); gField.classList.add('over');
       [].forEach.call(gField.children, function (b, n) { if (gWinAt.indexOf(n) > -1 && !b.classList.contains('hit')) b.classList.add('was'); b.disabled = true; });
-      var used = gMax - gLeft;
-      document.getElementById('g-end-h').innerHTML = won ? 'You found one in ' + used + (used === 1 ? ' dial.' : ' dials.') : (gT <= 0 ? 'Out of time.' : 'Out of dials.') + ' No reason to call.';
-      document.getElementById('g-end-p').innerHTML = won
-        ? 'Well played. Now find 30 of them a month, for every campaign, and check each one against a second source first. Or let us do it: every account in an RQL drop has already passed all five tests.'
+      var used = gMax - gLeft, f = gHit.length, why = gT <= 0 ? 'Out of time.' : 'Out of dials.';
+      document.getElementById('g-end-h').innerHTML = f === 3 ? 'All three, in ' + used + ' dials.' : f ? why + ' You found ' + f + ' of 3.' : why + ' No reason to call.';
+      document.getElementById('g-end-p').innerHTML = f === 3
+        ? 'Well played, and lucky. Now find 30 of them a month, for every campaign, and check each one against a second source first. Or let us do it: every account in an RQL drop has already passed all five tests.'
+        : f ? 'Well played. The rest are in green. Now find 30 a month, for every campaign, and check each one against a second source first. Or let us do it: every account in an RQL drop has already passed all five tests.'
         : 'The three in green had a reason to take your call this week. On a list they look like all the others. Every account in an RQL drop is a green one: it has already passed all five tests.';
-      gHint.textContent = won ? 'Found one.' : 'The three you were looking for are in green.';
-      document.getElementById('g-missed').innerHTML = won ? '' : '<p class="g-missed-h">The three you missed, and why each was worth a call this week</p>' + gWins.map(function (W) { return '<div class="g-miss"><h3>' + W[0] + '</h3><dl><dt>What changed</dt><dd>' + W[2] + '</dd><dt>Why it matters now</dt><dd>' + W[6] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl></div>'; }).join('');
+      gHint.textContent = f === 3 ? 'You found all three.' : 'The ones you missed are in green.';
+      var miss = gWins.filter(function (W, k) { return gHit.indexOf(k) < 0; });
+      document.getElementById('g-missed').innerHTML = !miss.length ? '' : '<p class="g-missed-h">' + (miss.length === 1 ? 'The one you missed, and why it was worth a call this week' : 'The ' + (miss.length === 2 ? 'two' : 'three') + ' you missed, and why each was worth a call this week') + '</p>' + miss.map(function (W) { return '<div class="g-miss"><h3>' + W[0] + '</h3><dl><dt>What changed</dt><dd>' + W[2] + '</dd><dt>Why it matters now</dt><dd>' + W[6] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl></div>'; }).join('');
       gEnd.hidden = false;
     };
     var gDial = function (n, b) {
       if (gOver || b.classList.contains('dead') || b.classList.contains('hit')) return;
-      if (!gTimer) gTimer = setInterval(function () { gT--; gTime.textContent = Math.max(0, gT); if (gT <= 0) gFinish(false); }, 1000);
+      if (!gTimer) gTimer = setInterval(function () { gT--; gTime.textContent = Math.max(0, gT); if (gT <= 0) gFinish(); }, 1000);
       gLeft--; gDials.textContent = gLeft;
       [].forEach.call(gField.querySelectorAll('.now'), function (o) { o.classList.remove('now'); });
       var w = gWinAt.indexOf(n);
@@ -343,17 +345,18 @@
         var W = gWins[w]; b.classList.add('hit');
         gCard.className = 'g-card ok';
         gCard.innerHTML = '<small>Dial ' + (gMax - gLeft) + ' of ' + gMax + '</small><h3>' + W[0] + '</h3><p class="g-sec">' + W[1] + '</p><p class="g-why"><b>Passes all five</b>A reason to call this week.</p><dl><dt>Trigger</dt><dd>' + W[2] + '</dd><dt>Evidence</dt><dd>' + W[3] + '</dd><dt>Why now</dt><dd>' + W[6] + '</dd><dt>Ask for</dt><dd>' + W[4] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl>';
-        gFinish(true); return;
+        gHit.push(w); gHint.textContent = gHit.length === 3 ? '' : 'Found one. ' + (3 - gHit.length) + ' still to find.';
+        if (gHit.length === 3 || gLeft <= 0) gFinish(); return;
       }
       var F = gFails[gOrder[gUsed % gOrder.length]]; gUsed++;
       b.classList.add('dead', 'now'); b.setAttribute('aria-label', 'Dialled. Failed the ' + F[0] + ' test.');
       gCard.className = 'g-card';
       gCard.innerHTML = '<small>Dial ' + (gMax - gLeft) + ' of ' + gMax + '</small><h3>Example ' + gSectors[n % gSectors.length] + ' Ltd</h3><p class="g-sec">' + gPlaces[(n * 7) % gPlaces.length] + '</p><p class="g-why"><b>Fails: ' + F[0] + '</b>' + F[1] + '</p><p class="g-matter">' + gWhy[F[0]] + '</p>';
       gHint.textContent = 'No reason to call. Try another.';
-      if (gLeft <= 0) gFinish(false);
+      if (gLeft <= 0) gFinish();
     };
     var gStart = function () {
-      clearInterval(gTimer); gTimer = null; gOver = false; gLeft = gMax; gT = gSecs; gUsed = 0;
+      clearInterval(gTimer); gTimer = null; gOver = false; gLeft = gMax; gT = gSecs; gUsed = 0; gHit = [];
       gOrder = gShuffle(gFails.map(function (f, n) { return n; }));
       gWinAt = gShuffle(Array.apply(null, Array(gN)).map(function (x, n) { return n; })).slice(0, 3);
       gShuffle(gWins);
