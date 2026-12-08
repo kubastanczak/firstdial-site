@@ -70,36 +70,107 @@
     }
   }
 
-  // Hero card: three invented samples, swapped by the buttons above the card. Nothing plays on its own.
+  // Sample dates are counted back from today, so an example never looks older than the freshness it promises.
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var ago = function (n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
+  [].forEach.call(document.querySelectorAll('[data-ago]'), function (e) { e.textContent = ago(+e.getAttribute('data-ago')); });
+
+  // Hero card: three invented samples and a job-title switch. Nothing plays on its own.
   var picks = build ? [].slice.call(build.querySelectorAll('.pick button')) : [];
   if (picks.length) {
-    var src = function (a, b) { return '<span class="src">' + a + ' &middot; ' + b + '</span>'; };
-    var samples = [null, {
+    var src = function (a, n) { return '<span class="src">' + a + ' &middot; ' + ago(n) + '</span>'; };
+    var samples = [{
+      co: 'Example Software Ltd', sec: 'B2B software &middot; United Kingdom',
+      trig: 'Announced its first office in Germany.' + src('Public link', 6),
+      ev: 'Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.' + src('Second public link', 3),
+      roles: [
+        ['Head of People Operations', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because you&rsquo;re hiring your first eight people in Germany while payroll is still run in-house from the UK, and we take German payroll off teams at exactly that point.'],
+        ['Chief Financial Officer', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because a first office in Germany means a second set of payroll rules, and yours is still run in-house from the UK.'],
+        ['Payroll Manager', 'No public name. Find in your tool: &ldquo;Example Software payroll manager&rdquo;', 'I&rsquo;m calling because eight hires in Germany means German tax and social security filings landing on your desk, and we take those off your hands.']
+      ]
+    }, {
       co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
-      trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', '30 Nov 2026'),
-      ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', '2 Dec 2026'),
-      ppl: '<strong>Alex Sample</strong>, Chief Information Security Officer, then the Head of IT',
-      open: 'I&rsquo;m calling because you&rsquo;ve just taken over security there and you&rsquo;re hiring analysts to build out-of-hours cover from nothing, and that cover is what we provide from the first day.',
-      why: 'The signal was picked for this campaign, which sells round-the-clock security monitoring. The line joins what has changed for the prospect, a first security chief, to the gap their own advert admits. The prospect hears why you are calling them, and why now, before any pitch.'
+      trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', 6),
+      ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', 3),
+      roles: [
+        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because you&rsquo;ve just taken over security there and you&rsquo;re hiring analysts to build out-of-hours cover from nothing, and that cover is what we provide from the first day.'],
+        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', 'I&rsquo;m calling because the firm is hiring analysts for out-of-hours cover it does not have today, and until they start those alerts land on your team, which is the gap we cover.']
+      ]
     }, {
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
-      trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', '26 Nov 2026'),
-      ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', '1 Dec 2026'),
-      ppl: '<strong>Jo Sample</strong>, Head of Compliance, then the Chief Operating Officer',
-      open: 'I&rsquo;m calling because you were authorised last week and the role you&rsquo;re advertising says customer checks are still done by hand, and automating those checks is what we do.',
-      why: 'The signal was picked for this campaign, which sells software that automates customer identity and money-laundering checks. The line joins what has changed for the prospect, a new authorisation, to the manual work their own advert describes. The prospect hears why you are calling them, and why now, before any pitch.'
+      trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', 6),
+      ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', 3),
+      roles: [
+        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because you&rsquo;ve just been authorised and the role you&rsquo;re advertising says customer checks are still done by hand, and automating those checks is what we do.'],
+        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because you&rsquo;ve just been authorised and customer checks are still done by hand, and we take that cost out before customer numbers grow.']
+      ]
     }];
     var el = function (id) { return document.getElementById(id); };
-    var keys = ['co', 'sec', 'trig', 'ev', 'ppl', 'open', 'why'];
-    samples[0] = {}; keys.forEach(function (k) { samples[0][k] = el('s-' + k).innerHTML; });
+    var rolesEl = el('s-roles'), now = 0;
+    var showAll = function () {
+      build.picked = true;
+      [].forEach.call(build.querySelectorAll('.step'), function (s) { s.classList.add('on'); });
+      el('score').textContent = '5'; build.classList.add('done');
+    };
+    var role = function (r) {
+      var R = samples[now].roles[r];
+      [].forEach.call(rolesEl.children, function (b, m) { b.setAttribute('aria-pressed', m === r ? 'true' : 'false'); });
+      el('s-who').innerHTML = R[1]; el('s-open').innerHTML = R[2];
+    };
+    var sample = function (n) {
+      now = n; var S = samples[n];
+      el('s-co').innerHTML = S.co; el('s-sec').innerHTML = S.sec; el('s-trig').innerHTML = S.trig; el('s-ev').innerHTML = S.ev;
+      rolesEl.innerHTML = S.roles.map(function (R, m) { return '<button type="button" aria-pressed="' + (m ? 'false' : 'true') + '">' + R[0] + '</button>'; }).join('');
+      role(0);
+    };
+    rolesEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      showAll(); role([].indexOf.call(rolesEl.children, b));
+    });
     picks.forEach(function (b, n) {
       b.addEventListener('click', function () {
-        build.picked = true;
         picks.forEach(function (o, m) { o.setAttribute('aria-pressed', m === n ? 'true' : 'false'); });
-        keys.forEach(function (k) { el('s-' + k).innerHTML = samples[n][k]; });
-        [].forEach.call(build.querySelectorAll('.step'), function (s) { s.classList.add('on'); });
-        el('score').textContent = '5'; build.classList.add('done');
+        sample(n); showAll();
       });
+    });
+  }
+
+  // Pricing calculator: the visitor's own two numbers, worked out on the page
+  var ch = document.getElementById('c-h'), cc = document.getElementById('c-c');
+  if (ch && cc) {
+    var work = function () {
+      var h = parseFloat(ch.value), c = parseFloat(cc.value), own = document.getElementById('c-own'), note = document.getElementById('c-note');
+      if (!(h > 0) || !(c > 0)) { own.innerHTML = '&pound;&hellip;'; note.textContent = 'Type your two numbers to see it.'; return; }
+      var t = Math.round(h * c * 30), hrs = Math.round(h * 30 * 10) / 10;
+      own.textContent = '\u00a3' + t.toLocaleString('en-GB');
+      note.textContent = hrs + ' hours of their time each month, at \u00a3' + Math.round(h * c * 100) / 100 + ' for each account.';
+    };
+    ch.addEventListener('input', work); cc.addEventListener('input', work);
+  }
+
+  // List against RQL: a two-way switch
+  var swap = document.getElementById('swap');
+  if (swap) {
+    var sw = [].slice.call(swap.querySelectorAll('.swap-tabs button'));
+    sw.forEach(function (b, n) {
+      b.addEventListener('click', function () {
+        swap.setAttribute('data-on', String(n));
+        sw.forEach(function (o, m) { o.setAttribute('aria-pressed', m === n ? 'true' : 'false'); });
+      });
+    });
+  }
+
+  // Sample drop file: the table on the page can be saved as a CSV file
+  var csvBtn = document.getElementById('csv'), sheet = document.getElementById('drop-table');
+  if (csvBtn && sheet && window.Blob && window.URL && URL.createObjectURL) {
+    csvBtn.hidden = false;
+    csvBtn.addEventListener('click', function () {
+      var out = [].map.call(sheet.rows, function (r) {
+        return [].map.call(r.cells, function (c) { return '"' + c.textContent.replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\r\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + out], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'first-dial-sample-drop.csv'; document.body.appendChild(a); a.click(); a.remove();
     });
   }
 
