@@ -679,3 +679,4 @@ html:not(.js) .roles button { cursor: default; }
 .an-key i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.5rem; vertical-align: -1px; }
 .an-key b { color: var(--text); margin-right: 0.4rem; }
 @media (max-width: 760px) { .anatomy-grid { grid-template-columns: 1fr; } }
+.calc-out p[hidden] { display: none; }
