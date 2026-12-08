@@ -287,6 +287,20 @@
   var btn = f.querySelector('button[type=submit]');
   var rows = [['name', 'Name'], ['email', 'Work email'], ['agency', 'Company'], ['sells', 'What is being sold'], ['profile', 'Who it is sold to'], ['titles', 'Job titles to call'], ['signals', 'Signals in mind'], ['fresh', 'Signal freshness'], ['exclude', 'Leave out'], ['phone', 'Phone'], ['notes', 'Anything else']];
   if (KEY && how) how.textContent = 'Press send and your request reaches us straight away.';
+  // What the visitor is asking for: free samples by default, or the plan whose button they pressed on the pricing page
+  var WANT = {
+    sample: ['Get 3 sample RQLs <span class="signal">free.</span>', 'Tell us about one live campaign. We reply within one working day. If RQLs will help, your 3 samples arrive within five working days. No call needed and nothing to sign. One sample per company.', 'Sample request', 'Request for 3 sample RQLs'],
+    trial: ['Ask about a <span class="signal">trial batch.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before anything is paid. Sending this form commits you to nothing.', 'Trial batch enquiry', 'Enquiry: trial batch, 15 accounts, \u00a3375'],
+    monthly: ['Start a <span class="signal">monthly campaign.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Monthly enquiry', 'Enquiry: monthly, 30 accounts, \u00a3750 a month'],
+    quarterly: ['Ask about <span class="signal">quarterly.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Quarterly enquiry', 'Enquiry: quarterly, 30 accounts, \u00a3675 a month']
+  };
+  var wantH = document.getElementById('want-h'), wantP = document.getElementById('want-p');
+  var want = function () { var c = f.querySelector('input[name=want]:checked'); return c && WANT[c.value] ? c.value : 'sample'; };
+  var showWant = function () { var w = WANT[want()]; if (wantH) wantH.innerHTML = w[0]; if (wantP) wantP.textContent = w[1]; };
+  var m = /[?&]plan=(trial|monthly|quarterly)\b/.exec(window.location.search);
+  if (m) { var pick = f.querySelector('input[name=want][value=' + m[1] + ']'); if (pick) pick.checked = true; }
+  [].forEach.call(f.querySelectorAll('input[name=want]'), function (r) { r.addEventListener('change', showWant); });
+  showWant();
   var viaEmailApp = function (subject, lines) {
     window.location.href = 'mailto:contact@firstdial.co.uk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
   };
@@ -295,16 +309,17 @@
     f.classList.add('tried');
     if (!f.checkValidity()) { err.textContent = 'Please fill in the six boxes above the optional section.'; err.hidden = false; var bad = f.querySelector(':invalid'); if (bad) bad.focus(); return; }
     err.hidden = true;
-    var subject = 'Sample request: ' + f.elements.agency.value.trim();
-    var lines = ['Request for 3 sample RQLs', ''], data = { access_key: KEY, subject: subject, botcheck: f.elements.botcheck.checked };
+    var W = WANT[want()];
+    var subject = W[2] + ': ' + f.elements.agency.value.trim();
+    var lines = [W[3], ''], data = { access_key: KEY, subject: subject, botcheck: f.elements.botcheck.checked };
     rows.forEach(function (r) { var v = (f.elements[r[0]].value || '').trim(); if (v) { lines.push(r[1] + ': ' + v); data[r[1]] = v; } });
     var tools = [].slice.call(f.querySelectorAll('input[name=tool]:checked')).map(function (c) { return c.value; }).join(', ');
     if (tools) { lines.push('Data tools: ' + tools); data['Data tools'] = tools; }
-    data.email = f.elements.email.value.trim();
+    data.email = f.elements.email.value.trim(); data['Asking for'] = W[3];
     if (!KEY) { viaEmailApp(subject, lines); return; }
     btn.disabled = true; btn.textContent = 'Sending';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { if (r.status !== 200) throw new Error('not sent'); f.reset(); f.classList.remove('tried'); ok.hidden = false; btn.textContent = 'Sent'; })
+      .then(function (r) { if (r.status !== 200) throw new Error('not sent'); f.reset(); f.classList.remove('tried'); showWant(); ok.hidden = false; btn.textContent = 'Sent'; })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Send my request';
         err.textContent = 'That did not send. We have opened it in your email app instead, or you can write to contact@firstdial.co.uk.'; err.hidden = false;

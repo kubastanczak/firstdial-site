@@ -702,3 +702,5 @@ html:not(.js) .roles button { cursor: default; }
 .check .calc-out .miss { font-size: 0.85rem; margin-top: 0.5rem; }
 .check .calc-out .miss:empty { display: none; }
 .notinc.prepay { margin-top: 0.5rem; }
+.brief .want { margin-bottom: 0.2rem; }
+.brief .want input { accent-color: var(--signal); }

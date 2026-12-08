@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
       <button class="theme" type="button" id="theme" aria-label="Switch between dark and light" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       </button>
-      <a class="btn small" href="/contact.html#sample">Get 3 samples free</a>
+      <a class="btn small" href="/contact.html#sample">Get 3 RQLs free</a>
     </nav>
   </div>
 </header>
@@ -46,9 +46,10 @@
       <p>To start, we need three things: <strong>the product,</strong> <strong>the target customer profile with countries,</strong> and <strong>the job titles</strong> you call. Everything else is optional.</p>
     </div>
     <div class="contact-card" id="sample">
-      <h2>Get 3 sample RQLs <span class="signal">free.</span></h2>
-      <p>Tell us about one live campaign. We reply within one working day. If RQLs will help, your 3 samples arrive within five working days. No call needed and nothing to sign. One sample per company.</p>
+      <h2 id="want-h">Get 3 sample RQLs <span class="signal">free.</span></h2>
+      <p id="want-p">Tell us about one live campaign. We reply within one working day. If RQLs will help, your 3 samples arrive within five working days. No call needed and nothing to sign. One sample per company.</p>
       <form class="brief" id="brief" novalidate>
+        <fieldset class="ticks want"><legend>What would you like?</legend><label><input type="radio" name="want" value="sample" checked><span>3 sample RQLs, free</span></label><label><input type="radio" name="want" value="trial"><span>Trial batch, &pound;375</span></label><label><input type="radio" name="want" value="monthly"><span>Monthly, &pound;750</span></label><label><input type="radio" name="want" value="quarterly"><span>Quarterly, &pound;675 a month</span></label></fieldset>
         <label>Your name<input name="name" autocomplete="name" required></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required></label>
         <label>Company<input name="agency" autocomplete="organization" required></label>
@@ -91,6 +92,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=18" defer></script>
+<script src="/assets/site.js?v=19" defer></script>
 </body>
 </html>
