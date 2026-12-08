@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -172,7 +172,20 @@
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Pricing</p>
-      <h2>Priced per campaign. <span class="signal">No price per lead.</span></h2>
+      <h2>&pound;25 per researched account. <span class="signal">No price per lead.</span></h2>
+    </div>
+    <div class="calc reveal" id="calc">
+      <div class="calc-in">
+        <h3>What does your team spend on this now?</h3>
+        <p>Three numbers of your own. Nothing you type leaves this page.</p>
+        <label for="c-n"><span>How many people dial for you?</span><input id="c-n" type="number" inputmode="numeric" min="0" step="1" placeholder="People"></label>
+        <label for="c-h"><span>Hours a week each spends finding and researching accounts</span><input id="c-h" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Hours"></label>
+        <label for="c-c"><span>Cost of an hour of their time, in pounds</span><input id="c-c" type="number" inputmode="decimal" min="0" step="1" placeholder="&pound;"></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p><small>Your team&rsquo;s research, each month</small><b id="c-own">&pound;&hellip;</b><span id="c-note">Type your three numbers to see it.</span></p>
+        <p class="ours"><small>One First Dial campaign, each month</small><b>&pound;750</b><span>30 researched accounts at &pound;25 each, with up to three roles to reach and an opener for each.</span></p>
+      </div>
     </div>
     <div class="mini reveal">
       <a href="/pricing.html"><span>Trial batch</span><b>&pound;375</b><small>15 accounts, one-off</small></a>
@@ -230,6 +243,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=14" defer></script>
+<script src="/assets/site.js?v=15" defer></script>
 </body>
 </html>

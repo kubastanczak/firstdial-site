@@ -613,7 +613,7 @@ html:not(.js) .roles button { cursor: default; }
 .rql .src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .rql .src a:hover { color: var(--text); }
 .calc { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 2.5rem; margin: 2.2rem 0 1.4rem; padding: 1.6rem 1.7rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
-.calc h2 { font-size: 1.25rem; margin: 0 0 0.3rem; }
+.calc h2, .calc h3 { font-size: 1.25rem; margin: 0 0 0.3rem; }
 .calc-in > p { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
 .calc label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
 .calc input { font: inherit; width: 6.5rem; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); text-align: right; }

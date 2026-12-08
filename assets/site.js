@@ -135,17 +135,17 @@
     });
   }
 
-  // Pricing calculator: the visitor's own two numbers, worked out on the page
-  var ch = document.getElementById('c-h'), cc = document.getElementById('c-c');
-  if (ch && cc) {
+  // Pricing calculator: the visitor's own three numbers, worked out on the page
+  var cn = document.getElementById('c-n'), ch = document.getElementById('c-h'), cc = document.getElementById('c-c');
+  if (cn && ch && cc) {
     var work = function () {
-      var h = parseFloat(ch.value), c = parseFloat(cc.value), own = document.getElementById('c-own'), note = document.getElementById('c-note');
-      if (!(h > 0) || !(c > 0)) { own.innerHTML = '&pound;&hellip;'; note.textContent = 'Type your two numbers to see it.'; return; }
-      var t = Math.round(h * c * 30), hrs = Math.round(h * 30 * 10) / 10;
+      var n = parseFloat(cn.value), h = parseFloat(ch.value), c = parseFloat(cc.value), own = document.getElementById('c-own'), note = document.getElementById('c-note');
+      if (!(n > 0) || !(h > 0) || !(c > 0)) { own.innerHTML = '&pound;&hellip;'; note.textContent = 'Type your three numbers to see it.'; return; }
+      var hrs = Math.round(n * h * 52 / 12), t = Math.round(n * h * c * 52 / 12);
       own.textContent = '\u00a3' + t.toLocaleString('en-GB');
-      note.textContent = hrs + ' hours of their time each month, at \u00a3' + Math.round(h * c * 100) / 100 + ' for each account.';
+      note.textContent = 'About ' + hrs.toLocaleString('en-GB') + ' hours a month spent researching instead of dialling.';
     };
-    ch.addEventListener('input', work); cc.addEventListener('input', work);
+    [cn, ch, cc].forEach(function (e) { e.addEventListener('input', work); });
   }
 
   // List against RQL: a two-way switch
