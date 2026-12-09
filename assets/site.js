@@ -638,6 +638,8 @@
     var y0 = c.getBoundingClientRect().top + window.pageYOffset;
     c.style.setProperty('--ht', Math.round(top) + 'px');
     c.style.setProperty('--hm', Math.max(0, Math.round(top - y0)) + 'px');
+    var card = c.nextElementSibling, ct = card ? card.getBoundingClientRect().top + window.pageYOffset : y0;
+    c.style.setProperty('--hb', Math.max(0, Math.round(Math.max(top, y0) - ct)) + 'px');
   };
   fit();
   window.addEventListener('resize', fit);
