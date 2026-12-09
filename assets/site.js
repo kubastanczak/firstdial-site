@@ -474,7 +474,7 @@
         var w = gWinAt.indexOf(n);
         if (w > -1) {
           b.classList.add('res-ok'); b.setAttribute('aria-label', gWins[w][0] + '. Researched: passes all five tests.');
-          gShow('<small>Research &middot; 8 seconds</small><h3>' + gWins[w][0] + '</h3><p class="g-sec">' + gWins[w][1] + '</p><p class="g-tag">Passes all five tests</p><dl><dt>Trigger</dt><dd>' + gWins[w][2] + '</dd><dt>Evidence</dt><dd>' + gWins[w][3] + '</dd></dl><div class="g-acts" style="margin-top:1rem">' + gBtn('dial:' + n, 'Dial it') + '</div>', true);
+          gShow('<small>Research &middot; 8 seconds</small><h3>' + gWins[w][0] + '</h3><p class="g-sec">' + gWins[w][1] + '</p><p class="g-tag">Passes all five tests</p><dl><dt>Trigger</dt><dd>' + gWins[w][2] + '</dd><dt>Evidence</dt><dd>' + gWins[w][3] + '</dd></dl><div class="g-acts" style="margin-top:1rem">' + gBtn('dial:' + n, 'Dial') + '</div>', true);
           gHint.textContent = 'This one has a reason to call. Dial it.';
           gSel = n;
         } else {
@@ -493,7 +493,7 @@
       if (!gTimer) gTimer = setInterval(function () { if (gBusy) return; gT--; gTick(); if (gT <= 0) gEndRound1('Out of time.'); }, 1000);
       if (b.classList.contains('res-ok')) { gDialNow(n); return; }
       gUnsel(); gSel = n; b.classList.add('sel');
-      gShow('<small>What your list shows</small><h3>' + gName(n) + '</h3>' + gRow(n) + '<p class="g-note">It fits your profile, like every other dot. Nothing here says why they would take your call this week.</p><div class="g-acts">' + gBtn('dial:' + n, 'Dial it') + gBtn('res:' + n, 'Research it &middot; 8 seconds', true) + '</div>', false);
+      gShow('<small>What your list shows</small><h3>' + gName(n) + '</h3>' + gRow(n) + '<p class="g-note">It fits your profile, like every other dot. Nothing here says why they would take your call this week.</p><div class="g-acts">' + gBtn('dial:' + n, 'Dial') + gBtn('res:' + n, 'Research &middot; 8 seconds', true) + '</div>', false);
       gHint.textContent = 'Dial it, or research it first.';
     };
     var gStart = function () {
