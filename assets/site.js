@@ -39,7 +39,12 @@
   if (backs.length) {
     var ref = null;
     try { ref = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
-    if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) {
+    var fromSite = ref && ref.origin === location.origin && ref.pathname !== location.pathname;
+    if (!fromSite) {
+      // Came straight in (e.g. from LinkedIn): the end button offers the rest of the site instead
+      [].forEach.call(document.querySelectorAll('[data-fallback]'), function (a) { a.firstChild.textContent = ''; a.querySelector('span').textContent = 'See how it works'; });
+    }
+    if (fromSite) {
       var names = { '/': 'the home page', '/index.html': 'the home page', '/how-it-works.html': 'How it works', '/pricing.html': 'Pricing', '/questions.html': 'Questions', '/sample-drop.html': 'the sample drop', '/contact.html': 'Contact' };
       var label = 'Back to ' + (names[ref.pathname] || 'where you were');
       [].forEach.call(backs, function (a) {
