@@ -948,3 +948,10 @@ html:not(.js) .roles button { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .js .props.reveal > *, .js .month.reveal > li, .js .promises.reveal > * { opacity: 1; transform: none; transition: none; } }
 
 :root:not([data-theme="dark"]) .rule span { color: #136b3c; }
+
+/* Hero text follows the sample card down on wide screens */
+@media (min-width: 901px) {
+  .hero.v3 .hero-copy { position: sticky; top: 6.5rem; align-self: start; }
+}
+
+.hero.v3 { overflow: clip; }
