@@ -850,4 +850,9 @@ html:not(.js) .roles button { cursor: default; }
 .offers span { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 1.1rem; }
 .offers .btn { margin-top: auto; text-decoration: none; }
 @media (max-width: 760px) { .offers { grid-template-columns: 1fr; } }
-.funnel-rule { grid-column: 1 / -1; margin: 0; }
+.funnel-rule { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.funnel-rule > div { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--signal); border-radius: 1rem; padding: 1.4rem 1.4rem 1.5rem; }
+.funnel-rule em { display: block; font-style: normal; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--signal); margin-bottom: 0.7rem; }
+.funnel-rule b { display: block; font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 650; line-height: 1.25; margin-bottom: 0.5rem; }
+.funnel-rule > div > span { color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+@media (max-width: 760px) { .funnel-rule { grid-template-columns: 1fr; } }
