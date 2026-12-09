@@ -352,7 +352,7 @@
     var gSuffix = ['Ltd', 'Group', 'UK', 'Holdings', 'Partners', 'Systems'];
     var gPlaces = ['Leeds', 'Bristol', 'Glasgow', 'Cardiff', 'Manchester', 'Belfast', 'Reading', 'Norwich'];
     var gFails = [
-      ['Company', 'Twelve staff, all in one UK office. Too small for what you sell.'],
+      ['Company', 'A UK franchise of an overseas group. Payroll is run by the parent company, so no one here can buy it.'],
       ['Company', 'Every employee is in the UK. No overseas staff to pay.'],
       ['Company', 'Already uses a payroll provider for its overseas staff, signed last year.'],
       ['Company', 'In administration since the autumn. Not hiring anyone.'],
@@ -364,7 +364,7 @@
       ['Evidence', 'The overseas job advert was taken down three weeks ago.'],
       ['Evidence', 'They did open abroad, but nothing shows who runs payroll or whether it is a problem.'],
       ['People', 'The Head of People on your list left four months ago.'],
-      ['People', 'No one holds a people, finance or payroll role you could ask for.'],
+      ['People', 'The finance lead left in October and the role is still empty. There is no one to ask for.'],
       ['People', 'Right name, but the job title on your list is two years out of date.'],
       ['Openers', 'A real change and a real person, but nothing ties it to payroll. You would have nothing to say.'],
       ['Openers', 'The only angle is "congratulations on the news". That is not a reason to take a call.']
@@ -377,7 +377,7 @@
     var gWhy = {
       Company: 'Why it matters: a company that does not fit will not buy, whatever has changed there.',
       Trigger: 'Why it matters: without a recent change there is no reason to call this week instead of any other.',
-      Evidence: 'Why it matters: one source can be wrong. A second one shows the problem is real.',
+      Evidence: 'Why it matters: a change on its own proves nothing. Evidence shows the company really has the problem you solve.',
       People: 'Why it matters: a reason to call is only useful if it reaches the person who owns the problem.',
       Openers: 'Why it matters: if the change does not tie to what you sell, the call has no first line.'
     };
@@ -397,7 +397,7 @@
     var gName = function (n) { var w = gWinAt.indexOf(n); return w > -1 ? gWins[w][0] : gNames[n]; };
     var gRow = function (n) {
       var w = gWinAt.indexOf(n), sec = w > -1 ? gWins[w][1].split(',')[0] : gNames[n].split(' ')[1];
-      return '<div class="g-row"><div><span>Sector</span>' + sec + '</div><div><span>Staff</span>' + (90 + (n * 37) % 380) + '</div><div><span>Base</span>' + gPlaces[(n * 7) % gPlaces.length] + '</div></div>';
+      return '<div class="g-row"><div><span>Sector</span>' + sec + '</div><div><span>Staff</span>' + (w > -1 ? gWins[w][1].split(', ')[1].split(' ')[0] : 90 + (n * 37) % 380) + '</div><div><span>Base</span>' + gPlaces[(n * 7) % gPlaces.length] + '</div></div>';
     };
     var gCount = function () { gDials.textContent = gLeft; gFound.textContent = gHit.length; };
     var gTick = function () { gTime.textContent = Math.max(0, gT); gTime.classList.toggle('low', gRound === 1 && gT <= 10); };
