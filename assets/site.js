@@ -53,6 +53,32 @@
     });
   }
 
+  // Hear the opener: recorded line with word-by-word captions and a call timer
+  var hr = document.getElementById('hear'), ha = document.getElementById('h-audio');
+  if (hr && ha) {
+    var hIn = document.getElementById('h-intro'), hCaps = document.getElementById('h-caps'), hEnd = document.getElementById('h-end'), hTime = document.getElementById('h-time');
+    var hLines = [].slice.call(hCaps.querySelectorAll('.h-line')), hWords = [].slice.call(hCaps.querySelectorAll('span[data-t]'));
+    var hDot = hr.querySelector('.h-dot b'), hRaf = 0;
+    var hDraw = function () {
+      var t = ha.currentTime, cur = null;
+      hLines.forEach(function (l) { if (t >= +l.getAttribute('data-a') - 0.05) cur = l; });
+      hLines.forEach(function (l) { l.classList.toggle('cur', l === (cur || hLines[0])); });
+      hWords.forEach(function (w) { w.classList.toggle('said', t >= +w.getAttribute('data-t')); });
+      var s = Math.floor(t); hTime.textContent = '0:' + (s < 10 ? '0' : '') + s;
+      var lv = 1 + 0.18 * Math.abs(Math.sin(t * 9)) * (t > 0.2 && t < 12.9 ? 1 : 0);
+      if (!calm) hDot.style.setProperty('--lv', lv.toFixed(3));
+      if (!ha.paused) hRaf = requestAnimationFrame(hDraw);
+    };
+    var hGo = function () {
+      hIn.hidden = true; hEnd.hidden = true; hCaps.hidden = false; hr.classList.add('on');
+      ha.currentTime = 0; var p = ha.play(); if (p && p.catch) p.catch(function () {});
+    };
+    ha.addEventListener('play', function () { cancelAnimationFrame(hRaf); hRaf = requestAnimationFrame(hDraw); });
+    ha.addEventListener('ended', function () { hr.classList.remove('on'); hDot.style.setProperty('--lv', 1); hCaps.hidden = true; hEnd.hidden = false; });
+    document.getElementById('h-play').addEventListener('click', hGo);
+    document.getElementById('h-again').addEventListener('click', hGo);
+  }
+
   // Hero 'Watch it' button: scroll to the film and play it from the start with sound
   [].forEach.call(document.querySelectorAll('[data-watch]'), function (a) {
     a.addEventListener('click', function (ev) {
