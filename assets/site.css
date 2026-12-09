@@ -850,7 +850,7 @@ html:not(.js) .roles button { cursor: default; }
 .offers span { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 1.1rem; }
 .offers .btn { margin-top: auto; text-decoration: none; }
 @media (max-width: 760px) { .offers { grid-template-columns: 1fr; } }
-.rules { margin: 1.3rem 0 0; display: inline-block; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--signal); border-radius: 0.7rem; padding: 0.7rem 1rem; font-weight: 650; font-size: 1rem; line-height: 1.4; color: var(--text); }
-.rules > span { display: inline-block; cursor: pointer; border-radius: 0.3rem; padding: 0 0.15rem; transition: background 0.2s; }
-.rules > span:hover, .rules > span.on { background: color-mix(in srgb, var(--signal) 12%, transparent); }
+.section-head .rules, .rules { margin: 0.9rem 0 0; font-weight: 650; font-size: 1rem; line-height: 1.4; color: var(--text); }
+.rules > span { display: inline-block; cursor: pointer; border-radius: 0.3rem; padding: 0; transition: background 0.2s, box-shadow 0.2s; }
+.rules > span:hover, .rules > span.on { background: color-mix(in srgb, var(--signal) 12%, transparent); box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--signal) 12%, transparent); }
 .rules > span:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
