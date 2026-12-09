@@ -752,3 +752,11 @@ html:not(.js) .roles button { cursor: default; }
   .g-card dl { grid-template-columns: 1fr; gap: 0.1rem; }
   .g-card dd { margin-bottom: 0.4rem; }
 }
+
+/* Three promises, shown as equal cards. */
+.promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0 0; }
+.promises > div { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--signal); border-radius: 1rem; padding: 1.4rem 1.4rem 1.5rem; }
+.promises em { display: block; font-style: normal; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--signal); margin-bottom: 0.7rem; }
+.promises b { display: block; font-size: 1.2rem; font-weight: 650; line-height: 1.25; margin-bottom: 0.55rem; }
+.promises span { display: block; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+@media (max-width: 860px) { .promises { grid-template-columns: 1fr; } }
