@@ -388,7 +388,7 @@
         if (w > -1) {
           b.classList.remove('lit', 'res-ok'); b.classList.add('hit'); b.disabled = true; gHit.push(w); gCount();
           (gRound === 1 ? gSeq : gSeq2).push(1);
-          gShow(gWinHtml(gWins[w], head) + (gLeft > 0 && gHit.length < 3 ? '<div class="g-acts" style="margin-top:1rem">' + gBtn('close', gRound === 1 ? 'Keep dialling' : 'Next dial', true) + '</div>' : ''), true);
+          gShow(gWinHtml(gWins[w], head) + (gLeft > 0 && gHit.length < 3 ? '<div class="g-acts" style="margin-top:1rem">' + (gRound === 1 ? gBtn('close', 'Keep dialling', true) : gBtn('next', 'Next dial')) + '</div>' : ''), true);
           gHint.textContent = gRound === 1 ? 'Found one. ' + (3 - gHit.length) + ' still to find.' : (gLeft ? gLeft + ' to go.' : 'Every dial had a reason.');
         } else {
           var F = gFateOf(n); gSeq.push(0);
@@ -445,6 +445,7 @@
     };
     gCard.addEventListener('click', function (e) {
       var g = e.target.getAttribute && e.target.getAttribute('data-g'); if (!g) return;
+      if (g === 'next' && !gBusy) { var nx = gField.querySelector('button.lit'); if (nx) gDialNow([].indexOf.call(gField.children, nx)); return; }
       if (g === 'close') { gUnsel(); gSheet(false); gHint.textContent = 'Pick a company.'; }
       else if (g === 'r2') gStartRound2();
       else if (g === 'end') gFinal();
