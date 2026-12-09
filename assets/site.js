@@ -34,6 +34,23 @@
     });
   });
 
+  // Game page: 'Back to ...' link that returns the visitor to where they were reading
+  var backs = document.querySelectorAll('[data-back]');
+  if (backs.length) {
+    var ref = null;
+    try { ref = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
+    if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) {
+      var names = { '/': 'the home page', '/index.html': 'the home page', '/how-it-works.html': 'How it works', '/pricing.html': 'Pricing', '/questions.html': 'Questions', '/sample-drop.html': 'the sample drop', '/contact.html': 'Contact' };
+      var label = 'Back to ' + (names[ref.pathname] || 'where you were');
+      [].forEach.call(backs, function (a) {
+        a.querySelector('span').textContent = label;
+        a.href = ref.pathname + ref.search + ref.hash;
+        a.hidden = false;
+        a.addEventListener('click', function (ev) { if (history.length > 1) { ev.preventDefault(); history.back(); } });
+      });
+    }
+  }
+
   // Reveal on scroll
   var items = [].slice.call(document.querySelectorAll('.reveal'));
   if (calm || !('IntersectionObserver' in window)) {
