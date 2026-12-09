@@ -133,9 +133,9 @@
     }
   }
 
-  // Sample dates are counted back from today, so an example never looks older than the freshness it promises.
+  // Sample dates are counted back from today (never a weekend date), so an example never looks older than the freshness it promises.
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var ago = function (n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
+  var ago = function (n) { var d = new Date(); d.setDate(d.getDate() - n); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }; // n days back, moved to the Friday before if it lands on a weekend
   [].forEach.call(document.querySelectorAll('[data-ago]'), function (e) { e.textContent = ago(+e.getAttribute('data-ago')); });
 
   // Hero card: three invented samples and a job-title switch. Nothing plays on its own.
