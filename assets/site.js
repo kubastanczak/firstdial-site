@@ -511,7 +511,7 @@
     gCard.addEventListener('click', function (e) {
       var g = e.target.getAttribute && e.target.getAttribute('data-g'); if (!g) return;
       if (g === 'next' && !gBusy) { var nx = gField.querySelector('button.lit'); if (nx) gDialNow([].indexOf.call(gField.children, nx)); return; }
-      if (g === 'close') { gUnsel(); gSheet(false); gHint.textContent = 'Pick a company.'; }
+      if (g === 'close') { gUnsel(); gSheet(false); gHint.textContent = 'Pick a company.'; gCard.className = 'g-card'; gCard.innerHTML = '<p class="g-round">Round 1 &middot; Your list</p><p class="g-wait">' + gLeft + ' dial' + (gLeft === 1 ? '' : 's') + ' left. Pick another company.</p>'; var nf = gField.querySelector('button:not(:disabled)'); if (nf) nf.focus({ preventScroll: true }); }
       else if (g === 'r2') gStartRound2();
       else if (g === 'end') gFinal();
       else if (g.indexOf('dial:') === 0 && !gBusy && !gOver) gDialNow(+g.slice(5));
