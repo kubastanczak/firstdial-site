@@ -909,3 +909,19 @@ html:not(.js) .roles button { cursor: default; }
   .c-them li + li::before { border-left-style: dashed; }
   .c-us li + li::before { border-left-color: var(--signal); }
 }
+
+/* Mini diagrams in the three value cards */
+.pd { height: 5.6rem; margin: -0.4rem 0 1.2rem; display: flex; flex-wrap: wrap; align-content: center; gap: 0.4rem; font-size: 0.78rem; }
+.pd span { padding: 0.28rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); white-space: nowrap; }
+.pd .g { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); font-weight: 600; }
+.pd1 .x { text-decoration: line-through; text-decoration-color: var(--muted); opacity: 0.75; }
+.pd1 { display: grid; grid-template-columns: repeat(2, max-content); align-content: center; }
+.pd1 .g { grid-column: 1 / -1; justify-self: start; }
+.pd2 { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 0.4rem; row-gap: 0; }
+.pd2 .g { grid-column: 1 / -1; justify-self: center; }
+.pd2 i { grid-column: 1 / -1; height: 0.8rem; margin: 0 1.6rem; border: 1px solid var(--signal); border-bottom: 0; border-radius: 6px 6px 0 0; opacity: 0.6; }
+.pd3 { flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: stretch; gap: 0.55rem; }
+.pd3 .bar { height: 0.55rem; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+.pd3 .bar b { display: block; height: 100%; width: 55%; background: var(--signal); border-radius: 999px; }
+.pd3 .lab { display: flex; justify-content: flex-start; align-items: center; gap: 0.4rem; }
+.pd3 .lab span:first-child { background: none; border-color: transparent; padding-left: 0; }
