@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find the RQL | First Dial</title>
-<meta name="description" content="Find the RQL, a one-minute game: 96 companies, 10 dials, and only 3 with a reason to call this week. See how hard it is to find them without research.">
+<meta name="description" content="Find the RQL, a one-minute game: 96 companies, 10 dials, and only 3 with a reason to call this week. Then dial from an RQL drop and see the difference.">
 <link rel="canonical" href="https://firstdial.co.uk/find.html">
 <meta name="theme-color" content="#f6f2ea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="First Dial">
 <meta property="og:title" content="Find the RQL | First Dial">
-<meta property="og:description" content="Find the RQL, a one-minute game: 96 companies, 10 dials, and only 3 with a reason to call this week. See how hard it is to find them without research.">
+<meta property="og:description" content="Find the RQL, a one-minute game: 96 companies, 10 dials, and only 3 with a reason to call this week. Then dial from an RQL drop and see the difference.">
 <meta property="og:url" content="https://firstdial.co.uk/find.html">
 <meta property="og:image" content="https://firstdial.co.uk/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=23">
+<link rel="stylesheet" href="/assets/site.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,16 +43,30 @@
       <h1 class="page">Find the <span class="signal">RQL.</span></h1>
       <p>An RQL is a Research Qualified Lead: a company with a checked reason to take your call this week. You sell payroll for staff based overseas. Here are 96 companies from your list, and three of them are RQLs. You have 10 dials and 60 seconds.</p>
     </div>
-    <div class="game" id="game">
-      <div class="g-bar"><span><b id="g-dials">10</b> dials left</span><span><b id="g-time">60</b> seconds</span><span class="g-hint" id="g-hint">Pick a company to dial it.</span></div>
-      <div class="g-card" id="g-card" aria-live="polite"><p class="g-wait">Every dot is a company on your list. They all look the same. That is the problem.</p></div>
-      <div class="g-field" id="g-field" role="group" aria-label="96 companies. Choose one to dial."></div>
-      <div class="g-end" id="g-end" hidden>
-        <h2 id="g-end-h"></h2>
-        <p id="g-end-p"></p>
-        <div class="g-missed" id="g-missed"></div>
-        <div class="cta"><a class="btn" href="/contact.html#sample">Get 3 RQLs free</a><button type="button" class="btn ghost" id="g-again">Play again</button></div>
+    <div class="g-stage" id="g-stage">
+      <div class="g-bar"><span><b id="g-dials">10</b> <span id="g-dials-l">dials left</span></span><span><b id="g-time">60</b> <span id="g-time-l">seconds</span></span><span><b id="g-found">0</b> of 3 found</span><span class="g-hint" id="g-hint" aria-live="polite">Pick a company to dial it.</span></div>
+      <div class="g-board">
+        <div class="g-field" id="g-field" role="group" aria-label="96 companies. Choose one to dial."></div>
+        <div class="g-start" id="g-start">
+          <p class="g-round">Round 1 &middot; Your list</p>
+          <p class="g-start-h">96 companies. 3 RQLs. 10 dials. 60 seconds.</p>
+          <p>Every dot fits your profile. Pick one to see what your list says about it, then dial it, or research it first for 8 seconds.</p>
+          <button type="button" class="btn" id="g-go">Start dialling</button>
+        </div>
       </div>
+      <div class="g-panel" id="g-panel">
+        <div class="g-card" id="g-card" aria-live="polite"><p class="g-wait">Every dot is a company on your list. They all look the same. That is the problem.</p></div>
+      </div>
+    </div>
+    <div class="g-end" id="g-end" hidden>
+      <p class="g-round">The difference</p>
+      <div class="g-vs">
+        <div><small>Your list</small><b id="g-vs-1">0 of 3</b><span>in 10 dials</span></div>
+        <div class="rql"><small>An RQL drop</small><b>3 of 3</b><span>in 3 dials</span></div>
+      </div>
+      <p id="g-end-p">Every account in an RQL drop has already passed all five tests, so every dial starts with a reason to call. We find 30 a month for each campaign, so your team starts every week dialling green dots.</p>
+      <div class="cta"><a class="btn" href="/contact.html#sample">Get 3 RQLs free</a><button type="button" class="btn ghost" id="g-again">Play again</button><button type="button" class="btn ghost" id="g-copy">Copy my result</button></div>
+      <p class="g-copied" id="g-copied" aria-live="polite"></p>
     </div>
     <p class="fine">Every company in this game is invented. Nothing you do here is stored or sent.</p>
   </div>
@@ -75,6 +89,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=28" defer></script>
+<script src="/assets/site.js?v=29" defer></script>
 </body>
 </html>

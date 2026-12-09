@@ -282,10 +282,11 @@
    it writes the answers into an email in the visitor's own email app. */
 (function () {
   var KEY = '1db6ab9e-0094-4ff6-892d-78953c690be8';
-  // Game: find the qualified company. Invented companies. Nothing is stored or sent.
+  // Game: Find the RQL. Round 1 dials your list, round 2 dials an RQL drop. Invented companies. Nothing is stored or sent.
   var gField = document.getElementById('g-field');
   if (gField) {
     var gSectors = ['Hotels', 'Logistics', 'Furniture', 'Publishing', 'Foods', 'Energy', 'Travel', 'Retail', 'Biotech', 'Games', 'Insurance', 'Packaging', 'Telecoms', 'Education', 'Design', 'Freight'];
+    var gSuffix = ['Ltd', 'Group', 'UK', 'Holdings', 'Partners', 'Systems'];
     var gPlaces = ['Leeds', 'Bristol', 'Glasgow', 'Cardiff', 'Manchester', 'Belfast', 'Reading', 'Norwich'];
     var gFails = [
       ['Company', 'Twelve staff, all in one UK office. Too small for what you sell.'],
@@ -317,55 +318,155 @@
       People: 'Why it matters: a reason to call is only useful if it reaches the person who owns the problem.',
       Openers: 'Why it matters: if the change does not tie to what you sell, the call has no first line.'
     };
-    var gN = 96, gMax = 10, gSecs = 60;
-    var gCard = document.getElementById('g-card'), gEnd = document.getElementById('g-end'), gDials = document.getElementById('g-dials'), gTime = document.getElementById('g-time'), gHint = document.getElementById('g-hint');
-    var gLeft, gT, gTimer, gOver, gWinAt, gOrder, gUsed, gHit;
+    var gN = 96, gMax = 10, gSecs = 60, gCost = 8, gCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gStage = document.getElementById('g-stage'), gCard = document.getElementById('g-card'), gEnd = document.getElementById('g-end'), gStartBox = document.getElementById('g-start');
+    var gDials = document.getElementById('g-dials'), gDialsL = document.getElementById('g-dials-l'), gFound = document.getElementById('g-found'), gHint = document.getElementById('g-hint');
+    var gTime = document.getElementById('g-time'), gTimeL = document.getElementById('g-time-l');
+    var gRound, gLeft, gT, gTimer, gBusy, gOver, gWinAt, gOrder, gUsed, gHit, gTally, gNames, gFirst, gFirstDials, gSel, gFate, gSeq, gSeq2;
     var gShuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
-    var gFinish = function () {
-      gOver = true; clearInterval(gTimer); gField.classList.add('over');
-      [].forEach.call(gField.children, function (b, n) { if (gWinAt.indexOf(n) > -1 && !b.classList.contains('hit')) b.classList.add('was'); b.disabled = true; });
-      var used = gMax - gLeft, f = gHit.length, why = gT <= 0 ? 'Out of time.' : 'Out of dials.';
-      document.getElementById('g-end-h').innerHTML = f === 3 ? 'All three, in ' + used + ' dials.' : f ? why + ' You found ' + f + ' of 3.' : why + ' No reason to call.';
-      document.getElementById('g-end-p').innerHTML = f === 3
-        ? 'Well played, and lucky. Now find 30 of them a month, for every campaign, and check each one against a second source first. Or let us do it: every account in an RQL drop has already passed all five tests.'
-        : f ? 'Well played. The rest are in green. Now find 30 a month, for every campaign, and check each one against a second source first. Or let us do it: every account in an RQL drop has already passed all five tests.'
-        : 'The three in green had a reason to take your call this week. On a list they look like all the others. Every account in an RQL drop is a green one: it has already passed all five tests.';
-      gHint.textContent = f === 3 ? 'You found all three.' : 'The ones you missed are in green.';
-      var miss = gWins.filter(function (W, k) { return gHit.indexOf(k) < 0; });
-      document.getElementById('g-missed').innerHTML = !miss.length ? '' : '<p class="g-missed-h">' + (miss.length === 1 ? 'The one you missed, and why it was worth a call this week' : 'The ' + (miss.length === 2 ? 'two' : 'three') + ' you missed, and why each was worth a call this week') + '</p>' + miss.map(function (W) { return '<div class="g-miss"><h3>' + W[0] + '</h3><dl><dt>What changed</dt><dd>' + W[2] + '</dd><dt>Why it matters now</dt><dd>' + W[6] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl></div>'; }).join('');
-      gEnd.hidden = false;
+    var gSheet = function (on) { gStage.classList.toggle('sheet', on); };
+    var gShow = function (html, ok) { gCard.className = 'g-card' + (ok ? ' ok' : ''); gCard.innerHTML = html; gCard.scrollTop = 0; gSheet(true); };
+    var gBtn = function (k, label, ghost) { return '<button type="button" class="btn' + (ghost ? ' ghost' : '') + ' small" data-g="' + k + '">' + label + '</button>'; };
+    var gWinHtml = function (W, head) {
+      return '<small>' + head + '</small><h3>' + W[0] + '</h3><p class="g-sec">' + W[1] + '</p><p class="g-tag">Passes all five tests</p>' +
+        '<dl><dt>Trigger</dt><dd>' + W[2] + '</dd><dt>Evidence</dt><dd>' + W[3] + '</dd><dt>Why now</dt><dd>' + W[6] + '</dd><dt>Ask for</dt><dd>' + W[4] + '</dd><dt>Opener</dt><dd class="op">&ldquo;' + W[5] + '&rdquo;</dd></dl>';
     };
-    var gDial = function (n, b) {
-      if (gOver || b.classList.contains('dead') || b.classList.contains('hit')) return;
-      if (!gTimer) gTimer = setInterval(function () { gT--; gTime.textContent = Math.max(0, gT); if (gT <= 0) gFinish(); }, 1000);
-      gLeft--; gDials.textContent = gLeft;
+    var gName = function (n) { var w = gWinAt.indexOf(n); return w > -1 ? gWins[w][0] : gNames[n]; };
+    var gRow = function (n) {
+      var w = gWinAt.indexOf(n), sec = w > -1 ? gWins[w][1].split(',')[0] : gNames[n].split(' ')[1];
+      return '<div class="g-row"><div><span>Sector</span>' + sec + '</div><div><span>Staff</span>' + (90 + (n * 37) % 380) + '</div><div><span>Base</span>' + gPlaces[(n * 7) % gPlaces.length] + '</div></div>';
+    };
+    var gCount = function () { gDials.textContent = gLeft; gFound.textContent = gHit.length; };
+    var gTick = function () { gTime.textContent = Math.max(0, gT); gTime.classList.toggle('low', gRound === 1 && gT <= 10); };
+    var gFateOf = function (n) { if (gFate[n] === undefined) { gFate[n] = gOrder[gUsed % gOrder.length]; gUsed++; } return gFails[gFate[n]]; };
+    var gUnsel = function () { if (gSel !== null && gField.children[gSel]) gField.children[gSel].classList.remove('sel'); gSel = null; };
+    var gEndRound1 = function (why) {
+      gOver = true; clearInterval(gTimer); gTimer = null; gUnsel();
+      [].forEach.call(gField.children, function (b) { b.disabled = true; });
+      gFirst = gHit.length; gFirstDials = gMax - gLeft;
+      var keys = Object.keys(gTally).sort(function (x, y) { return gTally[y] - gTally[x]; });
+      gHint.textContent = why + (gFirst ? ' You found ' + gFirst + ' of 3.' : ' No reason to call.');
+      var html = '<div class="g-next"><p><b>' + why + ' ' + (gFirst ? 'You found ' + gFirst + ' of 3.' : 'No reason to call.') + '</b>' +
+        (keys.length ? ' Where your picks failed:</p><ul class="g-chips">' + keys.map(function (k) { return '<li>' + k + '<b>' + gTally[k] + '</b></li>'; }).join('') + '</ul>' : '</p>') +
+        gBtn('r2', 'Now dial from an RQL drop') + '</div>';
+      if (gCard.querySelector('.g-acts, .g-close')) gShow('<small>Round 1 &middot; Your list</small>' + html, false);
+      else gCard.insertAdjacentHTML('beforeend', html);
+      gSheet(true);
+    };
+    var gStartRound2 = function () {
+      gRound = 2; gOver = false; gLeft = 3; gHit = []; gSeq2 = [];
+      gDialsL.textContent = 'dials in the drop'; gCount(); gTime.textContent = '–'; gTime.classList.remove('low'); gTimeL.textContent = 'no research needed';
+      gField.classList.add('r2');
+      [].forEach.call(gField.children, function (b, n) { b.className = gWinAt.indexOf(n) > -1 ? 'lit' : ''; b.disabled = gWinAt.indexOf(n) < 0; });
+      gHint.textContent = 'Round 2. Three dials, three reasons to call.';
+      gCard.className = 'g-card'; gCard.innerHTML = '<p class="g-round">Round 2 &middot; An RQL drop</p><p class="g-wait">Same list. This time the research is done: the three green dots are the accounts in your drop. Dial each one.</p>';
+      gSheet(false);
+      gStage.scrollIntoView({ block: 'start', behavior: gCalm ? 'auto' : 'smooth' });
+    };
+    var gFinal = function () {
+      gSheet(false);
+      document.getElementById('g-vs-1').textContent = gFirst + ' of 3';
+      document.getElementById('g-vs-1').nextElementSibling.textContent = 'in ' + gFirstDials + ' dial' + (gFirstDials === 1 ? '' : 's');
+      document.getElementById('g-copied').textContent = '';
+      gEnd.hidden = false;
+      gEnd.scrollIntoView({ block: 'start', behavior: gCalm ? 'auto' : 'smooth' });
+    };
+    var gAfter = function () {
+      if (gRound === 1 && (gLeft <= 0 || gHit.length === 3)) gEndRound1(gHit.length === 3 ? 'All three found.' : 'Out of dials.');
+      else if (gRound === 2 && gLeft <= 0) { gOver = true; gCard.insertAdjacentHTML('beforeend', '<div class="g-next"><p><b>Three dials, three reasons to call.</b></p>' + gBtn('end', 'See the difference') + '</div>'); }
+    };
+    var gDialNow = function (n) {
+      var b = gField.children[n];
+      gBusy = true; gUnsel();
       [].forEach.call(gField.querySelectorAll('.now'), function (o) { o.classList.remove('now'); });
-      var w = gWinAt.indexOf(n);
-      if (w > -1) {
-        var W = gWins[w]; b.classList.add('hit');
-        gCard.className = 'g-card ok';
-        gCard.innerHTML = '<small>Dial ' + (gMax - gLeft) + ' of ' + gMax + '</small><h3>' + W[0] + '</h3><p class="g-sec">' + W[1] + '</p><p class="g-why"><b>Passes all five</b>A reason to call this week.</p><dl><dt>Trigger</dt><dd>' + W[2] + '</dd><dt>Evidence</dt><dd>' + W[3] + '</dd><dt>Why now</dt><dd>' + W[6] + '</dd><dt>Ask for</dt><dd>' + W[4] + '</dd><dt>Opener</dt><dd>&ldquo;' + W[5] + '&rdquo;</dd></dl>';
-        gHit.push(w); gHint.textContent = gHit.length === 3 ? '' : 'Found one. ' + (3 - gHit.length) + ' still to find.';
-        if (gHit.length === 3 || gLeft <= 0) gFinish(); return;
-      }
-      var F = gFails[gOrder[gUsed % gOrder.length]]; gUsed++;
-      b.classList.add('dead', 'now'); b.setAttribute('aria-label', 'Dialled. Failed the ' + F[0] + ' test.');
-      gCard.className = 'g-card';
-      gCard.innerHTML = '<small>Dial ' + (gMax - gLeft) + ' of ' + gMax + '</small><h3>Example ' + gSectors[n % gSectors.length] + ' Ltd</h3><p class="g-sec">' + gPlaces[(n * 7) % gPlaces.length] + '</p><p class="g-why"><b>Fails: ' + F[0] + '</b>' + F[1] + '</p><p class="g-matter">' + gWhy[F[0]] + '</p>';
-      gHint.textContent = 'No reason to call. Try another.';
-      if (gLeft <= 0) gFinish();
+      gHint.textContent = 'Dialling…'; b.classList.add('ring');
+      setTimeout(function () {
+        b.classList.remove('ring'); gBusy = false;
+        if (gOver && gRound === 1) return;
+        gLeft--;
+        var w = gWinAt.indexOf(n), of = gRound === 1 ? gMax : 3, head = 'Dial ' + (of - gLeft) + ' of ' + of;
+        if (w > -1) {
+          b.classList.remove('lit', 'res-ok'); b.classList.add('hit'); b.disabled = true; gHit.push(w); gCount();
+          (gRound === 1 ? gSeq : gSeq2).push(1);
+          gShow(gWinHtml(gWins[w], head) + (gLeft > 0 && gHit.length < 3 ? '<div class="g-acts" style="margin-top:1rem">' + gBtn('close', gRound === 1 ? 'Keep dialling' : 'Next dial', true) + '</div>' : ''), true);
+          gHint.textContent = gRound === 1 ? 'Found one. ' + (3 - gHit.length) + ' still to find.' : (gLeft ? gLeft + ' to go.' : 'Every dial had a reason.');
+        } else {
+          var F = gFateOf(n); gSeq.push(0);
+          gTally[F[0]] = (gTally[F[0]] || 0) + 1; gCount();
+          b.classList.add('dead', 'now'); b.disabled = true; b.setAttribute('aria-label', gNames[n] + '. Dialled. Failed the ' + F[0] + ' test.');
+          gShow('<small>' + head + '</small><h3>' + gNames[n] + '</h3>' + gRow(n) + '<p class="g-tag">Fails: ' + F[0] + '</p><p class="g-say">' + F[1] + '</p><p class="g-matter">' + gWhy[F[0]] + '</p>' + (gLeft > 0 ? '<div class="g-acts" style="margin-top:1rem">' + gBtn('close', 'Keep dialling', true) + '</div>' : ''), false);
+          gHint.textContent = 'No reason to call. Try another.';
+        }
+        gAfter();
+      }, gCalm ? 0 : 650);
+    };
+    var gResearch = function (n) {
+      var b = gField.children[n];
+      gBusy = true; gUnsel(); gT -= gCost; gTick();
+      gHint.textContent = 'Researching… 8 seconds gone.'; b.classList.add('ring', 'res');
+      setTimeout(function () {
+        b.classList.remove('ring', 'res'); gBusy = false;
+        var w = gWinAt.indexOf(n);
+        if (w > -1) {
+          b.classList.add('res-ok'); b.setAttribute('aria-label', gWins[w][0] + '. Researched: passes all five tests.');
+          gShow('<small>Research &middot; 8 seconds</small><h3>' + gWins[w][0] + '</h3><p class="g-sec">' + gWins[w][1] + '</p><p class="g-tag">Passes all five tests</p><dl><dt>Trigger</dt><dd>' + gWins[w][2] + '</dd><dt>Evidence</dt><dd>' + gWins[w][3] + '</dd></dl><div class="g-acts" style="margin-top:1rem">' + gBtn('dial:' + n, 'Dial it') + '</div>', true);
+          gHint.textContent = 'This one has a reason to call. Dial it.';
+          gSel = n;
+        } else {
+          var F = gFateOf(n);
+          gTally[F[0]] = (gTally[F[0]] || 0) + 1;
+          b.classList.add('res-no'); b.disabled = true; b.setAttribute('aria-label', gNames[n] + '. Researched: fails the ' + F[0] + ' test.');
+          gShow('<small>Research &middot; 8 seconds</small><h3>' + gNames[n] + '</h3>' + gRow(n) + '<p class="g-tag">Fails: ' + F[0] + '</p><p class="g-say">' + F[1] + '</p><p class="g-matter">No dial wasted, but 8 seconds gone.</p><div class="g-acts" style="margin-top:1rem">' + gBtn('close', 'Keep looking', true) + '</div>', false);
+          gHint.textContent = 'Not this one. Keep looking.';
+        }
+        if (gT <= 0) gEndRound1('Out of time.');
+      }, gCalm ? 0 : 900);
+    };
+    var gPick = function (n, b) {
+      if (gOver || gBusy || b.disabled) return;
+      if (gRound === 2) { gDialNow(n); return; }
+      if (!gTimer) gTimer = setInterval(function () { if (gBusy) return; gT--; gTick(); if (gT <= 0) gEndRound1('Out of time.'); }, 1000);
+      if (b.classList.contains('res-ok')) { gDialNow(n); return; }
+      gUnsel(); gSel = n; b.classList.add('sel');
+      gShow('<small>What your list shows</small><h3>' + gName(n) + '</h3>' + gRow(n) + '<p class="g-note">It fits your profile, like every other dot. Nothing here says why they would take your call this week.</p><div class="g-acts">' + gBtn('dial:' + n, 'Dial it') + gBtn('res:' + n, 'Research it &middot; 8 seconds', true) + '</div>', false);
+      gHint.textContent = 'Dial it, or research it first.';
     };
     var gStart = function () {
-      clearInterval(gTimer); gTimer = null; gOver = false; gLeft = gMax; gT = gSecs; gUsed = 0; gHit = [];
+      clearInterval(gTimer); gTimer = null;
+      gRound = 1; gOver = false; gBusy = false; gLeft = gMax; gT = gSecs; gUsed = 0; gHit = []; gTally = {}; gFate = {}; gSel = null; gSeq = []; gSeq2 = [];
       gOrder = gShuffle(gFails.map(function (f, n) { return n; }));
       gWinAt = gShuffle(Array.apply(null, Array(gN)).map(function (x, n) { return n; })).slice(0, 3);
       gShuffle(gWins);
-      gDials.textContent = gLeft; gTime.textContent = gT; gHint.textContent = 'Pick a company to dial it.';
-      gEnd.hidden = true; gField.classList.remove('over'); gField.innerHTML = '';
-      gCard.className = 'g-card'; gCard.innerHTML = '<p class="g-wait">Every dot is a company on your list. They all look the same. That is the problem.</p>';
-      for (var n = 0; n < gN; n++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Company ' + (n + 1) + ', not dialled'); b.innerHTML = '<i></i>'; (function (n, b) { b.addEventListener('click', function () { gDial(n, b); }); })(n, b); gField.appendChild(b); }
+      var names = []; gSectors.forEach(function (s) { gSuffix.forEach(function (x) { names.push('Example ' + s + ' ' + x); }); }); gNames = gShuffle(names);
+      gDialsL.textContent = 'dials left'; gTimeL.textContent = 'seconds'; gCount(); gTick(); gHint.textContent = 'Pick a company.';
+      gEnd.hidden = true; gField.classList.remove('r2'); gField.innerHTML = ''; gSheet(false);
+      gCard.className = 'g-card'; gCard.innerHTML = '<p class="g-round">Round 1 &middot; Your list</p><p class="g-wait">Every dot is a company on your list. They all look the same. That is the problem.</p>';
+      for (var n = 0; n < gN; n++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', gNames[n] + ', not dialled'); b.innerHTML = '<i></i>'; (function (n, b) { b.addEventListener('click', function () { gPick(n, b); }); })(n, b); gField.appendChild(b); }
     };
-    document.getElementById('g-again').addEventListener('click', function () { gStart(); gField.scrollIntoView({ block: 'center' }); });
+    gCard.addEventListener('click', function (e) {
+      var g = e.target.getAttribute && e.target.getAttribute('data-g'); if (!g) return;
+      if (g === 'close') { gUnsel(); gSheet(false); gHint.textContent = 'Pick a company.'; }
+      else if (g === 'r2') gStartRound2();
+      else if (g === 'end') gFinal();
+      else if (g.indexOf('dial:') === 0 && !gBusy && !gOver) gDialNow(+g.slice(5));
+      else if (g.indexOf('res:') === 0 && !gBusy && !gOver) gResearch(+g.slice(4));
+    });
+    document.getElementById('g-go').addEventListener('click', function () {
+      gStartBox.hidden = true;
+      if (window.matchMedia('(max-width: 760px)').matches) gStage.scrollIntoView({ block: 'start', behavior: gCalm ? 'auto' : 'smooth' });
+      if (!gTimer) gTimer = setInterval(function () { if (gBusy) return; gT--; gTick(); if (gT <= 0) gEndRound1('Out of time.'); }, 1000);
+      var f0 = gField.querySelector('button'); if (f0) f0.focus({ preventScroll: true });
+    });
+    document.getElementById('g-again').addEventListener('click', function () { gStart(); gStartBox.hidden = false; gStage.scrollIntoView({ block: 'start' }); });
+    document.getElementById('g-copy').addEventListener('click', function () {
+      var dots = function (a) { return a.map(function (x) { return x ? '🟢' : '⚫'; }).join(''); };
+      var txt = 'Find the RQL\nMy list: ' + gFirst + ' of 3 in ' + gFirstDials + ' dial' + (gFirstDials === 1 ? '' : 's') + '\n' + (gSeq.length ? dots(gSeq) + '\n' : '') +
+        'An RQL drop: 3 of 3 in 3 dials\n' + dots([1, 1, 1]) + '\nfirstdial.co.uk/find.html';
+      var out = document.getElementById('g-copied');
+      var done = function () { out.textContent = 'Copied. Paste it wherever you like.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { out.textContent = txt; });
+      else out.textContent = txt;
+    });
     gStart();
   }
 
