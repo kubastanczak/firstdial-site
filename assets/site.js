@@ -402,8 +402,11 @@
     };
     var gResearch = function (n) {
       var b = gField.children[n];
-      gBusy = true; gUnsel(); gT -= gCost; gTick();
-      gHint.textContent = 'Researching… 8 seconds gone.'; b.classList.add('ring', 'res');
+      gBusy = true; gUnsel();
+      var gFrom = gT, gStep = 0; gT -= gCost;
+      var gRun = setInterval(function () { gStep++; gTime.textContent = Math.max(0, gFrom - gStep); if (gStep >= gCost) { clearInterval(gRun); gTick(); } }, gCalm ? 1 : 100);
+      gTimeL.insertAdjacentHTML('afterend', '<em class="g-cost">\u22128s</em>'); setTimeout(function () { var c = gStage.querySelector('.g-cost'); if (c) c.remove(); }, 1300);
+      gHint.textContent = 'Researching\u2026'; b.classList.add('ring', 'res');
       setTimeout(function () {
         b.classList.remove('ring', 'res'); gBusy = false;
         var w = gWinAt.indexOf(n);
