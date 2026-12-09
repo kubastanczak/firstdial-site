@@ -960,3 +960,6 @@ html:not(.js) .roles button { cursor: default; }
 @media (min-width: 901px) {
   .hero.v3 .hero-copy { padding-top: 0; top: var(--ht, 6.5rem); margin-top: var(--hm, clamp(1.5rem, 4vh, 3.5rem)); margin-bottom: var(--hb, 0px); }
 }
+
+/* Funnel: centre the writing against the funnel steps, not the hover note under them (9 Dec) */
+@media (min-width: 901px) { .funnel-wrap .section-head { padding-bottom: 6.6rem; } }
