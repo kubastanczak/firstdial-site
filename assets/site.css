@@ -955,3 +955,8 @@ html:not(.js) .roles button { cursor: default; }
 }
 
 .hero.v3 { overflow: clip; }
+
+/* Hero text centred in the visible screen on load, then follows the card down (9 Dec). site.js sets --ht and --hm. */
+@media (min-width: 901px) {
+  .hero.v3 .hero-copy { padding-top: 0; top: var(--ht, 6.5rem); margin-top: var(--hm, clamp(1.5rem, 4vh, 3.5rem)); }
+}

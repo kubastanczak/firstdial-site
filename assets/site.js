@@ -624,3 +624,22 @@
   }
   document.addEventListener('click', function () { if (touch) { for (var k = 0; k < rules.length; k++) { rules[k].classList.remove('on'); rules[k].removeAttribute('data-tap'); } rest(); } });
 })();
+
+// Hero copy: centre it in the visible screen below the header, and keep it there while it follows the card (wide screens only)
+(function () {
+  var c = document.querySelector('.hero.v3 .hero-copy');
+  if (!c || !window.matchMedia) return;
+  var mq = window.matchMedia('(min-width: 901px)');
+  var fit = function () {
+    if (!mq.matches) { c.style.removeProperty('--ht'); c.style.removeProperty('--hm'); return; }
+    var hd = document.querySelector('.site-header'), hh = hd ? hd.offsetHeight : 68, vh = window.innerHeight, h = c.offsetHeight;
+    var top = hh + Math.max(16, (vh - hh - h) / 2);
+    c.style.setProperty('--hm', '0px');
+    var y0 = c.getBoundingClientRect().top + window.pageYOffset;
+    c.style.setProperty('--ht', Math.round(top) + 'px');
+    c.style.setProperty('--hm', Math.max(0, Math.round(top - y0)) + 'px');
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
