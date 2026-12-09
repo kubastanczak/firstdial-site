@@ -145,7 +145,7 @@
     var samples = [{
       co: 'Example Software Ltd', sec: 'B2B software &middot; United Kingdom',
       trig: 'Announced its first office in Germany.' + src('Public link', 6),
-      ev: 'Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.' + src('Second public link', 3),
+      ev: 'Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.' + src('Evidence link', 3),
       roles: [
         ['Head of People Operations', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because you&rsquo;ve just opened in Berlin and you&rsquo;re advertising for a payroll administrator to pay your first eight hires there, and we run German payroll for UK companies so that job never lands on your team.'],
         ['Chief Financial Officer', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because the Berlin office puts you under German payroll rules for the first time and you&rsquo;re about to add a salaried role to handle them, and that role is the cost we take away.'],

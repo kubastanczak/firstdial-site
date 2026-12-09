@@ -291,7 +291,7 @@ h1.page { font-size: clamp(1.8rem, 4.2vw, 2.9rem); }
 .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 800px) { .links { grid-template-columns: 1fr; } }
 .link-card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.6rem 1.5rem; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
-.link-card:hover { border-color: var(--signal); transform: translateY(-2px); }
+.link-card:hover { border-color: var(--signal); box-shadow: 0 18px 40px -28px var(--shade); }
 .link-card h2 { font-size: 1.25rem; }
 .link-card p { color: var(--muted); margin: 0.7rem 0 1.4rem; flex: 1; }
 .link-card span { color: var(--signal); font-weight: 650; }
@@ -451,7 +451,7 @@ main > section:last-child { border-bottom: 0; }
 @media (max-width: 1000px) { .props { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .props { grid-template-columns: 1fr; } }
 .prop { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem 1.4rem 1.6rem; transition: border-color 0.2s ease, transform 0.2s ease; }
-.prop:hover { border-color: color-mix(in srgb, var(--signal) 55%, var(--line)); transform: translateY(-3px); }
+.prop:hover { border-color: color-mix(in srgb, var(--signal) 55%, var(--line)); box-shadow: 0 18px 40px -28px var(--shade); }
 .prop em { font-family: var(--display); font-style: normal; font-size: 0.85rem; color: var(--signal); display: block; margin-bottom: 1.4rem; }
 .prop h3 { font-size: 1.08rem; }
 .prop p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin: 0.7rem 0 0; }
@@ -914,7 +914,7 @@ html:not(.js) .roles button { cursor: default; }
 .pd { height: 5.6rem; margin: -0.4rem 0 1.2rem; display: flex; flex-wrap: wrap; align-content: center; gap: 0.4rem; font-size: 0.78rem; }
 .pd span { padding: 0.28rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); white-space: nowrap; }
 .pd .g { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); font-weight: 600; }
-.pd1 .x { text-decoration: line-through; text-decoration-color: var(--muted); opacity: 0.75; }
+.pd1 .x { text-decoration: line-through; text-decoration-color: var(--muted); }
 .pd1 { display: grid; grid-template-columns: repeat(2, max-content); align-content: center; }
 .pd1 .g { grid-column: 1 / -1; justify-self: start; }
 .pd2 { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 0.4rem; row-gap: 0; }
@@ -925,3 +925,26 @@ html:not(.js) .roles button { cursor: default; }
 .pd3 .bar b { display: block; height: 100%; width: 55%; background: var(--signal); border-radius: 999px; }
 .pd3 .lab { display: flex; justify-content: flex-start; align-items: center; gap: 0.4rem; }
 .pd3 .lab span:first-child { background: none; border-color: transparent; padding-left: 0; }
+
+/* Polish 9 Dec: hero copy sits at the top so its buttons show on laptop screens */
+@media (min-width: 901px) {
+  .hero.v3 .wrap { align-items: start; }
+  .hero.v3 .hero-copy { padding-top: clamp(1.5rem, 4vh, 3.5rem); }
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  .hero.v3 { padding-top: clamp(2.5rem, 6vh, 4rem); }
+}
+
+/* Polish 9 Dec: readable inactive rows on How it works (was faded by opacity) */
+.s-row { opacity: 1; color: var(--muted); }
+.stage-card[data-active="1"] [data-t="1"], .stage-card[data-active="2"] [data-t="2"], .stage-card[data-active="3"] [data-t="3"], .stage-card[data-active="4"] [data-t="4"], .stage-card[data-active="5"] [data-t="5"] { color: var(--text); }
+/* Polish 9 Dec: cards arrive one after another */
+.js .props.reveal > *, .js .month.reveal > li, .js .promises.reveal > * { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease; }
+.js .props.reveal.in > *, .js .month.reveal.in > li, .js .promises.reveal.in > * { opacity: 1; transform: none; }
+.js .props.reveal.in > :nth-child(2), .js .month.reveal.in > li:nth-child(2), .js .promises.reveal.in > :nth-child(2) { transition-delay: 0.08s, 0.08s, 0s, 0s; }
+.js .props.reveal.in > :nth-child(3), .js .month.reveal.in > li:nth-child(3), .js .promises.reveal.in > :nth-child(3) { transition-delay: 0.16s, 0.16s, 0s, 0s; }
+.js .props.reveal.in > :nth-child(4), .js .month.reveal.in > li:nth-child(4), .js .promises.reveal.in > :nth-child(4) { transition-delay: 0.24s, 0.24s, 0s, 0s; }
+.js .props.reveal.in > :nth-child(5), .js .month.reveal.in > li:nth-child(5), .js .promises.reveal.in > :nth-child(5) { transition-delay: 0.32s, 0.32s, 0s, 0s; }
+@media (prefers-reduced-motion: reduce) { .js .props.reveal > *, .js .month.reveal > li, .js .promises.reveal > * { opacity: 1; transform: none; transition: none; } }
+
+:root:not([data-theme="dark"]) .rule span { color: #136b3c; }
