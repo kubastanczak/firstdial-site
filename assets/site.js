@@ -400,7 +400,6 @@
       gSheet(false);
       document.getElementById('g-vs-1').textContent = gFirst + ' of 3';
       document.getElementById('g-vs-1').nextElementSibling.textContent = 'in ' + gFirstDials + ' dial' + (gFirstDials === 1 ? '' : 's');
-      document.getElementById('g-copied').textContent = '';
       gEnd.hidden = false;
       gEnd.scrollIntoView({ block: 'start', behavior: gCalm ? 'auto' : 'smooth' });
     };
@@ -495,15 +494,6 @@
       var f0 = gField.querySelector('button'); if (f0) f0.focus({ preventScroll: true });
     });
     document.getElementById('g-again').addEventListener('click', function () { gStart(); gStartBox.hidden = false; gStage.scrollIntoView({ block: 'start' }); });
-    document.getElementById('g-copy').addEventListener('click', function () {
-      var dots = function (a) { return a.map(function (x) { return x ? '🟢' : '⚫'; }).join(''); };
-      var txt = 'Find the RQL\nMy list: ' + gFirst + ' of 3 in ' + gFirstDials + ' dial' + (gFirstDials === 1 ? '' : 's') + '\n' + (gSeq.length ? dots(gSeq) + '\n' : '') +
-        'An RQL drop: 3 of 3 in 3 dials\n' + dots([1, 1, 1]) + '\nfirstdial.co.uk/find.html';
-      var out = document.getElementById('g-copied');
-      var done = function () { out.textContent = 'Copied. Paste it wherever you like.'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { out.textContent = txt; });
-      else out.textContent = txt;
-    });
     gStart();
   }
 
