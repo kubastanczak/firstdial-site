@@ -819,3 +819,34 @@ html:not(.js) .roles button { cursor: default; }
 .funnel-note { margin: 1.4rem auto 0; max-width: 30rem; min-height: 5.2rem; text-align: center; font-size: 1.02rem; line-height: 1.45; color: var(--text); }
 .funnel-note b { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--signal); margin-bottom: 0.35rem; }
 .funnel-note.hint span { color: var(--muted); font-size: 0.95rem; }
+
+/* Month: five cards, the drop's dots filling to 30. */
+.month { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+.month li { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.1rem 1.2rem; }
+.month li:not(:first-child) { border-top-color: var(--signal); }
+.month li.last { border-color: var(--signal); background: color-mix(in srgb, var(--signal) 8%, var(--panel)); }
+.month em { font-style: normal; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--signal); }
+.month b { display: block; font-size: 1.15rem; font-weight: 650; margin: 0.25rem 0 0.8rem; }
+.mdots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 0.7rem; max-width: 12rem; }
+@media (max-width: 520px) { .mdots { grid-template-columns: repeat(15, 1fr); max-width: 15rem; gap: 3px; } .month b { margin-bottom: 0.6rem; } }
+.mdots i { aspect-ratio: 1; border-radius: 50%; background: var(--line); }
+.mdots i.on { background: var(--signal); transition: transform 0.3s ease, opacity 0.3s ease; }
+.js .month:not(.in) .mdots i.on { opacity: 0; transform: scale(0.3); }
+.month li:nth-child(3) .mdots i.on { transition-delay: 0.15s; } .month li:nth-child(4) .mdots i.on { transition-delay: 0.3s; } .month li:nth-child(5) .mdots i.on { transition-delay: 0.45s; }
+.mtot { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.mtot b { display: inline; font-size: 1.05rem; margin: 0; color: var(--text); }
+.month li > span { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.mcall { margin-top: auto; padding-top: 0.8rem; font-size: 0.78rem; font-weight: 650; color: var(--text); }
+.mcall::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--signal); margin-right: 0.45em; vertical-align: 0.08em; }
+@media (max-width: 980px) { .month { grid-template-columns: repeat(2, minmax(0, 1fr)); } .month li:first-child { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .month { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .js .month:not(.in) .mdots i.on { opacity: 1; transform: none; } }
+
+/* Pricing: try it first and founding rate as two equal cards. */
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+.offers > div { display: flex; flex-direction: column; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--signal); border-radius: 1rem; padding: 1.3rem 1.4rem 1.4rem; }
+.offers em { font-style: normal; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--signal); margin-bottom: 0.6rem; }
+.offers b { font-size: 1.3rem; font-weight: 650; line-height: 1.25; margin-bottom: 0.45rem; }
+.offers span { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 1.1rem; }
+.offers .btn { margin-top: auto; text-decoration: none; }
+@media (max-width: 760px) { .offers { grid-template-columns: 1fr; } }
