@@ -850,3 +850,4 @@ html:not(.js) .roles button { cursor: default; }
 .offers span { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 1.1rem; }
 .offers .btn { margin-top: auto; text-decoration: none; }
 @media (max-width: 760px) { .offers { grid-template-columns: 1fr; } }
+.funnel-rule { grid-column: 1 / -1; margin: 0; }
