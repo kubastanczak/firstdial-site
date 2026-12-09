@@ -886,3 +886,26 @@ html:not(.js) .roles button { cursor: default; }
 .vsound[hidden] { display: none; }
 .vsound em { font-style: normal; }
 .vsound b { font-weight: inherit; }
+
+/* Contrast map in the ChatGPT question */
+.contrast { display: grid; gap: 0.9rem; margin: 0.4rem 0 1.1rem; max-width: 62rem; }
+.c-row { border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1rem 1rem; background: var(--panel); }
+.c-row small { display: block; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; }
+.c-row ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; }
+.c-row li { position: relative; font-size: 0.92rem; line-height: 1.35; padding: 0.6rem 0.7rem; border-radius: 10px; color: var(--text); background: var(--bg-2); display: flex; align-items: center; }
+.c-row li + li::before { content: ""; position: absolute; left: -1.6rem; top: 50%; width: 1.6rem; border-top: 2px solid var(--line); }
+.c-them li { border: 1px dashed var(--line); color: var(--muted); }
+.c-them li + li::before { border-top-style: dashed; }
+.c-them .c-end b { font-size: 1.2rem; margin-left: 0.35rem; color: var(--amber-text); }
+.c-us { border-color: var(--signal); }
+.c-us small { color: var(--signal); }
+.c-us li { border: 1px solid color-mix(in srgb, var(--signal) 35%, transparent); }
+.c-us li + li::before { border-top-color: var(--signal); }
+.c-us .c-end { background: var(--signal); color: var(--signal-ink); font-weight: 600; }
+.faq .c-out { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .c-row ol { grid-template-columns: 1fr; gap: 0.7rem; }
+  .c-row li + li::before { left: 1.2rem; top: -0.7rem; width: 0; height: 0.7rem; border-top: 0; border-left: 2px solid var(--line); }
+  .c-them li + li::before { border-left-style: dashed; }
+  .c-us li + li::before { border-left-color: var(--signal); }
+}
