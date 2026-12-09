@@ -885,3 +885,4 @@ html:not(.js) .roles button { cursor: default; }
 }
 .vsound[hidden] { display: none; }
 .vsound em { font-style: normal; }
+.vsound b { font-weight: inherit; }
