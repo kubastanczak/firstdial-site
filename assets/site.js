@@ -416,12 +416,19 @@
   });
 })();
 
-/* Funnel: hover, focus or tap a step to read what it leaves out. Nothing is stored or sent. */
+/* Funnel: a step's line shows only while that step is hovered, focused or tapped. Nothing is stored or sent. */
 (function () {
   var note = document.getElementById('funnel-note');
   if (!note) return;
   var steps = document.querySelectorAll('.funnel li[data-out]');
   var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  var hint = touch ? 'Tap a step to see what it leaves out.' : 'Hover over a step to see what it leaves out.';
+  function rest() {
+    for (var i = 0; i < steps.length; i++) steps[i].classList.remove('on');
+    note.classList.add('hint');
+    note.firstChild.textContent = '';
+    note.lastChild.textContent = hint;
+  }
   function show(li) {
     for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('on', steps[i] === li);
     note.classList.remove('hint');
@@ -429,13 +436,19 @@
     note.lastChild.textContent = li.getAttribute('data-out');
   }
   note.hidden = false;
-  note.classList.add('hint');
-  note.lastChild.textContent = touch ? 'Tap a step to see what it leaves out.' : 'Hover over a step to see what it leaves out.';
+  rest();
   for (var j = 0; j < steps.length; j++) {
     (function (li) {
       li.addEventListener('mouseenter', function () { show(li); });
+      li.addEventListener('mouseleave', function () { if (!touch) { rest(); li.blur(); } });
       li.addEventListener('focus', function () { show(li); });
-      li.addEventListener('click', function () { show(li); });
+      li.addEventListener('blur', rest);
+      li.addEventListener('click', function (e) {
+        if (touch && li.classList.contains('on') && li.getAttribute('data-tap') === '1') { li.removeAttribute('data-tap'); li.blur(); rest(); }
+        else { show(li); li.setAttribute('data-tap', '1'); }
+        e.stopPropagation();
+      });
     })(steps[j]);
   }
+  document.addEventListener('click', function () { if (touch) rest(); });
 })();
