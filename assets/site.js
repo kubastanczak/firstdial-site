@@ -556,5 +556,18 @@
       });
     })(steps[j]);
   }
-  document.addEventListener('click', function () { if (touch) rest(); });
+  // The two rules light up the funnel step they belong to.
+  var rules = document.querySelectorAll('.rules li[data-step]');
+  for (var r = 0; r < rules.length; r++) {
+    (function (ru) {
+      var li = steps[+ru.getAttribute('data-step')];
+      var on = function () { show(li); ru.classList.add('on'); };
+      var off = function () { ru.classList.remove('on'); rest(); };
+      ru.addEventListener('mouseenter', on); ru.addEventListener('focus', function () { if (!touch) on(); });
+      ru.addEventListener('mouseleave', function () { if (!touch) { off(); ru.blur(); } });
+      ru.addEventListener('blur', function () { if (!touch) off(); });
+      ru.addEventListener('click', function (e) { if (touch && ru.getAttribute('data-tap') === '1') { ru.removeAttribute('data-tap'); off(); } else { for (var k = 0; k < rules.length; k++) { rules[k].classList.remove('on'); rules[k].removeAttribute('data-tap'); } on(); ru.setAttribute('data-tap', '1'); } e.stopPropagation(); });
+    })(rules[r]);
+  }
+  document.addEventListener('click', function () { if (touch) { for (var k = 0; k < rules.length; k++) { rules[k].classList.remove('on'); rules[k].removeAttribute('data-tap'); } rest(); } });
 })();
