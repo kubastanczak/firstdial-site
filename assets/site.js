@@ -23,6 +23,36 @@
     }, { threshold: 0.5 }).observe(vid);
   }
 
+  // Film chapters (progress per chapter, click to jump) and the 'with sound' pill
+  var chap = document.getElementById('vchap'), vs = document.getElementById('vsound');
+  if (vid && chap) {
+    var cb = [].slice.call(chap.querySelectorAll('button')), ct = cb.map(function (b) { return +b.getAttribute('data-t'); });
+    var paint = function () {
+      var t = vid.currentTime, d = vid.duration || 42.3;
+      cb.forEach(function (b, i) {
+        var a = ct[i], z = i + 1 < ct.length ? ct[i + 1] : d;
+        var p = t <= a ? 0 : t >= z ? 100 : (t - a) / (z - a) * 100;
+        b.style.setProperty('--p', p.toFixed(1) + '%');
+        b.classList.toggle('on', t >= a && t < z);
+      });
+    };
+    vid.addEventListener('timeupdate', paint);
+    cb.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        vid.currentTime = ct[i]; var p = vid.play(); if (p && p.catch) p.catch(function () {}); paint();
+      });
+    });
+  }
+  if (vid && vs) {
+    var syncPill = function () { vs.hidden = !vid.muted; };
+    vid.addEventListener('volumechange', syncPill);
+    syncPill();
+    vs.addEventListener('click', function () {
+      vid.currentTime = 0; vid.muted = false;
+      var p = vid.play(); if (p && p.catch) p.catch(function () { vid.muted = true; vid.play(); });
+    });
+  }
+
   // Hero 'Watch it' button: scroll to the film and play it from the start with sound
   [].forEach.call(document.querySelectorAll('[data-watch]'), function (a) {
     a.addEventListener('click', function (ev) {

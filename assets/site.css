@@ -863,3 +863,25 @@ html:not(.js) .roles button { cursor: default; }
 .g-backrow:has(.g-back[hidden]) { display: none; }
 .g-back { color: var(--muted); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
 .g-back:hover { color: var(--text); text-decoration: underline; }
+.vbox { position: relative; }
+.vsound { position: absolute; right: 1rem; top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border-radius: 999px; border: 0; background: rgba(17, 20, 24, 0.82); color: #fff; font: inherit; font-weight: 650; font-size: 0.92rem; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); transition: transform 0.2s; }
+.vsound:hover { transform: translateY(-1px); }
+.vsound svg { color: #3ccf7f; }
+.vsound span { font-weight: 500; opacity: 0.7; padding-left: 0.5rem; border-left: 1px solid rgba(255,255,255,0.25); }
+.vchap { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+.vchap button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+.vchap button:hover, .vchap button.on { color: var(--text); }
+.vchap button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 0.2rem; }
+.vchap i { display: block; height: 3px; border-radius: 3px; background: var(--line); margin-bottom: 0.55rem; overflow: hidden; position: relative; }
+.vchap i::after { content: ""; position: absolute; inset: 0; width: var(--p, 0%); background: var(--signal); }
+.vchap b { color: var(--signal); font-weight: 650; margin-right: 0.25rem; }
+@media (max-width: 760px) {
+  .vchap { gap: 0.35rem; }
+  .vchap button { font-size: 0.72rem; line-height: 1.25; }
+  .vchap b { display: block; }
+  .vsound em { display: none; }
+  .vsound { right: auto; top: auto; left: 0.6rem; bottom: 0.6rem; padding: 0.45rem 0.75rem; font-size: 0.8rem; }
+  .vsound span { display: none; }
+}
+.vsound[hidden] { display: none; }
+.vsound em { font-style: normal; }
