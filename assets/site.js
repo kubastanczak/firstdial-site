@@ -484,12 +484,13 @@
     sample: ['Get 3 sample RQLs <span class="signal">free.</span>', 'Tell us about one live campaign. We reply within one working day. If RQLs will help, your 3 samples arrive within five working days. Nothing to sign. One sample per company.', 'Sample request', 'Request for 3 sample RQLs'],
     trial: ['Ask about a <span class="signal">trial batch.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before anything is paid. Sending this form commits you to nothing.', 'Trial batch enquiry', 'Enquiry: trial batch, 15 accounts, \u00a3375'],
     monthly: ['Start a <span class="signal">monthly campaign.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Monthly enquiry', 'Enquiry: monthly, 30 accounts, \u00a3750 a month'],
+    founding: ['Ask about the <span class="signal">founding rate.</span>', 'Tell us about the campaign. We reply within one working day with the founding rate and the founding meetings promise, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Founding rate enquiry', 'Enquiry: founding rate, \u00a3500 a month for three months, and the founding meetings promise'],
     quarterly: ['Ask about <span class="signal">quarterly.</span>', 'Tell us about the campaign. We reply within one working day, and we test your brief before your first month starts. Sending this form commits you to nothing.', 'Quarterly enquiry', 'Enquiry: quarterly, 30 accounts, \u00a3675 a month']
   };
   var wantH = document.getElementById('want-h'), wantP = document.getElementById('want-p');
   var want = function () { var c = f.querySelector('input[name=want]:checked'); return c && WANT[c.value] ? c.value : 'sample'; };
   var showWant = function () { var w = WANT[want()]; if (wantH) wantH.innerHTML = w[0]; if (wantP) wantP.textContent = w[1]; };
-  var m = /[?&]plan=(trial|monthly|quarterly)\b/.exec(window.location.search);
+  var m = /[?&]plan=(trial|monthly|quarterly|founding)\b/.exec(window.location.search);
   if (m) { var pick = f.querySelector('input[name=want][value=' + m[1] + ']'); if (pick) pick.checked = true; }
   [].forEach.call(f.querySelectorAll('input[name=want]'), function (r) { r.addEventListener('change', showWant); });
   showWant();
