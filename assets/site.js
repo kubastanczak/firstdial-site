@@ -415,3 +415,27 @@
       });
   });
 })();
+
+/* Funnel: hover, focus or tap a step to read what it leaves out. Nothing is stored or sent. */
+(function () {
+  var note = document.getElementById('funnel-note');
+  if (!note) return;
+  var steps = document.querySelectorAll('.funnel li[data-out]');
+  var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  function show(li) {
+    for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('on', steps[i] === li);
+    note.classList.remove('hint');
+    note.firstChild.textContent = li.getAttribute('data-k');
+    note.lastChild.textContent = li.getAttribute('data-out');
+  }
+  note.hidden = false;
+  note.classList.add('hint');
+  note.lastChild.textContent = touch ? 'Tap a step to see what it leaves out.' : 'Hover over a step to see what it leaves out.';
+  for (var j = 0; j < steps.length; j++) {
+    (function (li) {
+      li.addEventListener('mouseenter', function () { show(li); });
+      li.addEventListener('focus', function () { show(li); });
+      li.addEventListener('click', function () { show(li); });
+    })(steps[j]);
+  }
+})();

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=22">
+<link rel="stylesheet" href="/assets/site.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -123,13 +123,16 @@
       <h2>Most companies don&rsquo;t make the list.</h2>
       <p>We start with companies that fit the profile you give us and keep only the ones that pass every test. What reaches your team is what is left.</p>
     </div>
-    <ol class="funnel reveal" aria-label="How a market narrows to 30 accounts">
-      <li style="--w:100%"><span>Companies that fit the profile</span></li>
-      <li style="--w:78%"><span>With a dated trigger</span></li>
-      <li style="--w:58%"><span>And a second source</span></li>
-      <li style="--w:42%"><span>And the right role to reach</span></li>
-      <li style="--w:30%" class="last"><span>30 RQLs</span></li>
-    </ol>
+    <div class="funnel-box">
+      <ol class="funnel reveal" aria-label="How a market narrows to 30 accounts">
+        <li style="--w:100%" tabindex="0" data-k="Left out" data-out="Every company outside your profile, and every name on your exclusion list."><span>Companies that fit the profile</span></li>
+        <li style="--w:78%" tabindex="0" data-k="Left out" data-out="Companies where nothing has changed. No change, no reason to call this week."><span>With a dated trigger</span></li>
+        <li style="--w:58%" tabindex="0" data-k="Left out" data-out="Changes we cannot back up. One headline is not evidence."><span>And a second source</span></li>
+        <li style="--w:42%" tabindex="0" data-k="Left out" data-out="Accounts where we cannot identify who owns the problem."><span>And the right role to reach</span></li>
+        <li style="--w:30%" tabindex="0" data-k="What is left" data-out="30 accounts a month, each with a checked reason to call and an opener for every role." class="last"><span>30 RQLs</span></li>
+      </ol>
+      <p class="funnel-note" id="funnel-note" aria-live="polite" hidden><b></b><span></span></p>
+    </div>
   </div>
 </section>
 
@@ -243,6 +246,6 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=26" defer></script>
+<script src="/assets/site.js?v=27" defer></script>
 </body>
 </html>

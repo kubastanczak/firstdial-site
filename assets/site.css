@@ -760,3 +760,13 @@ html:not(.js) .roles button { cursor: default; }
 .promises b { display: block; font-size: 1.2rem; font-weight: 650; line-height: 1.25; margin-bottom: 0.55rem; }
 .promises span { display: block; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
 @media (max-width: 860px) { .promises { grid-template-columns: 1fr; } }
+
+/* Funnel: each step says what it leaves out, on hover, focus or tap. */
+.funnel-box { min-width: 0; }
+.funnel li[tabindex] { cursor: pointer; }
+.funnel li[tabindex]:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.funnel li.on:not(.last) { border-color: var(--signal); color: var(--ink); }
+.funnel li.last.on { outline: 2px solid color-mix(in srgb, var(--signal) 45%, transparent); outline-offset: 3px; }
+.funnel-note { margin: 1.4rem auto 0; max-width: 30rem; min-height: 5.2rem; text-align: center; font-size: 1.02rem; line-height: 1.45; color: var(--ink); }
+.funnel-note b { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--signal); margin-bottom: 0.35rem; }
+.funnel-note.hint span { color: var(--muted); font-size: 0.95rem; }
