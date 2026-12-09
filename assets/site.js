@@ -23,6 +23,17 @@
     }, { threshold: 0.5 }).observe(vid);
   }
 
+  // Hero 'Watch it' button: scroll to the film and play it from the start with sound
+  [].forEach.call(document.querySelectorAll('[data-watch]'), function (a) {
+    a.addEventListener('click', function (ev) {
+      if (!vid) return;
+      ev.preventDefault();
+      document.getElementById('film').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      vid.currentTime = 0; vid.muted = false;
+      var p = vid.play(); if (p && p.catch) p.catch(function () { vid.muted = true; vid.play(); });
+    });
+  });
+
   // Reveal on scroll
   var items = [].slice.call(document.querySelectorAll('.reveal'));
   if (calm || !('IntersectionObserver' in window)) {
