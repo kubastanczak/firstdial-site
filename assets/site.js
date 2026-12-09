@@ -557,7 +557,7 @@
     })(steps[j]);
   }
   // The two rules light up the funnel step they belong to.
-  var rules = document.querySelectorAll('.rules li[data-step]');
+  var rules = document.querySelectorAll('.rules [data-step]');
   for (var r = 0; r < rules.length; r++) {
     (function (ru) {
       var li = steps[+ru.getAttribute('data-step')];
