@@ -731,15 +731,17 @@
   var cv = document.getElementById('scan-cv'); if (!cv) return;
   var cap = document.getElementById('scan-cap'), capH = document.getElementById('scan-h'), capS = document.getElementById('scan-s'), steps = [].slice.call(document.getElementById('scan-steps').children);
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var acct = document.getElementById('scan-acct'), arows = acct ? [].slice.call(acct.querySelectorAll('dl > div')) : [];
   var CAPS = [
     ['Your whole market, <i>watched.</i>', 'Every company in the territory and profile you set.'],
-    ['Scanned for <i>your signals.</i>', 'Only the changes we agreed with you count.'],
-    ['Every reason <i>checked twice.</i>', 'Proven with evidence, then checked again.'],
+    ['Scanned for <i>your signals.</i>', 'Only the changes we agreed with you, caught while they are fresh.'],
+    ['Every reason <i>checked twice.</i>', 'No evidence, no place on your list.'],
     ['The right people, <i>confirmed.</i>', 'Named contacts are confirmed still in post.'],
-    ['30 accounts, <i>ready to dial.</i>', 'Every month, in weekly drops, with an opener for each role.']];
-  var TAGS = ['Funding round', 'New office', 'Contract win', 'Acquisition', 'Hiring surge', 'New market', 'Product launch', 'New site'];
+    ['30 accounts, <i>every month.</i>', 'Delivered to your team in weekly drops.'],
+    ['Every one, <i>a reason to call.</i>', 'Your team knows why before they dial.']];
+  var TAGS = ['Funding round \u00b7 3 days ago', 'New office \u00b7 6 days ago', 'Contract win \u00b7 2 days ago', 'Acquisition \u00b7 5 days ago', 'Hiring surge \u00b7 4 days ago', 'New market \u00b7 9 days ago', 'Product launch \u00b7 2 days ago', 'New site \u00b7 7 days ago', 'New leader \u00b7 11 days ago'];
   var PEOPLE = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3], WEEK = [7, 8, 7, 8];
-  var T1 = 2.6, SW = 3.0, T2 = 6.0, TP = 9.3, T3 = 11.7, STG = 0.045, FLY = 0.85, TDONE = T3 + 0.45 + 29 * STG + FLY, TFADE = TDONE + 3.8, TEND = TFADE + 0.8;
+  var T1 = 2.6, SW = 3.0, T2 = 6.0, TP = 10.6, T3 = 13.0, STG = 0.045, FLY = 0.85, TDONE = T3 + 0.45 + 29 * STG + FLY, TOPEN = TDONE + 1.5, TFADE = TOPEN + 8.2, TEND = TFADE + 0.8;
   var G = '47,179,107', A = '233,162,11', INK = '246,242,234', MUT = '169,175,184';
   var ctx = cv.getContext('2d'), W = 0, H = 0, dots = [], chosen = [], pass = [], card = null, r0 = 2, SP = 16, FONT = '"Mona Sans", system-ui, sans-serif';
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -753,18 +755,21 @@
     var ox = (W - (cols - 1) * sp) / 2, oy = (H - (rows - 1) * sp) / 2;
     SP = sp; r0 = sp * 0.13; dots = [];
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) dots.push({ x: ox + i * sp, y: oy + j * sp, j: (rnd() - 0.5) * 0.25, sel: 0, i: i, r: j });
-    // 34 light up, 4 fail the second check, 30 land
+    // many light up, most fail the first check, more fail the second, 30 land
+    var few = W < 560, NSEL = few ? 60 : 98, NF2 = few ? 12 : 24;
     var idx = dots.map(function (_, k) { return k; }); chosen = [];
-    var room = function (d, gap) { return d.r >= 2 && d.i <= cols - 4 && chosen.every(function (c) { return Math.abs(c.x - d.x) > sp * gap || Math.abs(c.y - d.y) > sp * 2.4; }); };
-    [3.4, 2.6, 1.9].forEach(function (gap) {
+    var room = function (d, gap) { return d.r >= 1 && d.i >= 1 && d.i <= cols - 2 && chosen.every(function (c) { return Math.abs(c.x - d.x) > sp * gap || Math.abs(c.y - d.y) > sp * 1.9; }); };
+    [2.8, 2.1, 1.5, 1.1].forEach(function (gap) {
       var pool = idx.slice();
-      while (chosen.length < 34 && pool.length) { var d = dots[pool.splice(Math.floor(rnd() * pool.length), 1)[0]]; if (!d.sel && room(d, gap)) { d.sel = 1; chosen.push(d); } }
+      while (chosen.length < NSEL && pool.length) { var d = dots[pool.splice(Math.floor(rnd() * pool.length), 1)[0]]; if (!d.sel && room(d, gap)) { d.sel = 1; chosen.push(d); } }
     });
     chosen.sort(function (a, b) { return a.x - b.x || a.y - b.y; });
-    pass = [];
-    var tagEvery = W < 560 ? 6 : 4;
-    chosen.forEach(function (d, n) { d.o = n; d.sel = (n % 9 === 4) ? 2 : 1; d.tag = n % tagEvery === 1 ? TAGS[Math.floor(n / tagEvery) % TAGS.length] : null; if (d.sel === 1) pass.push(d); });
-    while (pass.length > 30) pass.pop().sel = 2;
+    var ord = chosen.map(function (_, k) { return k; }), sh = [];
+    while (ord.length) sh.push(ord.splice(Math.floor(rnd() * ord.length), 1)[0]);
+    sh.forEach(function (k, n) { chosen[k].sel = n < 30 ? 1 : n < 30 + NF2 ? 2 : 3; });
+    var tagEvery = few ? 12 : 10;
+    chosen.forEach(function (d, n) { d.o = n; d.tag = n % tagEvery === 4 ? TAGS[Math.floor(n / tagEvery) % TAGS.length] : null; });
+    pass = chosen.filter(function (d) { return d.sel === 1; });
     var small = W < 560, cw = small ? W * 0.92 : Math.min(W * 0.64, 800), ch = small ? Math.min(H * 0.84, 330) : Math.min(H * 0.84, 340);
     var pad = small ? 12 : 22, hh = small ? 40 : 48, lh = 24, rg = (ch - hh - lh - pad) / 8, colW = (cw - 2 * pad) / 4, tr = Math.min(rg * 0.27, 6.5);
     card = { x: (W - cw) / 2, y: (H - ch) / 2, w: cw, h: ch, pad: pad, hh: hh, lh: lh, colW: colW, tr: tr, small: small };
@@ -790,9 +795,9 @@
   };
   var draw = function (t) {
     ctx.clearRect(0, 0, W, H);
-    var out = t > TFADE ? 1 - clamp((t - TFADE) / (TEND - TFADE)) : 1;
+    var outAll = t > TFADE ? 1 - clamp((t - TFADE) / (TEND - TFADE)) : 1, open = clamp((t - TOPEN) / 0.45), out = outAll * (1 - 0.93 * open);
     var ca = clamp((t - T3) / 0.5), scanX = t >= T1 && t <= T1 + SW ? W * (t - T1) / SW : -1;
-    setStep(t < T1 ? 0 : t < T2 ? 1 : t < TP ? 2 : t < T3 ? 3 : 4);
+    setStep(t < T1 ? 0 : t < T2 ? 1 : t < TP ? 2 : t < T3 ? 3 : t < TOPEN ? 4 : 5);
     var k, d, st, a, q;
     // the market: a field that breathes while it is watched
     var w1 = (t - 0.7) * W * 0.55, w2 = (t - 1.6) * W * 0.55, cx = W / 2, cy = H / 2, ww = SP * 3;
@@ -834,8 +839,9 @@
       d = chosen[k]; st = T1 + SW * d.x / W;
       var lit = clamp((t - st) / 0.35), ap = clamp((t - d.x / W * 1.2 - 0.05) / 0.45);
       var x = d.x, y = d.y, col = lit > 0 ? G : INK, al = ap * (0.42 + 0.58 * lit), rad = r0 * (1 + 1.5 * pop(lit));
-      var c1 = T2 + 0.15 + d.o * 0.03, c2 = T2 + 1.45 + d.o * 0.03, p1 = clamp((t - c1) / 0.4), p2 = clamp((t - c2) / 0.4), gone = 0;
-      if (d.sel === 2 && p2 > 0) { col = A; gone = clamp((t - c2 - 0.6) / 0.6); al *= 1 - gone; }
+      var fx = d.x / W * 1.1, c1 = T2 + 0.2 + fx, c2 = T2 + 1.95 + fx, p1 = clamp((t - c1) / 0.4), p2 = clamp((t - c2) / 0.4), gone = 0, bad = 0;
+      if (d.sel === 3 && p1 > 0) { col = A; bad = p1; gone = clamp((t - c1 - 0.5) / 0.6); al *= 1 - gone; }
+      if (d.sel === 2 && p2 > 0) { col = A; bad = p2; gone = clamp((t - c2 - 0.5) / 0.6); al *= 1 - gone; }
       var m = d.sel === 1 && t > T3 ? ease((t - T3 - 0.45 - d.n * STG) / FLY) : 0;
       if (m > 0) { x += (d.tx - d.x) * m; y += (d.ty - d.y) * m - Math.sin(m * 3.1416) * SP * 1.2; rad += (card.tr - rad) * m; }
       if (lit > 0 && lit < 1) ring(x, y, rad + 16 * lit, (1 - lit) * 0.8 * out, G);
@@ -849,18 +855,19 @@
           ctx.fillStyle = 'rgba(' + INK + ',' + tg + ')'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(d.tag, tx0 + 9, ty0 + th / 2 + 1);
         }
       }
-      // two checks, drawn as two ticks; a few fail the second one
-      if (p1 > 0 && p1 < 1) ring(x, y, rad + 4 + 12 * p1, (1 - p1) * 0.9 * out, INK);
-      if (p2 > 0 && p2 < 1) ring(x, y, rad + 4 + 12 * p2, (1 - p2) * 0.9 * out, d.sel === 2 ? A : INK);
-      var ts = SP * 0.62, tkx = x + rad + SP * 0.62, ta = tickOut * out * (1 - gone);
-      if (p1 > 0) mark(tkx, y, ts * pop(p1), ta, G);
-      if (p2 > 0) mark(tkx + SP * 0.85, y, ts * pop(p2), ta, d.sel === 2 ? A : G, d.sel === 2);
+      // two checks: each pass adds a ring, each fail turns amber, gets a cross and drops out
+      var keep = (1 - m) * out;
+      if (p1 > 0 && p1 < 1) ring(x, y, rad + 4 + 12 * p1, (1 - p1) * 0.9 * out, d.sel === 3 ? A : INK);
+      if (p2 > 0 && p2 < 1 && d.sel !== 3) ring(x, y, rad + 4 + 12 * p2, (1 - p2) * 0.9 * out, d.sel === 2 ? A : INK);
+      if (d.sel !== 3 && p1 > 0) ring(x, y, rad + 3.2, 0.75 * p1 * (1 - gone) * keep, d.sel === 2 && p2 > 0 ? A : G, 1.4);
+      if (d.sel === 1 && p2 > 0) ring(x, y, rad + 6.6, 0.75 * p2 * keep, G, 1.4);
+      if (bad > 0) mark(x, y, SP * 0.95 * pop(bad), (1 - gone) * out, A, true);
       // the three roles to reach on each account, each confirmed; they fold into the account as it lands
       if (d.sel === 1 && t > TP) {
         for (q = 0; q < d.pc; q++) {
-          var pp = clamp((t - TP - 0.15 - d.o * 0.03 - q * 0.24) / 0.35); if (pp <= 0) continue;
+          var pp = clamp((t - TP - 0.15 - d.n * 0.03 - q * 0.24) / 0.35); if (pp <= 0) continue;
           var ang = (-90 + (q - (d.pc - 1) / 2) * 52) * 0.017453, dist = SP * 1.05 * (0.3 + 0.7 * pop(pp));
-          var px = d.x + Math.cos(ang) * dist, py = d.y + Math.sin(ang) * dist, pr = r0 * 1.55, cf = clamp((t - TP - 0.75 - d.o * 0.03 - q * 0.24) / 0.3);
+          var px = d.x + Math.cos(ang) * dist, py = d.y + Math.sin(ang) * dist, pr = r0 * 1.55, cf = clamp((t - TP - 0.75 - d.n * 0.03 - q * 0.24) / 0.3);
           if (m > 0) { var hx = d.tx + card.tr * 2.7 + q * card.tr * 2.3, hy = d.ty; px = x + (px - d.x) * (1 - m) + (hx - d.tx) * m; py = y + (py - d.y) * (1 - m) + (hy - d.ty) * m; pr += (card.tr * 0.62 - pr) * m; }
           if (m < 1) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px, py); ctx.strokeStyle = 'rgba(' + INK + ',' + 0.3 * pp * (1 - m) * out + ')'; ctx.lineWidth = 1; ctx.stroke(); }
           disc(px, py, pr, pp * out * (1 - m), INK);
@@ -869,6 +876,15 @@
       }
       if (d.sel === 1 && lit > 0) disc(x, y, rad * (2.7 - m * 0.9), 0.13 * lit * out, G);
       disc(x, y, rad * (1 - gone * 0.5), al * out, col);
+    }
+    if (pass[0] && t > TOPEN - 1.1 && t < TOPEN + 0.3) {
+      var pq = clamp((t - TOPEN + 1.1) / 0.5), pq2 = clamp((t - TOPEN + 0.6) / 0.5);
+      ring(pass[0].tx, pass[0].ty, card.tr + 3 + 16 * pq, (1 - pq) * outAll, INK, 2); ring(pass[0].tx, pass[0].ty, card.tr + 3 + 16 * pq2, (1 - pq2) * outAll, INK, 2);
+    }
+    if (acct) {
+      var oa = ease((t - TOPEN - 0.15) / 0.5) * outAll;
+      acct.style.opacity = oa; acct.style.transform = 'translate(-50%, -50%) scale(' + (0.94 + 0.06 * ease((t - TOPEN - 0.15) / 0.5)) + ')';
+      arows.forEach(function (r, i) { var ra = ease((t - TOPEN - 0.75 - i * 0.8) / 0.5); r.style.opacity = ra; r.style.transform = 'translateY(' + (1 - ra) * 10 + 'px)'; });
     }
   };
   var raf = null, t0 = 0, on = false;

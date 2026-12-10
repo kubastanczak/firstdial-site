@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=55">
+<link rel="stylesheet" href="/assets/site.css?v=56">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,10 +50,21 @@
     <figure class="scan" id="scan-fig">
       <figcaption>
         <p class="scan-cap" id="scan-cap" aria-hidden="true"><b id="scan-h">Your whole market, <i>watched.</i></b><span id="scan-s">Every company in the territory and profile you set.</span></p>
-        <ol class="scan-steps" id="scan-steps" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
-        <p class="scan-sr">We watch every company in the territory and profile you set. We scan for the signals agreed with you. Every reason to call is proven with evidence, then checked again. Named contacts are confirmed still in post. You get 30 accounts a month, ready to dial, with an opener for each role.</p>
+        <ol class="scan-steps" id="scan-steps" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <p class="scan-sr">We watch every company in the territory and profile you set. We scan for the signals agreed with you. Every reason to call is proven with evidence, then checked again. Named contacts are confirmed still in post. You get 30 accounts a month in weekly drops. For every one, your team knows why now, the proof, who to call and what to say.</p>
       </figcaption>
-      <canvas id="scan-cv" aria-hidden="true"></canvas>
+      <div class="scan-stage">
+        <canvas id="scan-cv" aria-hidden="true"></canvas>
+        <div class="scan-acct" id="scan-acct" aria-hidden="true">
+          <p class="sa-top"><b>Example Payments Ltd</b><span>1 of your 30 &middot; invented example</span></p>
+          <dl>
+            <div><dt>Why now</dt><dd>Acquired a second payments platform <em>5 days ago</em></dd></div>
+            <div><dt>The proof</dt><dd>Six security engineer roles advertised since the deal</dd></div>
+            <div><dt>Who to call</dt><dd>CTO, Head of Security, Head of Risk <em>confirmed in post</em></dd></div>
+            <div><dt>What to say</dt><dd class="say">&ldquo;I&rsquo;m calling because you&rsquo;ve just taken on a second platform, and we help security teams bring two estates under one set of controls.&rdquo;</dd></div>
+          </dl>
+        </div>
+      </div>
       <ul class="scan-proof"><li>A source link on every signal</li><li>Evidence on every account</li><li>Any account that fails a test is replaced</li></ul>
     </figure>
     <p class="rule">A database tells you who exists. <span>An RQL tells you why to call this week.</span></p>
@@ -191,6 +202,6 @@
   </div>
 </footer>
 <div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="/contact.html#sample" tabindex="-1">Get 3 RQLs free</a><span>Free, no commitment</span></div>
-<script src="/assets/site.js?v=58" defer></script>
+<script src="/assets/site.js?v=59" defer></script>
 </body>
 </html>
