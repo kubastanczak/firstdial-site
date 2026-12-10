@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works | First Dial</title>
-<meta name="description" content="The six gates and five tests every Research Qualified Lead passes, why fresh signals matter, and what arrives each week.">
+<meta name="description" content="How First Dial gets from your whole market to 30 researched accounts a month, the five tests each one passes, and what arrives each week.">
 <link rel="canonical" href="https://firstdial.co.uk/how-it-works.html">
 <meta name="theme-color" content="#f6f2ea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="First Dial">
 <meta property="og:title" content="How it works | First Dial">
-<meta property="og:description" content="The six gates and five tests every Research Qualified Lead passes, why fresh signals matter, and what arrives each week.">
+<meta property="og:description" content="How First Dial gets from your whole market to 30 researched accounts a month, the five tests each one passes, and what arrives each week.">
 <meta property="og:url" content="https://firstdial.co.uk/how-it-works.html">
 <meta property="og:image" content="https://firstdial.co.uk/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=52">
+<link rel="stylesheet" href="/assets/site.css?v=53">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,48 +41,21 @@
   </nav>
 </header>
 <main id="main">
-<section id="journey" class="journey">
+<section id="scan" class="scan-sec">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The research system</p>
-      <h1 class="page">Six gates stand between a company and your call list.</h1>
-      <p>An account that misses one is out.</p>
+      <h1 class="page">From your whole market to the 30 accounts worth calling.</h1>
     </div>
-    <ol class="gates reveal">
-      <li><em>01</em><b>The brief</b><span>We agree who you sell to and which changes matter.</span></li>
-      <li><em>02</em><b>The trigger</b><span>A dated change with a public link, inside the window.</span></li>
-      <li><em>03</em><b>The evidence</b><span>Separate proof the company has the problem you solve.</span></li>
-      <li><em>04</em><b>People and openers</b><span>Who to call, in order, with a line for each.</span></li>
-      <li><em>05</em><b>The second check</b><span>Every link opened again by a check that tries to fail it.</span></li>
-      <li><em>06</em><b>Delivery week</b><span>Checked once more in the week it lands in your file.</span></li>
-    </ol>
-  </div>
-</section>
-<section id="speed" class="speed">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Speed to signal</p>
-      <h2>A reason to call is worth most in its first days.</h2>
-      <p>Pick a signal and drag it through time.</p>
-    </div>
-    <div class="sp" id="sp" data-z="0">
-      <div class="sp-picks" role="tablist" aria-label="Signals"></div>
-      <div class="sp-main">
-        <div class="sp-day"><strong id="sp-n">1</strong><span id="sp-u">day old</span></div>
-        <div class="sp-body" aria-live="polite">
-          <p class="sp-sig"><span id="sp-sig"></span><small>Public link &middot; <span id="sp-date"></span></small></p>
-          <p class="sp-state" id="sp-state"></p>
-          <p class="sp-line"><small>Inside the company</small><span id="sp-in"></span></p>
-          <p class="sp-line"><small>On the call</small><span id="sp-call"></span></p>
-        </div>
-      </div>
-      <div class="sp-scale">
-        <input type="range" id="sp-r" min="0" max="30" value="1" step="1" aria-label="Age of the signal in days">
-        <div class="sp-zones" aria-hidden="true"><i>Still news</i><i>Being acted on</i><i>Last good days</i><i>Out of the window</i><i>Gone to waste</i></div>
-      </div>
-    </div>
-    <p class="rule">Every account in your drop is <span>inside the window</span> on the day it lands. Our default for news is 14 days, agreed with you at the brief.</p>
-    <p class="stage-note">Invented signals to show the idea.</p>
+    <figure class="scan" id="scan-fig">
+      <canvas id="scan-cv" aria-hidden="true"></canvas>
+      <figcaption>
+        <p class="scan-cap" id="scan-cap" aria-live="off">We watch your whole market.</p>
+        <ol class="scan-steps" id="scan-steps" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
+        <p class="scan-sr">We watch your whole market. Only companies with a fresh, proven reason to call get through. Every one is checked twice before it reaches you. You get 30 accounts a month your team should be speaking to.</p>
+      </figcaption>
+    </figure>
+    <p class="rule">A database tells you who exists. <span>An RQL tells you why to call this week.</span></p>
   </div>
 </section>
 <section id="tests">
@@ -217,6 +190,6 @@
   </div>
 </footer>
 <div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="/contact.html#sample" tabindex="-1">Get 3 RQLs free</a><span>Free, no commitment</span></div>
-<script src="/assets/site.js?v=54" defer></script>
+<script src="/assets/site.js?v=55" defer></script>
 </body>
 </html>

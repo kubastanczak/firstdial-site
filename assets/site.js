@@ -726,53 +726,101 @@
   b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) c.classList.add('in'); });
 })();
 
-// How it works: speed to signal. Pick a signal, drag its age, see what it is worth
+// How it works: the scan. A market of dots, one sweep, two checks, 30 land in the drop. Plays on its own.
 (function () {
-  var sp = document.getElementById('sp'); if (!sp) return;
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var ago = function (n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
-  var Z = ['Still news', 'Being acted on', 'Last good days', 'Out of the window', 'Gone to waste'];
-  var S = [
-    ['Funding round', 'Raised a \u00a312m Series A.', [
-      ['The money landed this week. Plans are being written, not defended.', 'Your caller is early enough to be part of the plan.'],
-      ['Hiring and spending plans are being drawn up.', 'Your caller can speak to what the round is for.'],
-      ['The first budgets are being signed off.', 'Still a live reason to call. It will not be next month.'],
-      ['The budget is allocated and the first suppliers are chosen.', 'The same call now arrives after the decisions.'],
-      ['Everyone who reads the funding news has already called.', 'Your caller is one more voice saying congratulations.']]],
-    ['Acquisition', 'Bought its closest competitor.', [
-      ['Two teams, two sets of tools, and nobody has decided which stay.', 'Your caller reaches them while everything is still open.'],
-      ['The people who will run the merger are being named.', 'The right person to call has just been handed the problem.'],
-      ['The integration plan is being drafted.', 'There is still room to get into it.'],
-      ['The plan is agreed. Suppliers are being cut, not added.', 'The call is now working against the plan.'],
-      ['The deal is old news inside the company.', 'Mentioning it sounds like last month\u2019s paper.']]],
-    ['Contract win', 'Won a three-year public contract.', [
-      ['They have just promised to deliver more than they can today.', 'A call about closing that gap lands the week it opens.'],
-      ['Delivery leads are working out what they are short of.', 'Your caller can name the contract and the gap.'],
-      ['Orders for the start date are being placed.', 'The last days before the gaps are filled.'],
-      ['The delivery plan is locked.', 'They have already bought what they needed.'],
-      ['The work has started.', 'The reason to call has become history.']]],
-    ['New market', 'Announced its launch in the United States.', [
-      ['The launch team is days old and has a long list of unknowns.', 'Your caller can take one unknown off the list.'],
-      ['First hires and first suppliers are being lined up.', 'Nobody has the job yet. Your team can ask for it.'],
-      ['Launch dates are being fixed and contracts drafted.', 'Late, but the door is still open.'],
-      ['The launch suppliers are signed.', 'Your caller is asking them to undo a decision.'],
-      ['They are busy making the launch work.', 'A call about it is an interruption now.']]]
-  ];
-  var picks = sp.querySelector('.sp-picks'), r = document.getElementById('sp-r'), cur = 0;
-  var $ = function (id) { return document.getElementById(id); };
-  var zone = function (n) { return n <= 2 ? 0 : n <= 7 ? 1 : n <= 14 ? 2 : n <= 21 ? 3 : 4; };
-  var draw = function () {
-    var n = +r.value, z = zone(n), s = S[cur];
-    sp.setAttribute('data-z', z);
-    $('sp-n').textContent = n; $('sp-u').textContent = n === 1 ? 'day old' : 'days old';
-    $('sp-sig').textContent = s[1]; $('sp-date').textContent = ago(n);
-    $('sp-state').textContent = Z[z]; $('sp-in').textContent = s[2][z][0]; $('sp-call').textContent = s[2][z][1];
+  var cv = document.getElementById('scan-cv'); if (!cv) return;
+  var cap = document.getElementById('scan-cap'), steps = [].slice.call(document.getElementById('scan-steps').children);
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CAPS = ['We watch your whole market.', 'Only companies with a fresh, proven reason to call get through.', 'Every one is checked twice before it reaches you.', '30 accounts a month your team should be speaking to.'];
+  var T1 = 2.2, T2 = 5.6, T3 = 8.4, TEND = 13.5, TFADE = 12.8, SW = 3.0;
+  var G = '47,179,107', A = '233,162,11', INK = '246,242,234';
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dots = [], pass = [], card = null, r0 = 2;
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function (v) { v = clamp(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+  var build = function () {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), b = cv.getBoundingClientRect();
+    W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var sp = Math.max(13, Math.min(20, W / 62)), cols = Math.floor((W - sp) / sp), rows = Math.floor((H - sp) / sp);
+    var ox = (W - (cols - 1) * sp) / 2, oy = (H - (rows - 1) * sp) / 2;
+    r0 = sp * 0.13; dots = [];
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) dots.push({ x: ox + i * sp, y: oy + j * sp, j: (rnd() - 0.5) * 0.25, sel: 0 });
+    // 34 light up, 4 of them fail the second check, 30 land
+    var idx = dots.map(function (_, k) { return k; }), chosen = [];
+    while (chosen.length < 34 && idx.length) {
+      var k = idx.splice(Math.floor(rnd() * idx.length), 1)[0], d = dots[k];
+      if (chosen.every(function (c) { return Math.abs(c.x - d.x) + Math.abs(c.y - d.y) > sp * 2.2; })) chosen.push(d);
+    }
+    chosen.sort(function (a, b) { return a.x - b.x; });
+    pass = [];
+    chosen.forEach(function (d, n) { d.sel = (n % 9 === 4 && pass.length < 34) ? 2 : 1; d.o = n; if (d.sel === 1) pass.push(d); });
+    pass = pass.slice(0, 30);
+    chosen.forEach(function (d) { if (d.sel === 1 && pass.indexOf(d) < 0) d.sel = 2; });
+    var gc = W < 560 ? 6 : 10, gr = 30 / gc, gs = Math.min(sp * 1.7, (W * 0.8) / gc), cw = gc * gs + gs * 1.2, ch = gr * gs + gs * 2.6;
+    card = { x: (W - cw) / 2, y: (H - ch) / 2, w: cw, h: ch, gs: gs };
+    pass.forEach(function (d, n) { d.tx = card.x + gs * 0.6 + gs / 2 + (n % gc) * gs; d.ty = card.y + gs * 2.0 + gs / 2 + Math.floor(n / gc) * gs; d.n = n; });
   };
-  S.forEach(function (s, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s[0];
-    b.setAttribute('aria-selected', String(i === 0));
-    b.addEventListener('click', function () { cur = i; [].forEach.call(picks.children, function (x, j) { x.setAttribute('aria-selected', String(j === i)); }); draw(); });
-    picks.appendChild(b);
-  });
-  r.addEventListener('input', draw); draw();
+  var ring = function (x, y, r, a, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.strokeStyle = 'rgba(' + col + ',' + a + ')'; ctx.lineWidth = 1.5; ctx.stroke(); };
+  var rr = function (x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  var stepNow = -1;
+  var setStep = function (k) {
+    if (k === stepNow) return; stepNow = k;
+    steps.forEach(function (li, i) { li.classList.toggle('on', i <= k); });
+    if (calm) { cap.textContent = CAPS[k]; return; }
+    cap.classList.add('off'); setTimeout(function () { cap.textContent = CAPS[stepNow]; cap.classList.remove('off'); }, 280);
+  };
+  var draw = function (t) {
+    ctx.clearRect(0, 0, W, H);
+    var out = t > TFADE ? 1 - clamp((t - TFADE) / (TEND - TFADE)) : 1;
+    var ca = clamp((t - T3) / 0.5), scanX = t >= T1 && t <= T1 + SW ? W * (t - T1) / SW : -1;
+    setStep(t < T1 ? 0 : t < T2 ? 1 : t < T3 ? 2 : 3);
+    var k, d, st, a;
+    for (k = 0; k < dots.length; k++) {
+      d = dots[k]; if (d.sel) continue;
+      a = clamp((t - d.x / W * 1.3 - 0.1 - d.j) / 0.45) * 0.5; st = T1 + SW * d.x / W;
+      a -= clamp((t - st) / 0.5) * 0.38 * (a / 0.5); a *= 1 - ca * 0.6;
+      if (a <= 0.01) continue;
+      ctx.beginPath(); ctx.arc(d.x, d.y, r0, 0, 6.2832); ctx.fillStyle = 'rgba(' + INK + ',' + a * out + ')'; ctx.fill();
+    }
+    if (scanX >= 0) {
+      var g = ctx.createLinearGradient(scanX - 90, 0, scanX, 0); g.addColorStop(0, 'rgba(' + G + ',0)'); g.addColorStop(1, 'rgba(' + G + ',0.16)');
+      ctx.fillStyle = g; ctx.fillRect(scanX - 90, 0, 90, H);
+      ctx.fillStyle = 'rgba(' + G + ',0.9)'; ctx.fillRect(scanX - 1, 0, 2, H);
+    }
+    if (ca > 0) {
+      rr(card.x, card.y, card.w, card.h, 14); ctx.fillStyle = 'rgba(28,31,36,' + 0.96 * ca * out + ')'; ctx.fill();
+      ctx.strokeStyle = 'rgba(' + G + ',' + 0.7 * ca * out + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = 'rgba(' + INK + ',' + ca * out + ')'; ctx.font = '600 ' + Math.max(13, card.gs * 0.62) + 'px "Mona Sans", system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      if (W >= 560) ctx.fillText('Your month', card.x + card.gs * 0.8, card.y + card.gs * 1.05);
+      var n30 = Math.round(30 * clamp((t - T3 - 0.5) / 1.6)); ctx.fillStyle = 'rgba(' + G + ',' + ca * out + ')';
+      if (W >= 560) { ctx.textAlign = 'right'; ctx.fillText(n30 + ' accounts', card.x + card.w - card.gs * 0.8, card.y + card.gs * 1.05); ctx.textAlign = 'left'; }
+      else ctx.fillText(n30 + ' accounts', card.x + card.gs * 0.8, card.y + card.gs * 1.05);
+    }
+    for (k = 0; k < dots.length; k++) {
+      d = dots[k]; if (!d.sel) continue;
+      st = T1 + SW * d.x / W; var lit = clamp((t - st) / 0.35), ap = clamp((t - d.x / W * 1.3 - 0.1) / 0.45);
+      var x = d.x, y = d.y, col = G, al = ap * (0.5 + 0.5 * lit), rad = r0 * (1 + 1.3 * lit);
+      if (lit > 0 && lit < 1) ring(x, y, rad + 14 * lit, (1 - lit) * 0.7 * out, G);
+      var c1 = T2 + 0.15 + d.o * 0.03, c2 = T2 + 1.25 + d.o * 0.03, p1 = clamp((t - c1) / 0.45), p2 = clamp((t - c2) / 0.45);
+      if (d.sel === 2 && p2 > 0) { col = A; al *= 1 - clamp((t - c2 - 0.35) / 0.6) * 0.9; rad *= 1 - 0.4 * clamp((t - c2 - 0.35) / 0.6); al *= 1 - ca; }
+      if (d.sel === 1 && t > T3) { var m = ease((t - T3 - 0.45 - d.n * 0.03) / 0.9); x += (d.tx - d.x) * m; y += (d.ty - d.y) * m; rad += (card.gs * 0.2 - rad) * m; }
+      if (lit <= 0) { col = INK; }
+      if (p1 > 0 && p1 < 1) ring(x, y, rad + 3 + 9 * p1, (1 - p1) * 0.9 * out, INK);
+      if (p2 > 0 && p2 < 1) ring(x, y, rad + 3 + 9 * p2, (1 - p2) * 0.9 * out, d.sel === 2 ? A : INK);
+      var moved = d.sel === 1 && t > T3 ? ease((t - T3 - 0.45 - d.n * 0.03) / 0.9) : 0;
+      if (p1 >= 1 && d.sel === 1) ring(x, y, rad + 3, 0.55 * out * (1 - moved), G);
+      if (p2 >= 1 && d.sel === 1) ring(x, y, rad + 6, 0.35 * out * (1 - moved), G);
+      if (lit > 0 && d.sel === 1) { ctx.beginPath(); ctx.arc(x, y, rad * 2.6, 0, 6.2832); ctx.fillStyle = 'rgba(' + G + ',' + 0.12 * lit * out + ')'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fillStyle = 'rgba(' + col + ',' + al * out + ')'; ctx.fill();
+    }
+  };
+  var raf = null, t0 = 0, on = false;
+  var tick = function (now) { if (!on) return; var t = ((now - t0) / 1000) % TEND; draw(t); raf = requestAnimationFrame(tick); };
+  var start = function () { if (on) return; on = true; t0 = performance.now(); raf = requestAnimationFrame(tick); };
+  var stop = function () { on = false; if (raf) cancelAnimationFrame(raf); };
+  build();
+  window.__scanDraw = function (t) { stop(); draw(t); };
+  if (calm || !('IntersectionObserver' in window)) { draw(TFADE - 0.1); }
+  else new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); else stop(); }, { threshold: 0.25 }).observe(cv);
+  var bw = innerWidth; window.addEventListener('resize', function () { if (innerWidth === bw) return; bw = innerWidth; build(); if (calm) draw(TFADE - 0.1); });
 })();
