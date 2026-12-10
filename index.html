@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=47">
+<link rel="stylesheet" href="/assets/site.css?v=48">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +32,13 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       </button>
       <a class="btn small" href="/contact.html#sample">Get 3 RQLs free</a>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</button>
     </nav>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/find.html">Play Find the RQL</a><a href="/contact.html">Contact</a>
+    <a class="btn" href="/contact.html#sample">Get 3 RQLs free</a>
+  </nav>
 </header>
 <main id="main">
 
@@ -62,6 +67,7 @@
         <div class="row step"><dt>People</dt><dd><div class="roles" id="s-roles" role="group" aria-label="Choose a job title to see its opener"><button type="button" aria-pressed="true">Head of People Operations</button><button type="button" aria-pressed="false">Chief Financial Officer</button><button type="button" aria-pressed="false">Payroll Manager</button></div><span class="who" id="s-who"><strong>Sam Example</strong>, named on the company&rsquo;s own site</span><span class="src hint">Pick a job title and the opener changes.</span></dd><dd class="tick" aria-hidden="true"></dd></div>
         <div class="row step"><dt>Opener</dt><dd><q class="opener" id="s-open">I&rsquo;m calling because you&rsquo;ve just opened in Berlin and you&rsquo;re advertising for a payroll administrator to pay your first eight hires there, and we run German payroll for UK companies so that job never lands on your team.</q></dd><dd class="tick" aria-hidden="true"></dd></div>
       </dl>
+      <button type="button" class="all-tests" id="all-tests" aria-expanded="false">See all five tests</button>
       <div class="why step"><b>Why this line</b><p id="s-why">It joins what has changed for the prospect to the problem you solve, so they hear why you are calling, and why now, before any pitch.</p></div>
       <p class="rql-foot">Invented examples to show the format. Signals are agreed for each campaign.</p>
     </article>
@@ -190,6 +196,7 @@
       <h2>&pound;25 per researched account. <span class="signal">No price per lead.</span></h2>
       <p>On a monthly campaign. A one-off trial batch is &pound;30 an account.</p>
     </div>
+    <button type="button" class="check-open" id="check-open" aria-expanded="false" aria-controls="check"><b>Does your list pass the five tests?</b><span>Tick what your team does now. Takes ten seconds.</span></button>
     <div class="calc check reveal" id="check">
       <div class="calc-in">
         <h3>Does your list pass the five tests?</h3>
@@ -258,6 +265,7 @@
     <p>&copy; 2026 First Dial</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=48" defer></script>
+<div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="/contact.html#sample" tabindex="-1">Get 3 RQLs free</a><span>Free, no commitment</span></div>
+<script src="/assets/site.js?v=49" defer></script>
 </body>
 </html>

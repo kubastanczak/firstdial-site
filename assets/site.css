@@ -963,3 +963,91 @@ html:not(.js) .roles button { cursor: default; }
 
 /* Funnel: centre the writing against the funnel steps, not the hover note under them (9 Dec) */
 @media (min-width: 901px) { .funnel-wrap .section-head { padding-bottom: 6.6rem; } }
+
+/* Phone layout 10 Dec: one row header with a menu, sticky free-sample bar, swipe rows, compact sample card */
+.menu-btn, .mnav, .mbar, .all-tests { display: none; }
+@media (max-width: 760px) {
+  .site-header .wrap { flex-wrap: nowrap; padding-top: 0; min-height: 3.6rem; gap: 0.5rem; }
+  .nav .links, .nav .btn.small { display: none; }
+  .nav .theme { order: 2; margin-left: auto; width: 2.75rem; height: 2.75rem; }
+  .menu-btn { order: 3; display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--line); border-radius: 0.6rem; background: none; color: var(--text); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .menu-btn .bars { display: grid; gap: 4px; width: 1rem; }
+  .menu-btn .bars i { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s ease; }
+  .menu-btn[aria-expanded="true"] .bars i:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .bars i:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .mnav:not([hidden]) { display: grid; gap: 0; padding: 0.3rem 1.25rem 1.2rem; border-top: 1px solid var(--line); background: var(--bg); }
+  .mnav a:not(.btn) { display: block; padding: 0.95rem 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 1.05rem; font-weight: 600; }
+  .mnav .btn { justify-content: center; margin-top: 1rem; min-height: 3rem; }
+
+  /* Sticky bottom bar */
+  .mbar { display: flex; align-items: center; gap: 0.8rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.25s ease; }
+  .mbar.on { transform: none; }
+  .mbar .btn { flex: 1; justify-content: center; min-height: 3rem; }
+  .mbar span { font-size: 0.8rem; color: var(--muted); max-width: 6.5rem; line-height: 1.25; }
+  body.has-mbar .site-footer { padding-bottom: 6rem; }
+
+  /* Tighter sections */
+  section { padding: 2.6rem 0; }
+  .section-head { margin-bottom: 1.4rem; }
+  .section-head p:not(.eyebrow) { font-size: 1rem; margin-top: 0.7rem; }
+
+  /* Full-width buttons, 44px targets */
+  .cta { flex-direction: column; gap: 0.6rem; margin-top: 1.4rem; }
+  .cta .btn, .more .btn { justify-content: center; min-height: 3rem; }
+  .more { display: flex; flex-direction: column; gap: 0.6rem; }
+  .more a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .faq summary { min-height: 2.75rem; }
+  .pick button, .roles button, .swap-tabs button { min-height: 2.5rem; }
+
+  /* Hero */
+  .hero .lede { margin-top: 1rem; }
+  .hero.v3 .wrap { gap: 1.8rem; }
+
+  /* Compact sample card */
+  .rql.build:not(.full) dl .row:nth-child(2), .rql.build:not(.full) dl .row:nth-child(3), .rql.build:not(.full) .why { display: none; }
+  .all-tests { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.9rem; margin: 0.4rem 0 0.2rem; border: 1px dashed var(--line); border-radius: 0.6rem; background: none; color: var(--text); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .all-tests::after { content: "+"; margin-left: 0.5rem; color: var(--signal); font-size: 1.1rem; }
+  .rql.build.full .all-tests::after { content: "\2212"; }
+  .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pick::-webkit-scrollbar { display: none; }
+  .pick button { flex: none; }
+
+  /* Swipe rows */
+  .props.three, .month, .promises { display: flex !important; grid-template-columns: none; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; margin: 0 -1.25rem; padding: 0.2rem 1.25rem 0.9rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .props.three::-webkit-scrollbar, .month::-webkit-scrollbar, .promises::-webkit-scrollbar { display: none; }
+  .props.three > *, .month > li, .promises > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .month li:first-child { grid-column: auto; }
+  .swipe-dots { display: flex; justify-content: center; gap: 0.4rem; margin: 0.2rem 0 0.4rem; }
+  .swipe-dots i { width: 6px; height: 6px; border-radius: 6px; background: var(--line); transition: width 0.2s ease, background 0.2s ease; }
+  .swipe-dots i.on { width: 18px; background: var(--signal); }
+}
+@media (min-width: 761px) { .swipe-dots { display: none; } }
+.check-open { display: none; }
+@media (max-width: 760px) {
+  /* Shorter home: numbers band and repeat lines off, long blocks folded */
+  .band { display: none; }
+  .swap .pane[data-pane="0"] .facts, .swap .thinks { display: none; }
+  .swap { padding: 1rem; }
+  .swap-panes .say, .swap-panes .verdict { margin-top: 0.8rem; }
+  .props.three .pd { height: 4.2rem; margin-bottom: 0.6rem; }
+  .funnel { gap: 0.4rem; }
+  .funnel li { padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+  .rql.build:not(.full) .opener { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .check-open { display: grid; gap: 0.25rem; width: 100%; text-align: left; padding: 1rem 3rem 1rem 1.1rem; margin-bottom: 1.2rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; position: relative; }
+  .check-open b { font-size: 1.02rem; }
+  .check-open span { font-size: 0.88rem; color: var(--muted); }
+  .check-open::after { content: "+"; position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--signal); }
+  .check-open[aria-expanded="true"]::after { content: "\2212"; }
+  .js .calc.check:not(.open) { display: none; }
+  .faq details:nth-of-type(n+4) { display: none; }
+  .final { padding-bottom: 3rem; }
+}
+@media (max-width: 760px) {
+  .pick button, .roles button, .swap-tabs button { min-height: 2.75rem; }
+  .vchap button { min-height: 2.75rem; }
+  .vsound { min-height: 2.75rem; }
+  .brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+@media (max-width: 760px) {
+  .js .swap[data-on="0"] [data-pane="1"], .js .swap[data-on="1"] [data-pane="0"] { display: none; }
+}
