@@ -1088,6 +1088,9 @@ html:not(.js) .roles button { cursor: default; }
 .scan-steps { list-style: none; display: flex; gap: 0.4rem; margin: 0.9rem 0 0; padding: 0; flex: none; }
 .scan-steps li { width: 1.8rem; height: 4px; border-radius: 4px; background: #31363e; transition: background 0.3s ease; }
 .scan-steps li.on { background: #2fb36b; }
+.scan-proof { list-style: none; margin: 0; padding: 1rem clamp(1.2rem, 3vw, 2.2rem) 1.15rem; display: flex; flex-wrap: wrap; gap: 0.5rem 2.2rem; border-top: 1px solid #31363e; }
+.scan-proof li { color: #f6f2ea; font-size: 0.95rem; font-weight: 600; padding-left: 1.5rem; position: relative; }
+.scan-proof li::before { content: ""; position: absolute; left: 0.1rem; top: 0.28rem; width: 0.85rem; height: 0.45rem; border-left: 2px solid #2fb36b; border-bottom: 2px solid #2fb36b; transform: rotate(-45deg); }
 .scan-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .scan-sec .rule { text-align: center; }
 @media (max-width: 760px) {

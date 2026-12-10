@@ -726,7 +726,7 @@
   b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) c.classList.add('in'); });
 })();
 
-// How it works: the scan. A market of dots, one sweep, two checks, 30 land in the drop. Plays on its own.
+// How it works: the scan. A market of dots, one sweep for the agreed signals, two checks, people confirmed, 30 land in the month. Plays on its own.
 (function () {
   var cv = document.getElementById('scan-cv'); if (!cv) return;
   var cap = document.getElementById('scan-cap'), capH = document.getElementById('scan-h'), capS = document.getElementById('scan-s'), steps = [].slice.call(document.getElementById('scan-steps').children);
@@ -736,37 +736,50 @@
     ['Scanned for <i>your signals.</i>', 'Only the changes we agreed with you count.'],
     ['Every reason <i>checked twice.</i>', 'Proven with evidence, then checked again.'],
     ['The right people, <i>confirmed.</i>', 'Named contacts are confirmed still in post.'],
-    ['30 accounts, <i>ready to dial.</i>', 'Every month, with an opener for each role.']];
-  var T1 = 2.4, T2 = 5.8, TP = 8.7, T3 = 11.2, TEND = 17, TFADE = 16.2, SW = 3.0, SPC = 16;
-  var G = '47,179,107', A = '233,162,11', INK = '246,242,234';
-  var ctx = cv.getContext('2d'), W = 0, H = 0, dots = [], pass = [], card = null, r0 = 2;
+    ['30 accounts, <i>ready to dial.</i>', 'Every month, in weekly drops, with an opener for each role.']];
+  var TAGS = ['Funding round', 'New office', 'Contract win', 'Acquisition', 'Hiring surge', 'New market', 'Product launch', 'New site'];
+  var PEOPLE = [3, 2, 3, 1, 2, 3, 2, 3, 1, 3], WEEK = [7, 8, 7, 8];
+  var T1 = 2.6, SW = 3.0, T2 = 6.0, TP = 9.3, T3 = 11.7, STG = 0.045, FLY = 0.85, TDONE = T3 + 0.45 + 29 * STG + FLY, TFADE = TDONE + 3.8, TEND = TFADE + 0.8;
+  var G = '47,179,107', A = '233,162,11', INK = '246,242,234', MUT = '169,175,184';
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dots = [], chosen = [], pass = [], card = null, r0 = 2, SP = 16, FONT = '"Mona Sans", system-ui, sans-serif';
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var ease = function (v) { v = clamp(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+  var pop = function (v) { v = clamp(v); var c = 1.70158; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
   var build = function () {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), b = cv.getBoundingClientRect();
     W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    var sp = Math.max(13, Math.min(20, W / 62)), cols = Math.floor((W - sp) / sp), rows = Math.floor((H - sp) / sp);
+    var sp = Math.max(13, Math.min(20, W / 62)), m = sp * 1.3, cols = Math.floor((W - 2 * m) / sp) + 1, rows = Math.floor((H - 2 * m) / sp) + 1;
     var ox = (W - (cols - 1) * sp) / 2, oy = (H - (rows - 1) * sp) / 2;
-    r0 = sp * 0.13; SPC = sp; dots = [];
-    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) dots.push({ x: ox + i * sp, y: oy + j * sp, j: (rnd() - 0.5) * 0.25, sel: 0 });
-    // 34 light up, 4 of them fail the second check, 30 land
-    var idx = dots.map(function (_, k) { return k; }), chosen = [];
-    while (chosen.length < 34 && idx.length) {
-      var k = idx.splice(Math.floor(rnd() * idx.length), 1)[0], d = dots[k];
-      if (chosen.every(function (c) { return Math.abs(c.x - d.x) + Math.abs(c.y - d.y) > sp * 2.2; })) chosen.push(d);
-    }
-    chosen.sort(function (a, b) { return a.x - b.x; });
+    SP = sp; r0 = sp * 0.13; dots = [];
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) dots.push({ x: ox + i * sp, y: oy + j * sp, j: (rnd() - 0.5) * 0.25, sel: 0, i: i, r: j });
+    // 34 light up, 4 fail the second check, 30 land
+    var idx = dots.map(function (_, k) { return k; }); chosen = [];
+    var room = function (d, gap) { return d.r >= 2 && d.i <= cols - 4 && chosen.every(function (c) { return Math.abs(c.x - d.x) > sp * gap || Math.abs(c.y - d.y) > sp * 2.4; }); };
+    [3.4, 2.6, 1.9].forEach(function (gap) {
+      var pool = idx.slice();
+      while (chosen.length < 34 && pool.length) { var d = dots[pool.splice(Math.floor(rnd() * pool.length), 1)[0]]; if (!d.sel && room(d, gap)) { d.sel = 1; chosen.push(d); } }
+    });
+    chosen.sort(function (a, b) { return a.x - b.x || a.y - b.y; });
     pass = [];
-    chosen.forEach(function (d, n) { d.sel = (n % 9 === 4 && pass.length < 34) ? 2 : 1; d.o = n; if (d.sel === 1) pass.push(d); });
-    pass = pass.slice(0, 30);
-    chosen.forEach(function (d) { if (d.sel === 1 && pass.indexOf(d) < 0) d.sel = 2; });
-    var gc = W < 560 ? 6 : 10, gr = 30 / gc, gs = Math.min(sp * 1.7, (W * 0.8) / gc), cw = gc * gs + gs * 1.2, ch = gr * gs + gs * 2.6;
-    card = { x: (W - cw) / 2, y: (H - ch) / 2, w: cw, h: ch, gs: gs };
-    pass.forEach(function (d, n) { d.tx = card.x + gs * 0.6 + gs / 2 + (n % gc) * gs; d.ty = card.y + gs * 2.0 + gs / 2 + Math.floor(n / gc) * gs; d.n = n; });
+    var tagEvery = W < 560 ? 6 : 4;
+    chosen.forEach(function (d, n) { d.o = n; d.sel = (n % 9 === 4) ? 2 : 1; d.tag = n % tagEvery === 1 ? TAGS[Math.floor(n / tagEvery) % TAGS.length] : null; if (d.sel === 1) pass.push(d); });
+    while (pass.length > 30) pass.pop().sel = 2;
+    var small = W < 560, cw = small ? W * 0.92 : Math.min(W * 0.64, 800), ch = small ? Math.min(H * 0.84, 330) : Math.min(H * 0.84, 340);
+    var pad = small ? 12 : 22, hh = small ? 40 : 48, lh = 24, rg = (ch - hh - lh - pad) / 8, colW = (cw - 2 * pad) / 4, tr = Math.min(rg * 0.27, 6.5);
+    card = { x: (W - cw) / 2, y: (H - ch) / 2, w: cw, h: ch, pad: pad, hh: hh, lh: lh, colW: colW, tr: tr, small: small };
+    var n = 0;
+    WEEK.forEach(function (cnt, c) { for (var r = 0; r < cnt; r++, n++) { var d = pass[n]; if (!d) continue; d.n = n; d.pc = PEOPLE[n % 10]; d.tx = card.x + pad + c * colW + tr + (small ? 2 : 10); d.ty = card.y + hh + lh + (r + 0.5) * rg; } });
   };
-  var ring = function (x, y, r, a, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.strokeStyle = 'rgba(' + col + ',' + a + ')'; ctx.lineWidth = 1.5; ctx.stroke(); };
+  var ring = function (x, y, r, a, col, lw) { if (a <= 0.01) return; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.strokeStyle = 'rgba(' + col + ',' + a + ')'; ctx.lineWidth = lw || 1.5; ctx.stroke(); };
+  var disc = function (x, y, r, a, col) { if (a <= 0.01 || r <= 0) return; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = 'rgba(' + col + ',' + a + ')'; ctx.fill(); };
   var rr = function (x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  var mark = function (x, y, s, a, col, cross) {
+    if (a <= 0.01 || s <= 0) return; ctx.beginPath();
+    if (cross) { ctx.moveTo(x - s * 0.4, y - s * 0.4); ctx.lineTo(x + s * 0.4, y + s * 0.4); ctx.moveTo(x + s * 0.4, y - s * 0.4); ctx.lineTo(x - s * 0.4, y + s * 0.4); }
+    else { ctx.moveTo(x - s * 0.5, y + s * 0.02); ctx.lineTo(x - s * 0.12, y + s * 0.4); ctx.lineTo(x + s * 0.55, y - s * 0.42); }
+    ctx.strokeStyle = 'rgba(' + col + ',' + a + ')'; ctx.lineWidth = Math.max(1.8, s * 0.24); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  };
   var stepNow = -1;
   var setStep = function (k) {
     if (k === stepNow) return; stepNow = k;
@@ -780,61 +793,92 @@
     var out = t > TFADE ? 1 - clamp((t - TFADE) / (TEND - TFADE)) : 1;
     var ca = clamp((t - T3) / 0.5), scanX = t >= T1 && t <= T1 + SW ? W * (t - T1) / SW : -1;
     setStep(t < T1 ? 0 : t < T2 ? 1 : t < TP ? 2 : t < T3 ? 3 : 4);
-    var k, d, st, a;
+    var k, d, st, a, q;
+    // the market: a field that breathes while it is watched
+    var w1 = (t - 0.7) * W * 0.55, w2 = (t - 1.6) * W * 0.55, cx = W / 2, cy = H / 2, ww = SP * 3;
     for (k = 0; k < dots.length; k++) {
       d = dots[k]; if (d.sel) continue;
-      a = clamp((t - d.x / W * 1.3 - 0.1 - d.j) / 0.45) * 0.5; st = T1 + SW * d.x / W;
-      a -= clamp((t - st) / 0.5) * 0.38 * (a / 0.5); a *= 1 - ca * 0.6;
-      if (a <= 0.01) continue;
-      ctx.beginPath(); ctx.arc(d.x, d.y, r0, 0, 6.2832); ctx.fillStyle = 'rgba(' + INK + ',' + a * out + ')'; ctx.fill();
+      var ap0 = clamp((t - d.x / W * 1.2 - 0.05 - d.j) / 0.45); a = ap0 * 0.42; st = T1 + SW * d.x / W;
+      if (t < T1 + 0.4) { var ds = Math.sqrt((d.x - cx) * (d.x - cx) + (d.y - cy) * (d.y - cy)), e1 = (ds - w1) / ww, e2 = (ds - w2) / ww; a += ap0 * 0.45 * (Math.exp(-e1 * e1) + Math.exp(-e2 * e2)); }
+      var sc = clamp((t - st) / 0.5); a = a * (1 - sc) + 0.1 * sc * ap0; a *= 1 - ca * 0.55;
+      disc(d.x, d.y, r0, a * out, INK);
     }
     if (scanX >= 0) {
-      var g = ctx.createLinearGradient(scanX - 90, 0, scanX, 0); g.addColorStop(0, 'rgba(' + G + ',0)'); g.addColorStop(1, 'rgba(' + G + ',0.16)');
-      ctx.fillStyle = g; ctx.fillRect(scanX - 90, 0, 90, H);
-      ctx.fillStyle = 'rgba(' + G + ',0.9)'; ctx.fillRect(scanX - 1, 0, 2, H);
+      var g = ctx.createLinearGradient(scanX - 120, 0, scanX, 0); g.addColorStop(0, 'rgba(' + G + ',0)'); g.addColorStop(1, 'rgba(' + G + ',0.18)');
+      ctx.fillStyle = g; ctx.fillRect(scanX - 120, 0, 120, H);
+      ctx.fillStyle = 'rgba(' + G + ',0.95)'; ctx.fillRect(scanX - 1, 0, 2, H);
     }
+    // the month card
+    var landed = 0;
     if (ca > 0) {
-      rr(card.x, card.y, card.w, card.h, 14); ctx.fillStyle = 'rgba(28,31,36,' + 0.96 * ca * out + ')'; ctx.fill();
-      ctx.strokeStyle = 'rgba(' + G + ',' + 0.7 * ca * out + ')'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = 'rgba(' + INK + ',' + ca * out + ')'; ctx.font = '600 ' + Math.max(13, card.gs * 0.62) + 'px "Mona Sans", system-ui, sans-serif'; ctx.textBaseline = 'middle';
-      if (W >= 560) ctx.fillText('Your month', card.x + card.gs * 0.8, card.y + card.gs * 1.05);
-      var n30 = Math.round(30 * clamp((t - T3 - 0.5) / 1.6)); ctx.fillStyle = 'rgba(' + G + ',' + ca * out + ')';
-      if (W >= 560) { ctx.textAlign = 'right'; ctx.fillText(n30 + ' accounts', card.x + card.w - card.gs * 0.8, card.y + card.gs * 1.05); ctx.textAlign = 'left'; }
-      else ctx.fillText(n30 + ' accounts', card.x + card.gs * 0.8, card.y + card.gs * 1.05);
+      for (k = 0; k < pass.length; k++) if (t >= T3 + 0.45 + pass[k].n * STG + FLY * 0.6) landed++;
+      var done = clamp((t - TDONE) / 0.6), c = card;
+      ctx.save(); if (done > 0) { ctx.shadowColor = 'rgba(' + G + ',' + 0.45 * done * out + ')'; ctx.shadowBlur = 40; }
+      rr(c.x, c.y, c.w, c.h, 16); ctx.fillStyle = 'rgba(28,31,36,' + 0.97 * ca * out + ')'; ctx.fill(); ctx.restore();
+      rr(c.x, c.y, c.w, c.h, 16); ctx.strokeStyle = 'rgba(' + G + ',' + (0.55 + 0.45 * done) * ca * out + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.textBaseline = 'middle'; ctx.font = '600 ' + (c.small ? 15 : 17) + 'px ' + FONT;
+      ctx.fillStyle = 'rgba(' + INK + ',' + ca * out + ')'; ctx.textAlign = 'left'; ctx.fillText('Your month', c.x + c.pad, c.y + c.hh / 2 + 2);
+      ctx.fillStyle = 'rgba(' + G + ',' + ca * out + ')'; ctx.textAlign = 'right'; if (landed) ctx.fillText(landed + (landed === 1 ? ' account' : ' accounts'), c.x + c.w - c.pad, c.y + c.hh / 2 + 2);
+      ctx.fillStyle = 'rgba(49,54,62,' + ca * out + ')'; ctx.fillRect(c.x, c.y + c.hh, c.w, 1);
+      ctx.font = '650 ' + (c.small ? 10 : 11) + 'px ' + FONT; ctx.textAlign = 'left';
+      for (q = 0; q < 4; q++) {
+        var la = clamp((t - T3 - 0.3 - q * 0.3) / 0.4) * out;
+        ctx.fillStyle = 'rgba(' + MUT + ',' + la + ')'; ctx.fillText('WEEK ' + (q + 1), c.x + c.pad + q * c.colW + (c.small ? 0 : 6), c.y + c.hh + c.lh / 2 + 4);
+        if (q) { ctx.fillStyle = 'rgba(49,54,62,' + la + ')'; ctx.fillRect(c.x + c.pad + q * c.colW - (c.small ? 5 : 8), c.y + c.hh + 8, 1, c.h - c.hh - 16); }
+      }
+      ctx.textAlign = 'left';
     }
-    for (k = 0; k < dots.length; k++) {
-      d = dots[k]; if (!d.sel) continue;
-      st = T1 + SW * d.x / W; var lit = clamp((t - st) / 0.35), ap = clamp((t - d.x / W * 1.3 - 0.1) / 0.45);
-      var x = d.x, y = d.y, col = G, al = ap * (0.5 + 0.5 * lit), rad = r0 * (1 + 1.3 * lit);
-      if (lit > 0 && lit < 1) ring(x, y, rad + 14 * lit, (1 - lit) * 0.7 * out, G);
-      var c1 = T2 + 0.15 + d.o * 0.03, c2 = T2 + 1.25 + d.o * 0.03, p1 = clamp((t - c1) / 0.45), p2 = clamp((t - c2) / 0.45);
-      if (d.sel === 2 && p2 > 0) { col = A; al *= 1 - clamp((t - c2 - 0.35) / 0.6) * 0.9; rad *= 1 - 0.4 * clamp((t - c2 - 0.35) / 0.6); al *= 1 - ca; }
-      if (d.sel === 1 && t > T3) { var m = ease((t - T3 - 0.45 - d.n * 0.03) / 0.9); x += (d.tx - d.x) * m; y += (d.ty - d.y) * m; rad += (card.gs * 0.2 - rad) * m; }
-      if (lit <= 0) { col = INK; }
-      if (p1 > 0 && p1 < 1) ring(x, y, rad + 3 + 9 * p1, (1 - p1) * 0.9 * out, INK);
-      if (p2 > 0 && p2 < 1) ring(x, y, rad + 3 + 9 * p2, (1 - p2) * 0.9 * out, d.sel === 2 ? A : INK);
-      var moved = d.sel === 1 && t > T3 ? ease((t - T3 - 0.45 - d.n * 0.03) / 0.9) : 0;
-      if (d.sel === 1 && t > TP && moved < 1) {
-        for (var q = 0; q < 3; q++) {
-          var pp = clamp((t - TP - 0.15 - d.o * 0.035 - q * 0.22) / 0.35); if (pp <= 0) continue;
-          var ang = (-90 + (q - 1) * 58) * Math.PI / 180, dist = SPC * 0.95 * (0.4 + 0.6 * pp), px = x + Math.cos(ang) * dist, py = y + Math.sin(ang) * dist, pa = pp * (1 - moved) * out;
-          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px, py); ctx.strokeStyle = 'rgba(' + INK + ',' + 0.35 * pa + ')'; ctx.lineWidth = 1; ctx.stroke();
-          ctx.beginPath(); ctx.arc(px, py, r0 * 1.25, 0, 6.2832); ctx.fillStyle = 'rgba(' + INK + ',' + pa + ')'; ctx.fill();
+    // the accounts that light up
+    var tickOut = 1 - clamp((t - TP + 0.2) / 0.4);
+    for (k = 0; k < chosen.length; k++) {
+      d = chosen[k]; st = T1 + SW * d.x / W;
+      var lit = clamp((t - st) / 0.35), ap = clamp((t - d.x / W * 1.2 - 0.05) / 0.45);
+      var x = d.x, y = d.y, col = lit > 0 ? G : INK, al = ap * (0.42 + 0.58 * lit), rad = r0 * (1 + 1.5 * pop(lit));
+      var c1 = T2 + 0.15 + d.o * 0.03, c2 = T2 + 1.45 + d.o * 0.03, p1 = clamp((t - c1) / 0.4), p2 = clamp((t - c2) / 0.4), gone = 0;
+      if (d.sel === 2 && p2 > 0) { col = A; gone = clamp((t - c2 - 0.6) / 0.6); al *= 1 - gone; }
+      var m = d.sel === 1 && t > T3 ? ease((t - T3 - 0.45 - d.n * STG) / FLY) : 0;
+      if (m > 0) { x += (d.tx - d.x) * m; y += (d.ty - d.y) * m - Math.sin(m * 3.1416) * SP * 1.2; rad += (card.tr - rad) * m; }
+      if (lit > 0 && lit < 1) ring(x, y, rad + 16 * lit, (1 - lit) * 0.8 * out, G);
+      // a signal tag flashes on some of them as the scan finds them
+      if (d.tag) {
+        var tg = clamp((t - st - 0.1) / 0.25) * (1 - clamp((t - st - 1.7) / 0.4)) * (1 - clamp((t - T2 + 0.35) / 0.3));
+        if (tg > 0.01) {
+          ctx.font = '600 ' + (W < 560 ? 11 : 12) + 'px ' + FONT; var tw = ctx.measureText(d.tag).width + 18, th = 22, tx0 = x + SP * 0.7, ty0 = y - th - 4;
+          if (tx0 + tw > W - 6) tx0 = x - SP * 0.7 - tw; if (ty0 < 4) ty0 = y + 8;
+          rr(tx0, ty0, tw, th, 11); ctx.fillStyle = 'rgba(22,24,28,' + 0.95 * tg + ')'; ctx.fill(); ctx.strokeStyle = 'rgba(' + G + ',' + 0.8 * tg + ')'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = 'rgba(' + INK + ',' + tg + ')'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(d.tag, tx0 + 9, ty0 + th / 2 + 1);
         }
       }
-      if (p1 >= 1 && d.sel === 1) ring(x, y, rad + 3, 0.55 * out * (1 - moved), G);
-      if (p2 >= 1 && d.sel === 1) ring(x, y, rad + 6, 0.35 * out * (1 - moved), G);
-      if (lit > 0 && d.sel === 1) { ctx.beginPath(); ctx.arc(x, y, rad * 2.6, 0, 6.2832); ctx.fillStyle = 'rgba(' + G + ',' + 0.12 * lit * out + ')'; ctx.fill(); }
-      ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fillStyle = 'rgba(' + col + ',' + al * out + ')'; ctx.fill();
+      // two checks, drawn as two ticks; a few fail the second one
+      if (p1 > 0 && p1 < 1) ring(x, y, rad + 4 + 12 * p1, (1 - p1) * 0.9 * out, INK);
+      if (p2 > 0 && p2 < 1) ring(x, y, rad + 4 + 12 * p2, (1 - p2) * 0.9 * out, d.sel === 2 ? A : INK);
+      var ts = SP * 0.62, tkx = x + rad + SP * 0.62, ta = tickOut * out * (1 - gone);
+      if (p1 > 0) mark(tkx, y, ts * pop(p1), ta, G);
+      if (p2 > 0) mark(tkx + SP * 0.85, y, ts * pop(p2), ta, d.sel === 2 ? A : G, d.sel === 2);
+      // the people to speak to: one, two or three, each confirmed
+      if (d.sel === 1 && t > TP) {
+        for (q = 0; q < d.pc; q++) {
+          var pp = clamp((t - TP - 0.15 - d.o * 0.03 - q * 0.24) / 0.35); if (pp <= 0) continue;
+          var ang = (-90 + (q - (d.pc - 1) / 2) * 52) * 0.017453, dist = SP * 1.05 * (0.3 + 0.7 * pop(pp));
+          var px = d.x + Math.cos(ang) * dist, py = d.y + Math.sin(ang) * dist, pr = r0 * 1.55, cf = clamp((t - TP - 0.75 - d.o * 0.03 - q * 0.24) / 0.3);
+          if (m > 0) { var hx = d.tx + card.tr * 2.7 + q * card.tr * 2.3, hy = d.ty; px = x + (px - d.x) * (1 - m) + (hx - d.tx) * m; py = y + (py - d.y) * (1 - m) + (hy - d.ty) * m; pr += (card.tr * 0.62 - pr) * m; }
+          if (m < 1) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px, py); ctx.strokeStyle = 'rgba(' + INK + ',' + 0.3 * pp * (1 - m) * out + ')'; ctx.lineWidth = 1; ctx.stroke(); }
+          disc(px, py, pr, pp * out, INK);
+          ring(px, py, pr + 2.5 * (1 - m * 0.4), cf * 0.9 * out, G, 1.3);
+        }
+      }
+      if (d.sel === 1 && lit > 0) disc(x, y, rad * (2.7 - m * 0.9), 0.13 * lit * out, G);
+      disc(x, y, rad * (1 - gone * 0.5), al * out, col);
     }
   };
   var raf = null, t0 = 0, on = false;
-  var tick = function (now) { if (!on) return; var t = ((now - t0) / 1000) % TEND; draw(t); raf = requestAnimationFrame(tick); };
+  var tick = function (now) { if (!on) return; draw(((now - t0) / 1000) % TEND); raf = requestAnimationFrame(tick); };
   var start = function () { if (on) return; on = true; t0 = performance.now(); raf = requestAnimationFrame(tick); };
   var stop = function () { on = false; if (raf) cancelAnimationFrame(raf); };
   build();
-  window.__scanDraw = function (t) { stop(); draw(t); };
+  window.__scanDraw = function (t) { stop(); draw(t); }; window.__scanEnd = TEND;
   if (calm || !('IntersectionObserver' in window)) { draw(TFADE - 0.1); }
   else new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); else stop(); }, { threshold: 0.25 }).observe(cv);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (calm) draw(TFADE - 0.1); });
   var bw = innerWidth; window.addEventListener('resize', function () { if (innerWidth === bw) return; bw = innerWidth; build(); if (calm) draw(TFADE - 0.1); });
 })();
