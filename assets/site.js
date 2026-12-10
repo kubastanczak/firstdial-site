@@ -738,7 +738,7 @@
     ['The right people, <i>confirmed.</i>', 'Named contacts are confirmed still in post.'],
     ['30 accounts, <i>ready to dial.</i>', 'Every month, in weekly drops, with an opener for each role.']];
   var TAGS = ['Funding round', 'New office', 'Contract win', 'Acquisition', 'Hiring surge', 'New market', 'Product launch', 'New site'];
-  var PEOPLE = [3, 2, 3, 1, 2, 3, 2, 3, 1, 3], WEEK = [7, 8, 7, 8];
+  var PEOPLE = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3], WEEK = [7, 8, 7, 8];
   var T1 = 2.6, SW = 3.0, T2 = 6.0, TP = 9.3, T3 = 11.7, STG = 0.045, FLY = 0.85, TDONE = T3 + 0.45 + 29 * STG + FLY, TFADE = TDONE + 3.8, TEND = TFADE + 0.8;
   var G = '47,179,107', A = '233,162,11', INK = '246,242,234', MUT = '169,175,184';
   var ctx = cv.getContext('2d'), W = 0, H = 0, dots = [], chosen = [], pass = [], card = null, r0 = 2, SP = 16, FONT = '"Mona Sans", system-ui, sans-serif';
@@ -855,7 +855,7 @@
       var ts = SP * 0.62, tkx = x + rad + SP * 0.62, ta = tickOut * out * (1 - gone);
       if (p1 > 0) mark(tkx, y, ts * pop(p1), ta, G);
       if (p2 > 0) mark(tkx + SP * 0.85, y, ts * pop(p2), ta, d.sel === 2 ? A : G, d.sel === 2);
-      // the people to speak to: one, two or three, each confirmed
+      // the three roles to reach on each account, each confirmed; they fold into the account as it lands
       if (d.sel === 1 && t > TP) {
         for (q = 0; q < d.pc; q++) {
           var pp = clamp((t - TP - 0.15 - d.o * 0.03 - q * 0.24) / 0.35); if (pp <= 0) continue;
@@ -863,8 +863,8 @@
           var px = d.x + Math.cos(ang) * dist, py = d.y + Math.sin(ang) * dist, pr = r0 * 1.55, cf = clamp((t - TP - 0.75 - d.o * 0.03 - q * 0.24) / 0.3);
           if (m > 0) { var hx = d.tx + card.tr * 2.7 + q * card.tr * 2.3, hy = d.ty; px = x + (px - d.x) * (1 - m) + (hx - d.tx) * m; py = y + (py - d.y) * (1 - m) + (hy - d.ty) * m; pr += (card.tr * 0.62 - pr) * m; }
           if (m < 1) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px, py); ctx.strokeStyle = 'rgba(' + INK + ',' + 0.3 * pp * (1 - m) * out + ')'; ctx.lineWidth = 1; ctx.stroke(); }
-          disc(px, py, pr, pp * out, INK);
-          ring(px, py, pr + 2.5 * (1 - m * 0.4), cf * 0.9 * out, G, 1.3);
+          disc(px, py, pr, pp * out * (1 - m), INK);
+          ring(px, py, pr + 2.5 * (1 - m * 0.4), cf * 0.9 * out * (1 - m), G, 1.3);
         }
       }
       if (d.sel === 1 && lit > 0) disc(x, y, rad * (2.7 - m * 0.9), 0.13 * lit * out, G);
