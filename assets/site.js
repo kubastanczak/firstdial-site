@@ -729,10 +729,15 @@
 // How it works: the scan. A market of dots, one sweep, two checks, 30 land in the drop. Plays on its own.
 (function () {
   var cv = document.getElementById('scan-cv'); if (!cv) return;
-  var cap = document.getElementById('scan-cap'), steps = [].slice.call(document.getElementById('scan-steps').children);
+  var cap = document.getElementById('scan-cap'), capH = document.getElementById('scan-h'), capS = document.getElementById('scan-s'), steps = [].slice.call(document.getElementById('scan-steps').children);
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CAPS = ['We watch your whole market.', 'Only companies with a fresh, proven reason to call get through.', 'Every one is checked twice before it reaches you.', '30 accounts a month your team should be speaking to.'];
-  var T1 = 2.2, T2 = 5.6, T3 = 8.4, TEND = 13.5, TFADE = 12.8, SW = 3.0;
+  var CAPS = [
+    ['Your whole market, <i>watched.</i>', 'Every company in the territory and profile you set.'],
+    ['Scanned for <i>your signals.</i>', 'Only the changes we agreed with you count.'],
+    ['Every reason <i>checked twice.</i>', 'Proven with evidence, then checked again.'],
+    ['The right people, <i>confirmed.</i>', 'Named contacts are confirmed still in post.'],
+    ['30 accounts, <i>ready to dial.</i>', 'Every month, with an opener for each role.']];
+  var T1 = 2.4, T2 = 5.8, TP = 8.7, T3 = 11.2, TEND = 17, TFADE = 16.2, SW = 3.0, SPC = 16;
   var G = '47,179,107', A = '233,162,11', INK = '246,242,234';
   var ctx = cv.getContext('2d'), W = 0, H = 0, dots = [], pass = [], card = null, r0 = 2;
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
@@ -743,7 +748,7 @@
     var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     var sp = Math.max(13, Math.min(20, W / 62)), cols = Math.floor((W - sp) / sp), rows = Math.floor((H - sp) / sp);
     var ox = (W - (cols - 1) * sp) / 2, oy = (H - (rows - 1) * sp) / 2;
-    r0 = sp * 0.13; dots = [];
+    r0 = sp * 0.13; SPC = sp; dots = [];
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) dots.push({ x: ox + i * sp, y: oy + j * sp, j: (rnd() - 0.5) * 0.25, sel: 0 });
     // 34 light up, 4 of them fail the second check, 30 land
     var idx = dots.map(function (_, k) { return k; }), chosen = [];
@@ -766,14 +771,15 @@
   var setStep = function (k) {
     if (k === stepNow) return; stepNow = k;
     steps.forEach(function (li, i) { li.classList.toggle('on', i <= k); });
-    if (calm) { cap.textContent = CAPS[k]; return; }
-    cap.classList.add('off'); setTimeout(function () { cap.textContent = CAPS[stepNow]; cap.classList.remove('off'); }, 280);
+    var put = function () { capH.innerHTML = CAPS[stepNow][0]; capS.textContent = CAPS[stepNow][1]; };
+    if (calm) { put(); return; }
+    cap.classList.add('off'); setTimeout(function () { put(); cap.classList.remove('off'); }, 260);
   };
   var draw = function (t) {
     ctx.clearRect(0, 0, W, H);
     var out = t > TFADE ? 1 - clamp((t - TFADE) / (TEND - TFADE)) : 1;
     var ca = clamp((t - T3) / 0.5), scanX = t >= T1 && t <= T1 + SW ? W * (t - T1) / SW : -1;
-    setStep(t < T1 ? 0 : t < T2 ? 1 : t < T3 ? 2 : 3);
+    setStep(t < T1 ? 0 : t < T2 ? 1 : t < TP ? 2 : t < T3 ? 3 : 4);
     var k, d, st, a;
     for (k = 0; k < dots.length; k++) {
       d = dots[k]; if (d.sel) continue;
@@ -808,6 +814,14 @@
       if (p1 > 0 && p1 < 1) ring(x, y, rad + 3 + 9 * p1, (1 - p1) * 0.9 * out, INK);
       if (p2 > 0 && p2 < 1) ring(x, y, rad + 3 + 9 * p2, (1 - p2) * 0.9 * out, d.sel === 2 ? A : INK);
       var moved = d.sel === 1 && t > T3 ? ease((t - T3 - 0.45 - d.n * 0.03) / 0.9) : 0;
+      if (d.sel === 1 && t > TP && moved < 1) {
+        for (var q = 0; q < 3; q++) {
+          var pp = clamp((t - TP - 0.15 - d.o * 0.035 - q * 0.22) / 0.35); if (pp <= 0) continue;
+          var ang = (-90 + (q - 1) * 58) * Math.PI / 180, dist = SPC * 0.95 * (0.4 + 0.6 * pp), px = x + Math.cos(ang) * dist, py = y + Math.sin(ang) * dist, pa = pp * (1 - moved) * out;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px, py); ctx.strokeStyle = 'rgba(' + INK + ',' + 0.35 * pa + ')'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.beginPath(); ctx.arc(px, py, r0 * 1.25, 0, 6.2832); ctx.fillStyle = 'rgba(' + INK + ',' + pa + ')'; ctx.fill();
+        }
+      }
       if (p1 >= 1 && d.sel === 1) ring(x, y, rad + 3, 0.55 * out * (1 - moved), G);
       if (p2 >= 1 && d.sel === 1) ring(x, y, rad + 6, 0.35 * out * (1 - moved), G);
       if (lit > 0 && d.sel === 1) { ctx.beginPath(); ctx.arc(x, y, rad * 2.6, 0, 6.2832); ctx.fillStyle = 'rgba(' + G + ',' + 0.12 * lit * out + ')'; ctx.fill(); }
