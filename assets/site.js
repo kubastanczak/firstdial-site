@@ -289,6 +289,7 @@
     var stop = function () { clearInterval(timer); timer = null; tabs.classList.remove('auto'); };
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { stop(); pick(i); });
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { stop(); pick(i); } });
       b.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); stop(); pick(cur + 1, true); }
         if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); pick(cur - 1, true); }
@@ -725,126 +726,53 @@
   b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) c.classList.add('in'); });
 })();
 
-// How it works: six gates, try to break the RQL, freshness slider, list vs RQL, reject pile
+// How it works: speed to signal. Pick a signal, drag its age, see what it is worth
 (function () {
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sp = document.getElementById('sp'); if (!sp) return;
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var ago = function (n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
-
-  var jr = document.getElementById('jr');
-  if (jr) {
-    var G = [
-      ['A 20-minute call fixes the profile, what you sell, the changes that make a company worth calling, and how fresh they must be.', ['Companies outside the agreed size, market or sector.', 'Changes you have told us do not matter to your buyers.']],
-      ['Only a dated change that matches your brief goes forward, and only with a public link we can show you.', ['Rumours and posts with no source.', 'Changes older than the window agreed with you.']],
-      ['A separate source has to show the company has the problem you solve. One job post cannot count as both trigger and evidence.', ['A trigger with nothing to show the problem.', 'Evidence that only repeats the trigger.']],
-      ['Up to three roles in call order, named only where a public source names them, each with a one-line opener tied to what you sell.', ['Accounts with nobody to reach. They are swapped, never padded.', 'Openers that list facts instead of giving a reason.']],
-      ['A second check opens every link again and tries to fail the account. If it can, the account is out.', ['A link that is dead or has changed.', 'A date or detail that does not match its source.']],
-      ['In the week of the drop, every link is opened again and named people are confirmed still in post. Then the account lands in your file.', ['A trigger that has aged out of the window.', 'An account already sent to you in an earlier drop.']]
-    ];
-    var gb = [].slice.call(jr.querySelectorAll('.jr-gates button')), std = jr.querySelector('.jr-std p'), outl = jr.querySelector('.jr-out ul'), jp = jr.querySelector('.jr-panel');
-    var acc = jr.querySelector('.jr-acc'), line = jr.querySelector('.jr-line i'), dl = jr.querySelector('.jr-dots');
-    // Illustrative dots: each one leaves at a gate; a few go all the way
-    var leave = [1,1,1,1,1,1,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,5,5,5,6,6,7,7,7,7], dots = [];
-    var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    leave.forEach(function (g) { var i = document.createElement('i'); i.dataset.g = g; i.dataset.dx = (rnd() * 2 - 1).toFixed(3); i.dataset.dy = (rnd() * 2 - 1).toFixed(3); dl.appendChild(i); dots.push(i); });
-    var pos = function (k) { return (k / (gb.length - 1)) * 100; };
-    var jcur = -1;
-    var jpick = function (k, focus, quiet) {
-      jcur = (k + gb.length) % gb.length;
-      gb.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === jcur)); b.tabIndex = j === jcur ? 0 : -1; b.classList.toggle('done', j < jcur); });
-      std.textContent = G[jcur][0];
-      outl.innerHTML = G[jcur][1].map(function (t) { return '<li>' + t + '</li>'; }).join('');
-      if (!quiet) { jp.classList.remove('jrswap'); void jp.offsetWidth; jp.classList.add('jrswap'); }
-      acc.style.left = pos(jcur) + '%'; line.style.width = pos(jcur) + '%';
-      var spread = 36;
-      dots.forEach(function (d) {
-        var g = +d.dataset.g - 1;
-        if (g <= jcur) { d.classList.add('out'); d.style.left = 'calc(' + pos(Math.min(g, gb.length - 1)) + '% + ' + (+d.dataset.dx * 14) + 'px)'; }
-        else { d.classList.remove('out'); d.style.left = 'calc(' + pos(jcur) + '% + ' + (-10 - Math.abs(+d.dataset.dx) * spread) + 'px)'; }
-        d.style.top = (46 + (+d.dataset.dy) * 26) * (jr.querySelector('.jr-track').offsetHeight / 92) + 'px';
-      });
-      if (focus) gb[jcur].focus();
-    };
-    var jt = null, jtaken = false;
-    var jstop = function () { clearInterval(jt); jt = null; };
-    gb.forEach(function (b, i) {
-      b.addEventListener('click', function () { jtaken = true; jstop(); jpick(i); });
-      b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); jtaken = true; jstop(); jpick(jcur + 1, true); }
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); jtaken = true; jstop(); jpick(jcur - 1, true); }
-      });
-    });
-    jpick(0);
-    if (!calm && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        if (jtaken) return;
-        if (es[0].isIntersecting && !jt) jt = setInterval(function () { if (jcur === gb.length - 1) { jstop(); return; } jpick(jcur + 1); }, 3800);
-        else if (!es[0].isIntersecting) jstop();
-      }, { threshold: 0.45 }).observe(jr);
-    }
-    var jw = innerWidth; window.addEventListener('resize', function () { if (innerWidth !== jw) { jw = innerWidth; jpick(jcur, false, true); } });
-  }
-
-  // Try to break this RQL: swap in a weaker part, see which test it fails
-  var brk = document.getElementById('brk'), sc = document.querySelector('#tabs .stage-card');
-  if (brk && sc) {
-    var W = {
-      1: ['<strong>Example Holdings plc</strong><div class="chips"><i>Conglomerate</i><i>12,000 staff</i><i>Four sectors</i></div>', 'Fails test 01, Company: outside the profile agreed at the brief.'],
-      2: ['Said to be expanding into Europe.<span class="src">No link &middot; no date</span>', 'Fails test 02, Trigger: no source link, no signal.'],
-      3: ['The same announcement of the office in Germany.<span class="src">Same link as the trigger</span>', 'Fails test 03, Evidence: it only repeats the trigger. Evidence must be separate and show the problem.'],
-      4: ['<strong>1. Jamie Example</strong>, Head of Sales, guessed from a social post<span class="src">No public source</span>', 'Fails test 04, People: a name with no public source never goes on the list.'],
-      5: ['<div class="angles"><p><b>Head of People Operations</b><q>I&rsquo;m calling because you opened in Berlin, posted eight roles and are hiring a payroll administrator.</q></p></div>', 'Fails test 05, Openers: it lists facts but never says why that matters to what you sell.']
-    };
-    var orig = {}, bb = [].slice.call(brk.querySelectorAll('[data-b]')), bv = document.getElementById('brk-v'), tb = [].slice.call(document.querySelectorAll('#tabs [role=tab]'));
-    var fix = function () {
-      Object.keys(orig).forEach(function (k) { var r = sc.querySelector('.s-row[data-t="' + k + '"] > div'); r.innerHTML = orig[k]; r.parentNode.classList.remove('weak'); });
-      orig = {}; sc.classList.remove('broken'); bv.hidden = true; bb.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-    };
-    bb.forEach(function (b) {
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-b');
-        fix();
-        var r = sc.querySelector('.s-row[data-t="' + k + '"] > div');
-        orig[k] = r.innerHTML; r.innerHTML = W[k][0]; r.parentNode.classList.add('weak');
-        sc.classList.add('broken'); b.setAttribute('aria-pressed', 'true');
-        if (tb[k - 1]) tb[k - 1].click();
-        bv.querySelector('span').textContent = W[k][1] + ' This account would not reach you.';
-        bv.hidden = false;
-      });
-    });
-    bv.querySelector('.brk-fix').addEventListener('click', fix);
-  }
-
-  // Freshness slider
-  var fin = document.getElementById('fr-in');
-  if (fin) {
-    var fc = document.getElementById('fr'), fd = document.getElementById('fr-date'), fn = document.getElementById('fr-days'), fs = document.getElementById('fr-state');
-    var upd = function () {
-      var n = +fin.value;
-      fd.textContent = ago(n); fn.textContent = n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days';
-      var stale = n > 14;
-      fc.classList.toggle('stale', stale);
-      fs.textContent = stale ? 'Out of the window. This account comes off the list and a fresher one takes its place.'
-        : n >= 11 ? 'Still inside the window. Its links are opened again in the week of the drop before it is sent.'
-        : 'Inside the window. A live reason to call.';
-    };
-    fin.addEventListener('input', upd); upd();
-  }
-
-  // List vs RQL
-  var ed = document.getElementById('ed');
-  if (ed) {
-    var eb = [].slice.call(ed.querySelectorAll('.ed-tabs button'));
-    eb.forEach(function (b) { b.addEventListener('click', function () { ed.setAttribute('data-v', b.getAttribute('data-v')); eb.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); }); });
-  }
-
-  // Reject pile drops in when it comes on screen
-  var rj = document.getElementById('rj');
-  if (rj) {
-    var cs = [].slice.call(rj.children);
-    cs.forEach(function (c, i) { c.style.transitionDelay = (calm ? 0 : i * 90) + 'ms'; });
-    if (calm || !('IntersectionObserver' in window)) rj.classList.add('in');
-    else { var ro = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { rj.classList.add('in'); ro.disconnect(); } }, { threshold: 0.2 }); ro.observe(rj); }
-  }
+  var Z = ['Still news', 'Being acted on', 'Last good days', 'Out of the window', 'Gone to waste'];
+  var S = [
+    ['Funding round', 'Raised a \u00a312m Series A.', [
+      ['The money landed this week. Plans are being written, not defended.', 'Your caller is early enough to be part of the plan.'],
+      ['Hiring and spending plans are being drawn up.', 'Your caller can speak to what the round is for.'],
+      ['The first budgets are being signed off.', 'Still a live reason to call. It will not be next month.'],
+      ['The budget is allocated and the first suppliers are chosen.', 'The same call now arrives after the decisions.'],
+      ['Everyone who reads the funding news has already called.', 'Your caller is one more voice saying congratulations.']]],
+    ['Acquisition', 'Bought its closest competitor.', [
+      ['Two teams, two sets of tools, and nobody has decided which stay.', 'Your caller reaches them while everything is still open.'],
+      ['The people who will run the merger are being named.', 'The right person to call has just been handed the problem.'],
+      ['The integration plan is being drafted.', 'There is still room to get into it.'],
+      ['The plan is agreed. Suppliers are being cut, not added.', 'The call is now working against the plan.'],
+      ['The deal is old news inside the company.', 'Mentioning it sounds like last month\u2019s paper.']]],
+    ['Contract win', 'Won a three-year public contract.', [
+      ['They have just promised to deliver more than they can today.', 'A call about closing that gap lands the week it opens.'],
+      ['Delivery leads are working out what they are short of.', 'Your caller can name the contract and the gap.'],
+      ['Orders for the start date are being placed.', 'The last days before the gaps are filled.'],
+      ['The delivery plan is locked.', 'They have already bought what they needed.'],
+      ['The work has started.', 'The reason to call has become history.']]],
+    ['New market', 'Announced its launch in the United States.', [
+      ['The launch team is days old and has a long list of unknowns.', 'Your caller can take one unknown off the list.'],
+      ['First hires and first suppliers are being lined up.', 'Nobody has the job yet. Your team can ask for it.'],
+      ['Launch dates are being fixed and contracts drafted.', 'Late, but the door is still open.'],
+      ['The launch suppliers are signed.', 'Your caller is asking them to undo a decision.'],
+      ['They are busy making the launch work.', 'A call about it is an interruption now.']]]
+  ];
+  var picks = sp.querySelector('.sp-picks'), r = document.getElementById('sp-r'), cur = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var zone = function (n) { return n <= 2 ? 0 : n <= 7 ? 1 : n <= 14 ? 2 : n <= 21 ? 3 : 4; };
+  var draw = function () {
+    var n = +r.value, z = zone(n), s = S[cur];
+    sp.setAttribute('data-z', z);
+    $('sp-n').textContent = n; $('sp-u').textContent = n === 1 ? 'day old' : 'days old';
+    $('sp-sig').textContent = s[1]; $('sp-date').textContent = ago(n);
+    $('sp-state').textContent = Z[z]; $('sp-in').textContent = s[2][z][0]; $('sp-call').textContent = s[2][z][1];
+  };
+  S.forEach(function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s[0];
+    b.setAttribute('aria-selected', String(i === 0));
+    b.addEventListener('click', function () { cur = i; [].forEach.call(picks.children, function (x, j) { x.setAttribute('aria-selected', String(j === i)); }); draw(); });
+    picks.appendChild(b);
+  });
+  r.addEventListener('input', draw); draw();
 })();

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works | First Dial</title>
-<meta name="description" content="The six gates and five tests every Research Qualified Lead passes, what arrives each week, and who First Dial is for.">
+<meta name="description" content="The six gates and five tests every Research Qualified Lead passes, why fresh signals matter, and what arrives each week.">
 <link rel="canonical" href="https://firstdial.co.uk/how-it-works.html">
 <meta name="theme-color" content="#f6f2ea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="First Dial">
 <meta property="og:title" content="How it works | First Dial">
-<meta property="og:description" content="The six gates and five tests every Research Qualified Lead passes, what arrives each week, and who First Dial is for.">
+<meta property="og:description" content="The six gates and five tests every Research Qualified Lead passes, why fresh signals matter, and what arrives each week.">
 <meta property="og:url" content="https://firstdial.co.uk/how-it-works.html">
 <meta property="og:image" content="https://firstdial.co.uk/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=51">
+<link rel="stylesheet" href="/assets/site.css?v=52">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,25 +45,44 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The research system</p>
-      <h1 class="page">Every account passes six gates before it reaches your team.</h1>
-      <p>Most accounts we look at never reach you. Each gate holds one standard, and an account that misses it is out. Tap a gate to see the standard it holds.</p>
+      <h1 class="page">Six gates stand between a company and your call list.</h1>
+      <p>An account that misses one is out.</p>
     </div>
-    <div class="jr" id="jr">
-      <div class="jr-track" aria-hidden="true"><div class="jr-line"><i></i></div><div class="jr-dots"></div><span class="jr-acc"></span></div>
-      <div class="jr-gates" role="tablist" aria-label="The six gates">
-        <button role="tab" aria-selected="true" tabindex="0" aria-controls="jr-p"><em>01</em><b>The brief</b></button>
-        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="jr-p"><em>02</em><b>The trigger</b></button>
-        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="jr-p"><em>03</em><b>The evidence</b></button>
-        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="jr-p"><em>04</em><b>People and openers</b></button>
-        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="jr-p"><em>05</em><b>The second check</b></button>
-        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="jr-p"><em>06</em><b>Delivery week</b></button>
-      </div>
-      <div class="jr-panel" id="jr-p" role="tabpanel" aria-live="polite">
-        <div class="jr-std"><small>The standard</small><p></p></div>
-        <div class="jr-out"><small>Out at this gate</small><ul></ul></div>
-      </div>
-      <p class="jr-note">Illustration. The dots show accounts dropping out; they are not a count.</p>
+    <ol class="gates reveal">
+      <li><em>01</em><b>The brief</b><span>We agree who you sell to and which changes matter.</span></li>
+      <li><em>02</em><b>The trigger</b><span>A dated change with a public link, inside the window.</span></li>
+      <li><em>03</em><b>The evidence</b><span>Separate proof the company has the problem you solve.</span></li>
+      <li><em>04</em><b>People and openers</b><span>Who to call, in order, with a line for each.</span></li>
+      <li><em>05</em><b>The second check</b><span>Every link opened again by a check that tries to fail it.</span></li>
+      <li><em>06</em><b>Delivery week</b><span>Checked once more in the week it lands in your file.</span></li>
+    </ol>
+  </div>
+</section>
+<section id="speed" class="speed">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Speed to signal</p>
+      <h2>A reason to call is worth most in its first days.</h2>
+      <p>Pick a signal and drag it through time.</p>
     </div>
+    <div class="sp" id="sp" data-z="0">
+      <div class="sp-picks" role="tablist" aria-label="Signals"></div>
+      <div class="sp-main">
+        <div class="sp-day"><strong id="sp-n">1</strong><span id="sp-u">day old</span></div>
+        <div class="sp-body" aria-live="polite">
+          <p class="sp-sig"><span id="sp-sig"></span><small>Public link &middot; <span id="sp-date"></span></small></p>
+          <p class="sp-state" id="sp-state"></p>
+          <p class="sp-line"><small>Inside the company</small><span id="sp-in"></span></p>
+          <p class="sp-line"><small>On the call</small><span id="sp-call"></span></p>
+        </div>
+      </div>
+      <div class="sp-scale">
+        <input type="range" id="sp-r" min="0" max="30" value="1" step="1" aria-label="Age of the signal in days">
+        <div class="sp-zones" aria-hidden="true"><i>Still news</i><i>Being acted on</i><i>Last good days</i><i>Out of the window</i><i>Gone to waste</i></div>
+      </div>
+    </div>
+    <p class="rule">Every account in your drop is <span>inside the window</span> on the day it lands. Our default for news is 14 days, agreed with you at the brief.</p>
+    <p class="stage-note">Invented signals to show the idea.</p>
   </div>
 </section>
 <section id="tests">
@@ -96,77 +115,9 @@
         <p class="stage-note">Sample account, invented to show the format.</p>
       </div>
     </div>
-    <div class="brk" id="brk">
-      <p class="brk-h"><b>Try to break this RQL.</b> Swap in a weaker version of any part and see what happens.</p>
-      <div class="brk-btns"><button type="button" data-b="1">Company</button><button type="button" data-b="2">Trigger</button><button type="button" data-b="3">Evidence</button><button type="button" data-b="4">People</button><button type="button" data-b="5">Opener</button></div>
-      <p class="brk-v" id="brk-v" aria-live="polite" hidden><span></span> <button type="button" class="brk-fix">Put the real one back</button></p>
-    </div>
     <p class="rule">No source link, <span>no signal.</span> No evidence, <span>no RQL.</span> Nothing is guessed or made up.</p>
     <p class="fine">Every account on the list earned its place. We never add a name to make up the numbers. Signal freshness is agreed with you at the brief, and our default is 14 days for news.</p>
     <p class="more"><a class="btn ghost" href="/find.html">Test yourself: play Find the RQL</a></p>
-  </div>
-</section>
-<section id="fresh" class="fresh">
-  <div class="wrap fresh-grid">
-    <div class="section-head">
-      <p class="eyebrow">Freshness</p>
-      <h2>A reason to call has a shelf life.</h2>
-      <p>Drag the slider to age the trigger. The window is agreed with you at the brief. Our default for news is 14 days, and every link is opened again in the week the drop is delivered.</p>
-    </div>
-    <div class="fr-card" id="fr">
-      <div class="fr-row"><span class="k">Trigger</span><div>Announced its first office in Germany.<span class="src">Public link &middot; <span id="fr-date"></span></span></div></div>
-      <label class="fr-label" for="fr-in">Age of the trigger: <b id="fr-days">6 days</b></label>
-      <div class="fr-scale"><input type="range" id="fr-in" min="0" max="30" value="6" step="1"><div class="fr-band" aria-hidden="true"><span>Inside the window</span></div></div>
-      <p class="fr-state" id="fr-state" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-<section id="edge" class="edge">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">The edge</p>
-      <h2>Same company. Two very different first ten seconds.</h2>
-      <p>Switch between what your team starts with today and what an RQL gives them.</p>
-    </div>
-    <div class="ed" id="ed" data-v="list">
-      <div class="ed-tabs" role="tablist" aria-label="Compare"><button role="tab" aria-selected="true" data-v="list">From a list</button><button role="tab" aria-selected="false" data-v="rql">From an RQL</button></div>
-      <div class="ed-card">
-        <div class="ed-rows">
-          <div class="ed-row"><span class="k">Company</span><div><strong>Example Software Ltd</strong> &middot; B2B software &middot; 50 to 200 staff</div></div>
-          <div class="ed-row"><span class="k">Calling</span><div>Head of People Operations</div></div>
-          <div class="ed-row ed-only"><span class="k">Why now</span><div>Opened its first office in Germany 6 days ago, and is advertising for a payroll administrator to pay its first eight hires there.</div></div>
-          <div class="ed-row ed-none"><span class="k">Why now</span><div class="ed-blank">Nothing. The list says who, not why.</div></div>
-        </div>
-        <div class="ed-call">
-          <small>The first ten seconds</small>
-          <q class="ed-say ed-none">Hi, I&rsquo;m calling from a payroll company. Have you got a minute? We help businesses like yours with payroll&hellip;</q>
-          <q class="ed-say ed-only">I&rsquo;m calling because you&rsquo;ve just opened in Berlin and you&rsquo;re advertising for a payroll administrator to pay your first eight hires there, and we run German payroll for UK companies so that job never lands on your team.</q>
-          <p class="ed-think ed-none"><span>They think</span> &ldquo;Another cold call. How do I get off the phone?&rdquo;</p>
-          <p class="ed-think ed-only"><span>They think</span> &ldquo;That is exactly what is on my desk this week.&rdquo;</p>
-        </div>
-      </div>
-      <p class="stage-note">Invented example to show the difference.</p>
-    </div>
-  </div>
-</section>
-<section id="rejects" class="rejects">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">What you never see</p>
-      <h2>The accounts that did not make it.</h2>
-      <p>Invented examples of the reasons accounts are dropped before a drop is built.</p>
-    </div>
-    <div class="rj" id="rj">
-      <div class="rj-c"><strong>Example Cloud Ltd</strong><span>New Head of Sales, announced 23 days ago</span><em>Out: older than the window</em></div>
-      <div class="rj-c"><strong>Sample Analytics Ltd</strong><span>New finance director, mentioned only in an unsourced post</span><em>Out: no source link</em></div>
-      <div class="rj-c"><strong>Demo Security Ltd</strong><span>Opening in Paris, but nothing shows the problem you solve</span><em>Out: no evidence of the problem</em></div>
-      <div class="rj-c"><strong>Example Retail Group</strong><span>Right trigger, but 1,400 staff</span><em>Out: outside the agreed profile</em></div>
-      <div class="rj-c"><strong>Sample Robotics Ltd</strong><span>Trigger and evidence both from the same job post</span><em>Out: evidence must be separate</em></div>
-      <div class="rj-c"><strong>Demo Health Ltd</strong><span>No public source names anyone to reach</span><em>Out: swapped for another account</em></div>
-      <div class="rj-c"><strong>Example Logistics Ltd</strong><span>Its evidence link had changed by the second check</span><em>Out: failed the second check</em></div>
-      <div class="rj-c"><strong>Sample Fintech Ltd</strong><span>Already sent to you in an earlier drop</span><em>Out: never sent twice</em></div>
-    </div>
-    <p class="rule">Only accounts that pass everything reach your file. <span>Every one earned its place.</span></p>
   </div>
 </section>
 <section id="month">
@@ -266,6 +217,6 @@
   </div>
 </footer>
 <div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="/contact.html#sample" tabindex="-1">Get 3 RQLs free</a><span>Free, no commitment</span></div>
-<script src="/assets/site.js?v=53" defer></script>
+<script src="/assets/site.js?v=54" defer></script>
 </body>
 </html>
