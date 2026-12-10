@@ -56,11 +56,20 @@
   // Film end screen: play once, hold on the end card, offer the next step
   var vend = document.getElementById('vend'), vagain = document.getElementById('vagain');
   if (vid && vend) {
-    var HOLD = 44.2;
+    // The film fades to cream from 44.45s: stop on the end card just before that
+    var HOLD = 44.0;
+    var finish = function () {
+      vid.pause(); vid.dataset.done = '1'; vend.hidden = false; vid.removeAttribute('controls'); if (vs) vs.hidden = true;
+    };
+    var watch = function () {
+      if (vid.paused || vid.dataset.done) return;
+      if (vid.currentTime >= HOLD) { finish(); return; }
+      requestAnimationFrame(watch);
+    };
+    vid.addEventListener('playing', function () { requestAnimationFrame(watch); });
     vid.addEventListener('ended', function () {
-      vid.dataset.done = '1'; vend.hidden = false; vid.removeAttribute('controls'); if (vs) vs.hidden = true;
       try { vid.currentTime = HOLD; } catch (e) {}
-      vid.pause();
+      finish();
     });
     vid.addEventListener('play', function () {
       if (vid.dataset.done && vid.currentTime >= HOLD - 0.05) vid.currentTime = 0;
