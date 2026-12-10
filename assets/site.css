@@ -1039,7 +1039,7 @@ html:not(.js) .roles button { cursor: default; }
   .check-open::after { content: "+"; position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--signal); }
   .check-open[aria-expanded="true"]::after { content: "\2212"; }
   .js .calc.check:not(.open) { display: none; }
-  .faq details:nth-of-type(n+4) { display: none; }
+  .home-faq details:nth-of-type(n+4) { display: none; }
   .final { padding-bottom: 3rem; }
 }
 @media (max-width: 760px) {
