@@ -85,7 +85,13 @@
     a.addEventListener('click', function (ev) {
       if (!vid) return;
       ev.preventDefault();
-      document.getElementById('film').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      // Land with the whole film (picture, chapters, caption) in view under the sticky header
+      var fig = vid.closest('figure') || vid, hd = document.querySelector('header'), hh = hd ? hd.getBoundingClientRect().height : 0;
+      var pageTop = function (e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; }; // ignores the reveal animation's shift
+      var room = window.innerHeight - hh, fh = fig.offsetHeight, top;
+      if (fh + 24 <= room) top = pageTop(fig) - hh - (room - fh) / 2; // whole film block fits: centre it
+      else top = pageTop(vid) - hh - 8; // small screens: picture first, right under the header
+      window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
       vid.currentTime = 0; vid.muted = false;
       var p = vid.play(); if (p && p.catch) p.catch(function () { vid.muted = true; vid.play(); });
     });
