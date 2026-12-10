@@ -178,10 +178,10 @@
     var samples = [{
       co: 'Example Retail Ltd', sec: 'Online retail &middot; United Kingdom',
       trig: 'Launched next-day delivery.' + src('Public link', 6),
-      ev: 'Advert for six service advisers lists &ldquo;answering order queries from a shared inbox&rdquo;.' + src('Job advert', 3),
+      ev: 'Its help page tells customers that order queries are answered &ldquo;by email within five working days&rdquo;.' + src('Company website', 3),
       roles: [
-        ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just launched next-day delivery</mark> and <mark class="m2">your adverts say order queries are answered from a shared inbox</mark>, and <mark class="m3">we put every query in one queue with the order beside it, so new advisers can answer from their first day</mark>.'],
-        ['Operations Director', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">next-day delivery has just gone live</mark> and <mark class="m2">you&rsquo;re hiring six advisers to work order queries from a shared inbox</mark>, and <mark class="m3">we show you every open query and how long it has waited, which a shared inbox cannot</mark>.']
+        ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just launched next-day delivery</mark> and <mark class="m2">your help page still quotes five working days for an email reply</mark>, and <mark class="m3">we put every query in one queue with the order beside it, so your team can answer in hours</mark>.'],
+        ['Operations Director', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">next-day delivery has just gone live</mark> and <mark class="m2">your help page still tells customers to wait five working days for a reply</mark>, and <mark class="m3">we show you every open query and how long it has waited</mark>.']
       ]
     }, {
       co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
@@ -194,10 +194,10 @@
     }, {
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
       trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', 6),
-      ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', 3),
+      ev: 'Its latest filed accounts say customer checks are &ldquo;carried out manually by the compliance team&rdquo;.' + src('Filed accounts', 3),
       roles: [
-        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because <mark class="m1">your authorisation has just come through</mark> and <mark class="m2">you&rsquo;re hiring analysts to check customers by hand</mark>, and <mark class="m3">we automate those checks so your team only sees the cases that need a person</mark>.'],
-        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just been authorised</mark> and <mark class="m2">you&rsquo;re adding headcount to check customers by hand</mark>, and <mark class="m3">we take out that cost, which otherwise climbs with every customer you sign</mark>.']
+        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because <mark class="m1">your authorisation has just come through</mark> and <mark class="m2">your latest accounts say customer checks are carried out by hand</mark>, and <mark class="m3">we automate those checks so your team only sees the cases that need a person</mark>.'],
+        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just been authorised</mark> and <mark class="m2">your accounts say every customer check is still done by hand</mark>, and <mark class="m3">we take out that cost, which otherwise climbs with every customer you sign</mark>.']
       ]
     }];
     var el = function (id) { return document.getElementById(id); };
