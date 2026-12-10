@@ -1065,8 +1065,12 @@ html:not(.js) .roles button { cursor: default; }
 @media (max-width: 760px) {
   .vend { position: static; background: none; padding: 1rem 0 0; }
   .vend p { color: var(--text); }
-  .vend-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .vend-btns { width: 100%; display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
   .vend-btns .btn:first-child { grid-column: 1 / -1; }
   .vend .btn.ghost { color: var(--text); border-color: var(--line); background: none; padding-left: 0.6rem; padding-right: 0.6rem; }
 }
 @media (min-width: 1024px) { .hero .eyebrow { letter-spacing: 0.07em; } }
+.vend .btn.go::after { content: " \2192"; color: var(--signal); margin-left: 0.35rem; }
+.vagain { border: 0; background: none; font: inherit; font-size: 0.88rem; font-weight: 600; color: #4a4d52; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem; }
+.vagain:hover { color: #16181C; text-decoration: underline; }
+@media (max-width: 760px) { .vagain { color: var(--muted); align-self: center; } }
