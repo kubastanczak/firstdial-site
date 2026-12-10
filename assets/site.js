@@ -170,29 +170,28 @@
   if (picks.length) {
     var src = function (a, n) { return '<span class="src">' + a + ' &middot; ' + ago(n) + '</span>'; };
     var samples = [{
-      co: 'Example Software Ltd', sec: 'B2B software &middot; United Kingdom',
-      trig: 'Announced its first office in Germany.' + src('Public link', 6),
-      ev: 'Eight roles advertised in Berlin, plus a payroll administrator to run payroll in-house.' + src('Evidence link', 3),
+      co: 'Example Retail Ltd', sec: 'Online retail &middot; United Kingdom',
+      trig: 'Launched next-day delivery.' + src('Public link', 6),
+      ev: 'Advert for six service advisers lists &ldquo;answering order queries from a shared inbox&rdquo;.' + src('Job advert', 3),
       roles: [
-        ['Head of People Operations', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because you&rsquo;ve just opened in Berlin and you&rsquo;re advertising for a payroll administrator to pay your first eight hires there, and we run German payroll for UK companies so that job never lands on your team.'],
-        ['Chief Financial Officer', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because the Berlin office puts you under German payroll rules for the first time and you&rsquo;re about to add a salaried role to handle them, and that role is the cost we take away.'],
-        ['Payroll Manager', 'No public name. Find in your tool: &ldquo;Example Software payroll manager&rdquo;', 'I&rsquo;m calling because eight Berlin hires means German tax and social security filings on your desk from their first payday, and we file those for UK payroll teams so you don&rsquo;t have to learn a second system.']
+        ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just launched next-day delivery</mark> and <mark class="m2">your adverts say order queries are answered from a shared inbox</mark>, and <mark class="m3">we put every query in one queue with the order beside it, so new advisers can answer from their first day</mark>.'],
+        ['Operations Director', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">next-day delivery has just gone live</mark> and <mark class="m2">you&rsquo;re hiring six advisers to work order queries from a shared inbox</mark>, and <mark class="m3">we show you every open query and how long it has waited, which a shared inbox cannot</mark>.']
       ]
     }, {
       co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
       trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', 6),
       ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', 3),
       roles: [
-        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because you&rsquo;ve just taken over security there and your analyst advert says there is no out-of-hours cover today, and we can watch your nights and weekends while you are still hiring.'],
-        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', 'I&rsquo;m calling because your new security chief is hiring analysts for out-of-hours cover that does not exist yet, and until they start the night-time alerts land on your team, which is the gap we cover.']
+        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just taken over security there</mark> and <mark class="m2">your analyst advert says there is no out-of-hours cover today</mark>, and <mark class="m3">we can watch your nights and weekends while you are still hiring</mark>.'],
+        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', 'I&rsquo;m calling because <mark class="m1">you have a new security chief</mark> and <mark class="m2">the analyst advert says there is no out-of-hours cover today, so night-time alerts still land on your team</mark>, and <mark class="m3">we cover that gap until the new hires start</mark>.']
       ]
     }, {
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
       trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', 6),
       ev: 'Advert for compliance analysts to &ldquo;carry out manual customer checks&rdquo;.' + src('Job advert', 3),
       roles: [
-        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because your authorisation has just come through and you&rsquo;re hiring analysts to check customers by hand, and we automate those checks so your team only sees the cases that need a person.'],
-        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because you&rsquo;ve just been authorised and you&rsquo;re adding headcount to check customers by hand, and that cost climbs with every customer you sign, which is the cost we take out.']
+        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because <mark class="m1">your authorisation has just come through</mark> and <mark class="m2">you&rsquo;re hiring analysts to check customers by hand</mark>, and <mark class="m3">we automate those checks so your team only sees the cases that need a person</mark>.'],
+        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just been authorised</mark> and <mark class="m2">you&rsquo;re adding headcount to check customers by hand</mark>, and <mark class="m3">we take out that cost, which otherwise climbs with every customer you sign</mark>.']
       ]
     }];
     var el = function (id) { return document.getElementById(id); };
