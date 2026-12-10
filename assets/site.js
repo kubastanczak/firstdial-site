@@ -180,7 +180,7 @@
       trig: 'Launched next-day delivery.' + src('Public link', 6),
       ev: 'Its help page tells customers that order queries are answered &ldquo;by email within five working days&rdquo;.' + src('Company website', 3),
       roles: [
-        ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just launched next-day delivery</mark> and <mark class="m2">your help page still quotes five working days for an email reply</mark>, and <mark class="m3">we put every query in one queue with the order beside it, so your team can answer in hours</mark>.'],
+        ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', '<mark class="m1">Your customers now get their order the next day</mark>, but <mark class="m2">your help page says they wait five working days for an email reply</mark>, and <mark class="m3">we put every query in one queue with the order beside it, so your team can answer in hours</mark>.'],
         ['Operations Director', '<strong>Alex Sample</strong>, named in the company&rsquo;s annual report', '<mark class="m1">Next-day delivery has just gone live</mark> while <mark class="m2">your help page still tells customers to wait five working days for a reply</mark>, and <mark class="m3">we show you every open query and how long it has waited</mark>.']
       ]
     }, {
@@ -188,7 +188,7 @@
       trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', 6),
       ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', 3),
       roles: [
-        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just taken over security there</mark> and <mark class="m2">your analyst advert says there is no out-of-hours cover today</mark>, and <mark class="m3">we can watch your nights and weekends while you are still hiring</mark>.'],
+        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', '<mark class="m1">As the new head of security</mark> you&rsquo;ve inherited <mark class="m2">no out-of-hours cover, by your own analyst advert</mark>, and <mark class="m3">we can watch your nights and weekends while you are still hiring</mark>.'],
         ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', '<mark class="m1">You have a new security chief</mark> and <mark class="m2">the analyst advert says there is no out-of-hours cover today, so night-time alerts still land on your team</mark>, and <mark class="m3">we cover that gap until the new hires start</mark>.']
       ]
     }, {
@@ -196,7 +196,7 @@
       trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', 6),
       ev: 'Its latest filed accounts say customer checks are &ldquo;carried out manually by the compliance team&rdquo;.' + src('Filed accounts', 3),
       roles: [
-        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because <mark class="m1">your authorisation has just come through</mark> and <mark class="m2">your latest accounts say customer checks are carried out by hand</mark>, and <mark class="m3">we automate those checks so your team only sees the cases that need a person</mark>.'],
+        ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', '<mark class="m1">Your authorisation came through this month</mark> and <mark class="m2">your latest accounts say customer checks are carried out by hand</mark>, so <mark class="m3">we automate those checks and your team only sees the cases that need a person</mark>.'],
         ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'Now that <mark class="m1">you&rsquo;re authorised</mark>, <mark class="m2">your accounts say every customer check is still done by hand</mark>, and <mark class="m3">we take out that cost before it climbs with every customer you sign</mark>.']
       ]
     }];
