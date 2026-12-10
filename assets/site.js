@@ -176,12 +176,12 @@
   if (picks.length) {
     var src = function (a, n) { return '<span class="src">' + a + ' &middot; ' + ago(n) + '</span>'; };
     var samples = [{
-      co: 'Example Retail Ltd', sec: 'Online retail &middot; United Kingdom',
+      co: 'Example Retail BV', sec: 'Online retail &middot; Netherlands',
       trig: 'Launched next-day delivery.' + src('Public link', 6),
       ev: 'Its help page tells customers that order queries are answered &ldquo;by email within five working days&rdquo;.' + src('Company website', 3),
       roles: [
         ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just launched next-day delivery</mark> and <mark class="m2">your help page still quotes five working days for an email reply</mark>, and <mark class="m3">we put every query in one queue with the order beside it, so your team can answer in hours</mark>.'],
-        ['Operations Director', '<strong>Alex Sample</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">next-day delivery has just gone live</mark> and <mark class="m2">your help page still tells customers to wait five working days for a reply</mark>, and <mark class="m3">we show you every open query and how long it has waited</mark>.']
+        ['Operations Director', '<strong>Alex Sample</strong>, named in the company&rsquo;s annual report', '<mark class="m1">Next-day delivery has just gone live</mark> while <mark class="m2">your help page still tells customers to wait five working days for a reply</mark>, and <mark class="m3">we show you every open query and how long it has waited</mark>.']
       ]
     }, {
       co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
@@ -189,7 +189,7 @@
       ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', 3),
       roles: [
         ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just taken over security there</mark> and <mark class="m2">your analyst advert says there is no out-of-hours cover today</mark>, and <mark class="m3">we can watch your nights and weekends while you are still hiring</mark>.'],
-        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', 'I&rsquo;m calling because <mark class="m1">you have a new security chief</mark> and <mark class="m2">the analyst advert says there is no out-of-hours cover today, so night-time alerts still land on your team</mark>, and <mark class="m3">we cover that gap until the new hires start</mark>.']
+        ['Head of IT', 'No public name. Find in your tool: &ldquo;Example Logistics head of IT&rdquo;', '<mark class="m1">You have a new security chief</mark> and <mark class="m2">the analyst advert says there is no out-of-hours cover today, so night-time alerts still land on your team</mark>, and <mark class="m3">we cover that gap until the new hires start</mark>.']
       ]
     }, {
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
@@ -197,7 +197,7 @@
       ev: 'Its latest filed accounts say customer checks are &ldquo;carried out manually by the compliance team&rdquo;.' + src('Filed accounts', 3),
       roles: [
         ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', 'I&rsquo;m calling because <mark class="m1">your authorisation has just come through</mark> and <mark class="m2">your latest accounts say customer checks are carried out by hand</mark>, and <mark class="m3">we automate those checks so your team only sees the cases that need a person</mark>.'],
-        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'I&rsquo;m calling because <mark class="m1">you&rsquo;ve just been authorised</mark> and <mark class="m2">your accounts say every customer check is still done by hand</mark>, and <mark class="m3">we take out that cost, which otherwise climbs with every customer you sign</mark>.']
+        ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', 'Now that <mark class="m1">you&rsquo;re authorised</mark>, <mark class="m2">your accounts say every customer check is still done by hand</mark>, and <mark class="m3">we take out that cost before it climbs with every customer you sign</mark>.']
       ]
     }];
     var el = function (id) { return document.getElementById(id); };
