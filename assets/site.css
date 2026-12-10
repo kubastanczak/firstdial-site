@@ -1051,3 +1051,22 @@ html:not(.js) .roles button { cursor: default; }
 @media (max-width: 760px) {
   .js .swap[data-on="0"] [data-pane="1"], .js .swap[data-on="1"] [data-pane="0"] { display: none; }
 }
+
+/* Film end screen: the film plays once, holds on its end card, and offers the next step */
+.vend { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem 1rem 1.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; background: linear-gradient(to top, rgba(246,242,234,0.96) 55%, rgba(246,242,234,0)); border-radius: 0 0 var(--r, 1rem) var(--r, 1rem); animation: vendin 0.5s ease both; }
+.vend[hidden] { display: none; }
+.vend p { margin: 0; font-weight: 650; color: #16181C; font-size: 1.05rem; }
+.vend-btns { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
+.vend .btn.ghost { color: #16181C; border-color: rgba(22,24,28,0.3); background: rgba(255,255,255,0.6); }
+.vend button.btn { font: inherit; font-weight: 650; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; }
+.vend .btn { justify-content: center; text-align: center; }
+@keyframes vendin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vend { animation: none; } }
+@media (max-width: 760px) {
+  .vend { position: static; background: none; padding: 1rem 0 0; }
+  .vend p { color: var(--text); }
+  .vend-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .vend-btns .btn:first-child { grid-column: 1 / -1; }
+  .vend .btn.ghost { color: var(--text); border-color: var(--line); background: none; padding-left: 0.6rem; padding-right: 0.6rem; }
+}
+@media (min-width: 1024px) { .hero .eyebrow { letter-spacing: 0.07em; } }

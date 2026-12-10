@@ -17,7 +17,7 @@
   if (vid && !calm && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+        if (e.isIntersecting) { if (vid.dataset.done) return; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
         else vid.pause();
       });
     }, { threshold: 0.5 }).observe(vid);
@@ -44,12 +44,30 @@
     });
   }
   if (vid && vs) {
-    var syncPill = function () { vs.hidden = !vid.muted; };
+    var syncPill = function () { vs.hidden = !vid.muted || !!vid.dataset.done; };
     vid.addEventListener('volumechange', syncPill);
     syncPill();
     vs.addEventListener('click', function () {
       vid.currentTime = 0; vid.muted = false;
       var p = vid.play(); if (p && p.catch) p.catch(function () { vid.muted = true; vid.play(); });
+    });
+  }
+
+  // Film end screen: play once, hold on the end card, offer the next step
+  var vend = document.getElementById('vend'), vagain = document.getElementById('vagain');
+  if (vid && vend) {
+    var HOLD = 44.2;
+    vid.addEventListener('ended', function () {
+      vid.dataset.done = '1'; vend.hidden = false; vid.removeAttribute('controls'); if (vs) vs.hidden = true;
+      try { vid.currentTime = HOLD; } catch (e) {}
+      vid.pause();
+    });
+    vid.addEventListener('play', function () {
+      if (vid.dataset.done && vid.currentTime >= HOLD - 0.05) vid.currentTime = 0;
+      delete vid.dataset.done; vend.hidden = true; vid.setAttribute('controls', '');
+    });
+    if (vagain) vagain.addEventListener('click', function () {
+      vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(function () {});
     });
   }
 
