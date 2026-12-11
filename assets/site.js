@@ -175,10 +175,11 @@
   var picks = build ? [].slice.call(build.querySelectorAll('.pick button')) : [];
   if (picks.length) {
     var src = function (a, n) { return '<span class="src">' + a + ' &middot; ' + ago(n) + '</span>'; };
+    var srcn = function (a) { return '<span class="src">' + a + '</span>'; };
     var samples = [{
       co: 'Example Retail BV', sec: 'Online retail &middot; Netherlands',
-      trig: 'Launched next-day delivery.' + src('Public link', 6),
-      ev: 'Its help page tells customers that order queries are answered &ldquo;by email within five working days&rdquo;.' + src('Company website', 3),
+      trig: 'Launched next-day delivery.' + src('Retail news site', 6),
+      ev: 'Its help page tells customers that order queries are answered &ldquo;by email within five working days&rdquo;.' + srcn('Company website'),
       roles: [
         ['Head of Customer Service', '<strong>Sam Example</strong>, named on the company&rsquo;s own site', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">you&rsquo;ve launched next-day delivery</mark> and <mark class="m2">your help page says order queries are answered by email within five working days</mark>, <mark class="m3">a wait we cut so replies keep pace with orders</mark>: <mark class="m4">who picks up those emails today?</mark>'],
         ['Operations Director', '<strong>Alex Sample</strong>, named in the company&rsquo;s annual report', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">your orders now arrive the next day</mark> while <mark class="m2">your help page promises email replies within five working days</mark>, <mark class="m3">the part we speed up so service matches delivery</mark>: <mark class="m4">how are queries tracked today?</mark>'],
@@ -186,17 +187,17 @@
       ]
     }, {
       co: 'Example Logistics Ltd', sec: 'Logistics &middot; United Kingdom',
-      trig: 'Appointed its first Chief Information Security Officer.' + src('Press release', 6),
-      ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + src('Careers page', 3),
+      trig: 'Appointed its first Chief Information Security Officer.' + src('Business news', 6),
+      ev: 'Advert for two security analysts, which says the firm has &ldquo;no out-of-hours cover today&rdquo;.' + srcn('Careers page'),
       roles: [
-        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the press release', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">you&rsquo;re the company&rsquo;s first security chief</mark> and <mark class="m2">the advert for two analysts says there&rsquo;s no out-of-hours cover today</mark>, <mark class="m3">cover we provide so alerts are watched round the clock</mark>: <mark class="m4">how are nights covered until they start?</mark>'],
+        ['Chief Information Security Officer', '<strong>Alex Sample</strong>, named in the news article', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">you&rsquo;re the company&rsquo;s first security chief</mark> and <mark class="m2">the advert for two analysts says there&rsquo;s no out-of-hours cover today</mark>, <mark class="m3">cover we provide so alerts are watched round the clock</mark>: <mark class="m4">how are nights covered until they start?</mark>'],
         ['Head of IT', '<strong>Jo Sample</strong>, named on the company&rsquo;s own site', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">your firm has its first security chief</mark> and <mark class="m2">the analyst advert says there&rsquo;s no out-of-hours cover today</mark>, <mark class="m3">which we provide so alerts are watched overnight</mark>: <mark class="m4">who takes those alerts now?</mark>'],
         ['Chief Technology Officer', '<strong>Sam Example</strong>, named at Companies House', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">your company has appointed a security chief</mark> and <mark class="m2">is advertising for two analysts with no out-of-hours cover today</mark>, <mark class="m3">the part we provide so cover starts before the hires do</mark>: <mark class="m4">who is on call out of hours today?</mark>']
       ]
     }, {
       co: 'Example Payments Ltd', sec: 'Payments &middot; United Kingdom',
       trig: 'Authorised by the Financial Conduct Authority as an electronic money institution.' + src('Regulator&rsquo;s register', 6),
-      ev: 'Its latest filed accounts say customer checks are &ldquo;carried out manually by the compliance team&rdquo;.' + src('Filed accounts', 3),
+      ev: 'Its latest filed accounts say customer checks are &ldquo;carried out manually by the compliance team&rdquo;.' + srcn('Filed accounts'),
       roles: [
         ['Head of Compliance', '<strong>Jo Sample</strong>, named on the regulator&rsquo;s register', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">your authorisation as an electronic money institution has come through</mark> and <mark class="m2">your accounts say customer checks are carried out manually</mark>, <mark class="m3">work we automate so your team sees only the exceptions</mark>: <mark class="m4">who carries out those checks today?</mark>'],
         ['Chief Operating Officer', '<strong>Sam Example</strong>, named at Companies House', '<span class="cb">I&rsquo;m calling because</span> <mark class="m1">you&rsquo;re now authorised</mark> and <mark class="m2">your latest accounts say customer checks are carried out manually by the compliance team</mark>, <mark class="m3">which we automate so sign-ups clear faster</mark>: <mark class="m4">how long does a check take today?</mark>'],
