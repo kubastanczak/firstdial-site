@@ -56,8 +56,8 @@
   // Film end screen: play once, hold on the end card, offer the next step
   var vend = document.getElementById('vend'), vagain = document.getElementById('vagain');
   if (vid && vend) {
-    // The film fades to cream from 44.45s: stop on the end card just before that
-    var HOLD = 44.0;
+    // The logo lands at 44.2s and the film fades to cream from 46.0s: stop on the logo just before that
+    var HOLD = 45.7;
     var finish = function () {
       vid.pause(); vid.dataset.done = '1'; vend.hidden = false; vid.removeAttribute('controls'); if (vs) vs.hidden = true;
     };
