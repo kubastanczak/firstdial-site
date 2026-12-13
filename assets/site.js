@@ -59,14 +59,14 @@
     // The logo lands at 44.2s and the film fades to cream from 46.0s: stop on the logo just before that
     var HOLD = 45.7;
     var finish = function () {
-      vid.pause(); vid.dataset.done = '1'; vend.hidden = false; vid.removeAttribute('controls'); if (vs) vs.hidden = true;
+      vid.pause(); if (!vid.dataset.done && !vid.dataset.fin && window.fdTrack) { vid.dataset.fin = '1'; window.fdTrack('film_finished', { sound: !vid.muted }); } vid.dataset.done = '1'; vend.hidden = false; vid.removeAttribute('controls'); if (vs) vs.hidden = true;
     };
     var watch = function () {
       if (vid.paused || vid.dataset.done) return;
       if (vid.currentTime >= HOLD) { finish(); return; }
       requestAnimationFrame(watch);
     };
-    vid.addEventListener('playing', function () { requestAnimationFrame(watch); });
+    vid.addEventListener('playing', function () { requestAnimationFrame(watch); if (!vid.dataset.counted && window.fdTrack) { vid.dataset.counted = '1'; window.fdTrack('film_played', { sound: !vid.muted }); } });
     vid.addEventListener('ended', function () {
       try { vid.currentTime = HOLD; } catch (e) {}
       finish();
@@ -467,7 +467,7 @@
       gSheet(false);
       document.getElementById('g-vs-1').textContent = gFirst + ' of 3';
       document.getElementById('g-vs-1').nextElementSibling.textContent = 'in ' + gFirstDials + ' dial' + (gFirstDials === 1 ? '' : 's');
-      gEnd.hidden = false;
+      gEnd.hidden = false; if (window.fdTrack) window.fdTrack('find_the_rql_finished');
       gEnd.scrollIntoView({ block: 'start', behavior: gCalm ? 'auto' : 'smooth' });
     };
     var gAfter = function () {
@@ -555,7 +555,7 @@
       else if (g.indexOf('res:') === 0 && !gBusy && !gOver) gResearch(+g.slice(4));
     });
     document.getElementById('g-go').addEventListener('click', function () {
-      gStartBox.hidden = true;
+      gStartBox.hidden = true; if (window.fdTrack) window.fdTrack('find_the_rql_started');
       if (window.matchMedia('(max-width: 760px)').matches) gStage.scrollIntoView({ block: 'start', behavior: gCalm ? 'auto' : 'smooth' });
       if (!gTimer) gTimer = setInterval(function () { if (gBusy) return; gT--; gTick(); if (gT <= 0) gEndRound1('Out of time.'); }, 1000);
       var f0 = gField.querySelector('button'); if (f0) f0.focus({ preventScroll: true });
@@ -603,7 +603,7 @@
     if (!KEY) { viaEmailApp(subject, lines); return; }
     btn.disabled = true; btn.textContent = 'Sending';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { if (r.status !== 200) throw new Error('not sent'); f.reset(); f.classList.remove('tried'); showWant(); ok.hidden = false; btn.textContent = 'Sent'; })
+      .then(function (r) { if (r.status !== 200) throw new Error('not sent'); if (window.fdTrack) window.fdTrack('sample_form_submitted', { asked_for: want() }, true); f.reset(); f.classList.remove('tried'); showWant(); ok.hidden = false; btn.textContent = 'Sent'; setTimeout(function () { window.location.href = '/thanks.html'; }, 250); })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Send my request';
         err.textContent = 'That did not send. We have opened it in your email app instead, or you can write to contact@firstdial.co.uk.'; err.hidden = false;
