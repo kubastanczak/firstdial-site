@@ -2,7 +2,7 @@
    Counts page views and five actions. No session recording, no automatic click capture, no visitor profiles.
    With no project key set, this file does nothing. */
 (function () {
-  var KEY = ''; // PostHog project key (public, starts phc_). Empty = analytics off.
+  var KEY = 'phc_D2ESrm6WoATUzmoiNf544WsBwJwUkwHVDxzLpkNmcsse'; // PostHog project key (public, starts phc_). Empty = analytics off.
   var q = [];
   window.fdTrack = function (name, props, now) { q.push([name, props || {}, now]); flush(); };
   function flush() {
@@ -21,7 +21,12 @@
     capture_pageleave: true,
     disable_session_recording: true,
     disable_surveys: true,
-    advanced_disable_feature_flags: true
+    capture_performance: false,
+    capture_heatmaps: false,
+    capture_dead_clicks: false,
+    capture_exceptions: false,
+    advanced_disable_feature_flags: true,
+    loaded: function () { flush(); }
   });
   flush();
   if (/^\/pricing(\.html)?$/.test(location.pathname)) window.fdTrack('pricing_viewed');
