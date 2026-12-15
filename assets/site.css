@@ -1098,3 +1098,11 @@ q mark.m4 { color: inherit; padding: 0.08em 0; }
 .lift h3 span { color: var(--signal); }
 .lift p:last-child { margin: 0; font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.5; color: var(--muted); max-width: 52ch; }
 .an-key i.m4 { background: color-mix(in srgb, var(--signal) 70%, transparent); }
+
+/* Pricing: one static sample account */
+.psample { margin: 3.2rem 0 0.4rem; }
+.psample h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 0.5rem; }
+.psample-lede { color: var(--muted); margin: 0 0 1.4rem; max-width: 40rem; }
+.psample .stage { max-width: 46rem; }
+.psample-card .s-row { opacity: 1; color: var(--text); border-left-color: transparent; }
+.psample-card .angles p { margin: 0; }
