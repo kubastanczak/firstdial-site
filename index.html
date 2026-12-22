@@ -560,10 +560,10 @@ mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-colo
     cur=kc;fillAll(M[kc],kp);sheet.style.minHeight=mx+'px'}
   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   var fw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==fw){fw=window.innerWidth;fit()}});
-  /* it steps by itself every second: through the three people, then on to the next account, until the visitor picks */
+  /* it steps by itself every second: through the three people, then on to the next account, until the visitor picks; after the last account it settles on Your own market and stops */
   var auto=null,stopped=reduce;
   function halt(){stopped=true;if(auto){clearInterval(auto);auto=null}}
-  function step(){if(per<M[cur].p.length-1)pick(per+1);else show((cur+1)%M.length)}
+  function step(){if(per<M[cur].p.length-1)pick(per+1);else if(cur<M.length-1)show(cur+1);else{halt();yours()}}
   if('IntersectionObserver' in window){new IntersectionObserver(function(en){
     if(en[0].isIntersecting&&!stopped){if(!auto)auto=setInterval(step,1000)}
     else if(auto){clearInterval(auto);auto=null}},{threshold:.3}).observe(document.getElementById('what'))}
