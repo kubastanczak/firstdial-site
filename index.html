@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,267 +19,559 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/unbounded-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=62">
+<style>
+@font-face{font-family:Unbounded;src:url(/assets/fonts/unbounded-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(/assets/fonts/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--page:#F6F2EA;--panel:#FFFDF8;--line:#D9D2C4;--deep:#EFEAE0;--ink:#16181C;--muted:#5E6670;--signal:#177A45;
+  --u:min(1vh,.625vw);--pad:3.5vw;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{margin:0;font-size:clamp(11px,calc(1.7778*var(--u)),19px);scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Mona Sans",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.ub{font-family:Unbounded,sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1.02}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* header */
+.top{position:absolute;top:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.6rem var(--pad);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.top a{text-decoration:none}
+.top .l,.top .r{display:flex;gap:2.6rem}.top .r{justify-content:flex-end}
+.top .l a,.top .r a{padding:.3rem 0;background:linear-gradient(currentColor,currentColor) left 100%/0 1.5px no-repeat;transition:background-size .3s ease}
+.top .l a:hover,.top .r a:hover{background-size:100% 1.5px}
+.logo-svg{height:1.9rem;display:block}
+.logo-in{color:var(--ink);display:inline-block;height:1.02em;width:5.75em;max-width:none;vertical-align:-.1em;margin-left:.15em}
+
+/* first screen */
+.hero{position:relative;height:calc(100*var(--u));overflow:hidden}
+.num{position:absolute;left:2.2vw;top:calc(19*var(--u));font-family:Unbounded;font-weight:500;font-size:calc(66*var(--u));line-height:1;letter-spacing:-.07em;color:var(--signal);z-index:1;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
+.obj{position:absolute;left:calc(2.2vw + 20.5*var(--u));top:calc(6*var(--u));height:calc(54.2*var(--u));z-index:2;transform:rotate(-17deg);filter:drop-shadow(30px 36px 28px rgba(40,30,10,.32)) drop-shadow(4px 6px 5px rgba(40,30,10,.35));transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.9,.25,1);will-change:transform}
+.right{position:absolute;right:var(--pad);top:calc(26.7*var(--u));height:calc(50*var(--u));width:max(32vw,calc(50*var(--u)));z-index:3;display:flex;flex-direction:column}
+.hero h1{font-size:calc(5*var(--u))}
+.hook{font-size:1.06rem;line-height:1.42;margin:1.3rem 0 0;color:var(--muted)}
+.led{list-style:none;margin:.8rem 0 0;padding:0}
+.led li{display:grid;grid-template-columns:8.6rem 1fr;gap:.6rem;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:baseline}
+.led li:last-child{border-bottom:0}
+.led s{color:var(--muted);text-decoration:none;background:linear-gradient(currentColor,currentColor) left 55%/100% 1px no-repeat;justify-self:start;white-space:nowrap}
+.led span{display:flex;gap:.5rem;align-items:baseline;font-weight:600}
+.tk:before,.led span:before{content:"";flex:none;width:.95rem;height:.95rem;border-radius:50%;background:var(--signal) var(--tick) center/100% no-repeat;transform:translateY(.16rem)}
+.why{font-size:.95rem;font-weight:600;margin:.9rem 0 1.2rem}
+.why b{color:var(--signal);font-weight:700}
+.acts{margin-top:auto;display:flex;align-items:center;gap:1.6rem;flex-wrap:nowrap}
+.cta{display:inline-flex;align-items:center;gap:1.1rem;height:3.5rem;padding:0 .45rem 0 1.5rem;border-radius:.55rem;background:var(--signal);color:#fff;font-weight:700;font-size:1.02rem;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 22px -12px rgba(23,122,69,.75);transition:transform .25s ease,box-shadow .25s ease}
+.cta i{width:2.6rem;height:2.6rem;border-radius:.4rem;background:var(--ink);display:grid;place-items:center}
+.cta svg{width:1.15rem;height:1.15rem;fill:#fff;transition:transform .3s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 16px 26px -12px rgba(23,122,69,.8)}
+.cta:hover svg{transform:rotate(-18deg) translateY(-1px)}
+.wat{display:inline-flex;align-items:center;gap:.75rem;color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;white-space:nowrap}
+.wat i{width:3.5rem;height:3.5rem;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .25s ease}
+.wat svg{width:1rem;height:1rem;fill:var(--ink);margin-left:2px;transition:fill .25s ease}
+.wat span{line-height:1.15}.wat b{display:block;font-weight:700}
+.wat:hover i{background:var(--ink)}.wat:hover svg{fill:#fff}
+.src{font-size:.8rem;color:var(--muted)}
+.hero>.src{position:absolute;left:5.2vw;top:calc(82.3*var(--u));z-index:3}
+/* entrance: rows wipe in as the number climbs */
+.led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+.led li.x{clip-path:inset(0)}
+.why,.acts{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+body.pre .why,body.pre .hero .acts{opacity:0;transform:translateY(10px)}
+body.pre .obj{opacity:0;transform:translateY(-40px) rotate(-26deg)}
+
+/* shared section pieces */
+.sec{padding:8.5rem var(--pad)}
+.in{max-width:84rem;margin:0 auto}
+.h2{font-size:clamp(2rem,3.6vw,3.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.04}
+.sub{font-size:1.2rem;color:var(--muted);max-width:34rem;margin-top:1.2rem}
+.label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+
+/* the four heard lines */
+#problem{padding-top:3rem;padding-bottom:7rem}
+.heard{list-style:none;margin:2.2rem 0 0;padding:0}
+.heard li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.heard li:last-child{border-bottom:1px solid var(--line)}
+.heard q{quotes:"“" "”";font-size:clamp(1.7rem,3.7vw,3.9rem);font-weight:620;letter-spacing:-.035em;line-height:1.02;color:var(--ink);transition:color .3s ease}
+.heard span{font-size:1rem;color:var(--muted);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:.6rem}
+.heard span:before{content:"";width:1.6rem;height:1px;background:var(--muted)}
+@media(hover:hover){.heard:hover q{color:#B9B2A4}.heard li:hover q{color:var(--ink)}}
+
+/* film */
+#film{background:var(--deep);padding-top:7.5rem;padding-bottom:7.5rem}
+.filmrow{display:grid;grid-template-columns:minmax(0,5.2fr) minmax(0,7.4fr);gap:4rem;align-items:end}
+.vwrap{position:relative}
+.snd{all:unset;cursor:pointer;position:absolute;left:.8rem;bottom:.8rem;display:inline-flex;align-items:center;gap:.5rem;height:2.1rem;padding:0 .8rem 0 .3rem;border-radius:.45rem;background:rgba(22,24,28,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-weight:600;font-size:.78rem;transition:background .25s ease,opacity .3s ease}
+.snd i{width:1.5rem;height:1.5rem;border-radius:.3rem;background:rgba(23,122,69,.85);display:grid;place-items:center}
+.snd svg{width:.85rem;height:.85rem;fill:#fff}
+.snd:hover{background:rgba(22,24,28,.82)}
+.snd:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.snd.off{opacity:0;pointer-events:none}
+.vend{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem 1.4rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;background:linear-gradient(to top,rgba(246,242,234,.96) 55%,rgba(246,242,234,0));border-radius:0 0 .9rem .9rem;animation:vendin .22s ease-out both;transform-origin:50% 100%}
+.vend[hidden]{display:none}
+.vend-btns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.vb{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--signal);color:#fff;font-weight:650;font-size:.98rem;text-decoration:none;padding:.78rem 1.15rem;border-radius:.65rem;border:1px solid transparent;transition:transform .15s ease,filter .15s ease}
+.vb:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.vb.ghost{color:var(--ink);border-color:rgba(22,24,28,.3);background:rgba(255,255,255,.6)}
+.vb.ghost:hover{border-color:var(--muted);filter:none}
+.vb.ghost::after{content:" \2192";color:var(--signal);margin-left:.35rem}
+.vagain{border:0;background:none;font:inherit;font-size:.88rem;font-weight:600;color:#4a4d52;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .6rem}
+.vagain:hover{color:var(--ink);text-decoration:underline}
+@keyframes vendin{from{transform:scale(.94)}70%{transform:scale(1.015)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.vend{animation:none}}
+.filmrow video{display:block;width:100%;height:auto;border-radius:.9rem;background:#000;box-shadow:0 40px 70px -40px rgba(40,30,10,.55),0 6px 14px -8px rgba(40,30,10,.3)}
+
+@media(min-width:901px){.sub.one{white-space:nowrap;max-width:none}}
+/* what you get */
+.same{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:5.5rem;align-items:start;margin-top:0}
+.built{font-weight:650;margin-top:3rem;font-size:1.05rem}
+.turn{color:var(--muted);margin-top:.3rem}
+.queue{margin-top:1.2rem;display:flex;flex-direction:column}
+.queue button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-top:1px solid var(--line);font-size:1.25rem;font-weight:600;letter-spacing:-.01em;color:#A39C8E;transition:color .25s ease,padding .25s ease}
+.queue button:last-child{border-bottom:1px solid var(--line)}
+.queue button:hover{color:var(--ink)}
+.queue button[aria-checked=true]{color:var(--ink);padding-left:.2rem}
+.queue button i{width:2rem;height:2rem;border-radius:.35rem;background:var(--signal);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.queue button i svg{width:.95rem;height:.95rem;fill:#fff}
+.queue button[aria-checked=true] i{opacity:1;transform:none}
+.queue button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sheet{background:var(--panel);padding:2.6rem 2.8rem 2rem;border-radius:.35rem;transform:rotate(.6deg);box-shadow:0 1px 0 #fff inset,0 50px 70px -45px rgba(40,30,10,.5),0 8px 18px -10px rgba(40,30,10,.22);transition:opacity .25s ease}
+.sheet.sw{opacity:.25}
+.sheet header{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;padding-bottom:1.4rem;border-bottom:1.5px solid var(--ink)}
+.sheet h3{font-size:1.7rem;font-weight:680;letter-spacing:-.025em;line-height:1.1}
+.sheet .where{color:var(--muted);font-size:.95rem;margin-top:.2rem}
+.passed{display:flex;gap:.5rem;align-items:baseline;font-weight:650;font-size:.92rem;white-space:nowrap;color:var(--signal)}
+.sheet dl{margin:0}
+.sheet .row{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.sheet dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);padding-top:.2rem}
+.sheet dd{margin:0;font-size:1.02rem;font-weight:520}
+.sheet dd small{display:block;color:var(--muted);font-size:.84rem;font-weight:450;margin-top:.15rem}
+.sheet .say{border-bottom:0;padding-top:1.3rem}
+.ppl{display:flex;flex-direction:column;gap:.15rem;margin:-.2rem 0}
+.ppl button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.1rem 1fr;align-items:baseline;column-gap:.5rem;padding:.3rem 0;color:#A39C8E;transition:color .25s ease}
+.ppl button::before{content:"";width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid currentColor;transform:translateY(-.05rem);transition:background .25s ease,border-color .25s ease}
+.ppl button b{font-weight:600}.ppl button small{grid-column:2;color:inherit;margin-top:0}
+.ppl button:hover{color:var(--ink)}
+.ppl button[aria-checked=true]{color:var(--ink)}.ppl button[aria-checked=true] small{color:var(--muted)}
+.ppl button[aria-checked=true]::before{background:var(--signal);border-color:var(--signal)}
+.ppl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sheet .say .to{display:block;font-size:.84rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-bottom:.45rem}
+#c-op,#c-to{transition:opacity .2s ease}.sheet.sp #c-op,.sheet.sp #c-to{opacity:.15}
+.built.whole{margin-top:2rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.queue button.yours{color:var(--signal)}.queue button.yours:hover,.queue button.yours[aria-checked=true]{color:var(--signal)}
+.own[hidden],#ex[hidden]{display:none}
+.own input,.own textarea{all:unset;box-sizing:border-box;display:block;width:100%;font:inherit;color:var(--ink);padding:.35rem 0 .4rem;border-bottom:1.5px solid var(--line);transition:border-color .2s ease;white-space:pre-wrap;overflow-wrap:anywhere}
+.own textarea{min-height:3.4rem;resize:none}
+.own input::placeholder,.own textarea::placeholder{color:#A39C8E;font-weight:450}
+.own input:focus,.own textarea:focus{border-bottom-color:var(--signal)}
+.own.tried :invalid{border-bottom-color:#B4472F}
+.own .oh{font-size:1.7rem;font-weight:680;letter-spacing:-.025em;line-height:1.1;padding-top:0;min-width:16rem}
+.own header>div:first-child{flex:1}
+.own dt label{cursor:pointer}
+.own .two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.passed.free{white-space:nowrap}
+.ochk{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer}
+.own .ochk input{all:unset;position:absolute;width:1px;height:1px;opacity:0}
+.ochk i{flex:none;width:1.25rem;height:1.25rem;border-radius:.3rem;border:1.5px solid #A39C8E;display:grid;place-items:center;transition:background .2s ease,border-color .2s ease}
+.ochk i::after{content:"";width:.6rem;height:.32rem;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(.04rem,-.06rem);opacity:0}
+.ochk input:checked+i{background:var(--signal);border-color:var(--signal)}.ochk input:checked+i::after{opacity:1}
+.ochk input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.osend{display:flex;align-items:center;gap:1.4rem;margin-top:1.6rem}
+.osend button.cta{border:0;cursor:pointer;font-family:inherit;flex:none}
+.osend p{margin:0;font-size:.9rem;color:var(--muted);max-width:26rem}
+.oerr{margin:1rem 0 0;color:#B4472F;font-weight:600;font-size:.92rem}
+.ook{margin:1.2rem 0 0;font-weight:600;color:var(--signal)}
+.own footer a{color:inherit}
+.sheet .say dd{font-size:1.32rem;line-height:1.42;font-weight:520;letter-spacing:-.01em}
+.cb{color:var(--muted)}
+mark{color:inherit;padding:.06em .1em;border-radius:.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.m1{background:rgba(23,122,69,.17)}.m2{background:rgba(201,146,43,.24)}.m3{background:rgba(64,98,150,.15)}
+mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:.2em}
+.okey{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:0}
+.okey li{display:flex;align-items:center;gap:.4rem}
+.okey i{width:.85rem;height:.85rem;border-radius:.2rem}
+.okey i.m4{height:2px;border-radius:0;background:var(--signal)}
+.sheet footer{margin-top:1.4rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+
+/* proof */
+#proof{padding-top:2rem}
+.proofrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5rem;align-items:end}
+.proofrow .src{display:inline-block;margin-top:1.4rem}
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.col{display:grid;grid-template-rows:26rem auto;position:relative}
+.col i{align-self:end;display:block;background:#C9C2B4;border-radius:.3rem .3rem 0 0;transform-origin:bottom;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.col.win i{background:var(--signal)}
+.chart.wait .col i{transform:scaleY(0)}
+.col b{position:absolute;left:0;bottom:calc(var(--h)*26rem + 4.6rem);font-family:Unbounded;font-weight:500;font-size:clamp(2.6rem,5.4vw,5.6rem);letter-spacing:-.06em;line-height:1}
+.col.win b{color:#fff;bottom:auto;top:1.6rem;left:1.6rem}
+.col span{border-top:1.5px solid var(--ink);padding-top:.8rem;font-size:1.05rem;font-weight:600;min-height:3.6rem}
+
+/* heavy lifting */
+#how{position:relative;background:var(--deep);padding-top:8rem;padding-bottom:7rem;overflow:hidden}
+.howrow{display:grid;grid-template-columns:minmax(0,6.3fr) minmax(0,5.7fr);gap:5rem;align-items:center}
+#how .ub{font-size:clamp(2.2rem,4vw,4.3rem)}
+#how .ub span{display:block;white-space:nowrap}
+#how .sub{font-size:1.25rem;max-width:33rem;margin-top:1.8rem}
+.eng{position:relative;height:42rem}
+.eng canvas{position:absolute;top:0;right:0;width:60%;height:100%}
+.eng-in{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:.15rem;padding-bottom:.7rem;border-bottom:1.5px solid var(--ink)}
+.eng-in b{font-size:1.15rem;font-weight:680}
+.eng-in span{color:var(--muted);font-size:.9rem}
+.eng .g{position:absolute;left:0;width:38%;transform:translateY(-100%);font-size:.95rem;font-weight:680;line-height:1.2;padding:0 .6rem .15rem 0;border-bottom:1px solid #CFC8BA}
+.eng-out em{grid-column:3;grid-row:1/3;font-style:normal;font-family:Unbounded;font-weight:500;font-size:2.3rem;letter-spacing:-.05em;font-variant-numeric:tabular-nums;padding-right:.4rem}
+.eng-out{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr auto;column-gap:.9rem;align-items:center;background:var(--ink);color:#fff;border-radius:.55rem;padding:.7rem 1.1rem .7rem .7rem}
+.eng-out i{grid-row:1/3;width:2.9rem;height:2.9rem;border-radius:.4rem;background:var(--signal);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.eng-out i svg{width:1.2rem;height:1.2rem;fill:#fff}
+.eng-out b{font-size:1.1rem;font-weight:700;line-height:1.1;align-self:end}
+.eng-out span{font-size:.86rem;color:rgba(255,255,255,.72);align-self:start}
+.eng-out.hit i{transform:scale(1.14)}
+.prom{list-style:none;margin:2.2rem 0 0;padding:0;max-width:34rem}
+.prom li{display:flex;gap:.7rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line);font-weight:600;font-size:1.08rem}
+.prom li:last-child{border-bottom:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem;margin-top:6rem;border-top:1.5px solid var(--ink);padding-top:1.8rem;position:relative;z-index:3}
+.nums b{color:var(--signal);display:block;font-family:Unbounded;font-weight:500;font-size:clamp(2.6rem,5vw,5.2rem);letter-spacing:-.06em;line-height:1}
+.nums span{display:block;margin-top:.7rem;font-size:1.05rem;max-width:13rem}
+.nums a{font-weight:650}
+
+/* close */
+#try{background:var(--signal);color:#fff;padding-top:8.5rem;padding-bottom:5rem}
+#try .ub{font-size:clamp(2.2rem,5.6vw,6rem)}
+#try .ub span{display:block}
+.offer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem;align-items:end;margin-top:2.6rem}
+.offer p{font-size:1.3rem;max-width:36rem;color:rgba(255,255,255,.92)}
+.offer div:last-child{display:flex;justify-content:flex-end}
+.cta.dark{background:var(--ink);box-shadow:0 14px 26px -14px rgba(0,0,0,.7);height:4.2rem;font-size:1.15rem;padding-left:1.8rem}
+.cta.dark i{background:var(--signal);width:3.2rem;height:3.2rem}
+.cta.dark:hover{box-shadow:0 20px 30px -14px rgba(0,0,0,.75)}
+.fears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem;margin-top:5.5rem;border-top:1px solid rgba(255,255,255,.45);padding-top:1.8rem}
+.fears h3{font-size:1.12rem;font-weight:680}
+.fears p{margin-top:.5rem;color:rgba(255,255,255,.88);font-size:1rem}
+#try :focus-visible{outline-color:#fff}
+
+.foot{padding:2.2rem var(--pad);display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.foot nav{display:flex;gap:1.8rem;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+
+/* phones and small tablets */
+@media(max-width:900px){
+  :root{--m:min(1vw,5.4px);--pad:1.25rem}
+  html{font-size:16px}
+  .top{grid-template-columns:1fr;justify-items:center;padding:1.1rem}
+  .top .l,.top .r{display:none}.logo-svg{height:1.6rem}
+  .hero{height:auto;padding:calc(86*var(--m)) var(--pad) 3rem}
+  .num{font-size:calc(63.6*var(--m));left:calc(1.6*var(--m));top:calc(14*var(--m))}
+  .obj{height:calc(51*var(--m));left:calc(36*var(--m));top:calc(15*var(--m))}
+  .right{position:relative;right:auto;top:auto;height:auto;width:auto;max-width:34rem;display:block}
+  .hero h1{font-size:1.95rem}
+  .hook{font-size:1rem;margin-top:.8rem}
+  .led li{grid-template-columns:8.3rem 1fr;font-size:.88rem;padding:.45rem 0}
+  .led s{white-space:nowrap}
+  .acts{flex-wrap:wrap;gap:1rem 1.4rem;margin-top:1.4rem}
+  .hero .cta,#try .cta{flex:1 1 100%;justify-content:space-between}
+  .hero>.src{position:static;display:inline-block;margin-top:1.6rem}
+  .sec{padding:4.5rem var(--pad)}
+  #problem{padding-top:3.5rem;padding-bottom:4rem}
+  .heard li{grid-template-columns:1fr;gap:.5rem;padding:1.1rem 0}
+  #film{padding-top:4rem;padding-bottom:4rem}
+  .filmrow{grid-template-columns:1fr;gap:1.6rem}
+  .vend{position:static;background:none;padding:1rem 0 0}.vend-btns{width:100%;display:grid;grid-template-columns:1fr;gap:.6rem}.vb.ghost{background:none;border-color:var(--line)}.vagain{align-self:center;color:var(--muted)}
+  .snd{left:.5rem;bottom:.5rem;height:1.9rem;font-size:.74rem}.snd i{width:1.35rem;height:1.35rem}
+  .same{grid-template-columns:1fr;gap:2.4rem}
+  .built{margin-top:1.8rem}
+  .queue button{font-size:1.08rem;padding:.7rem 0}
+  .sheet{padding:1.5rem 1.25rem 1.2rem;transform:none}
+  .sheet header{flex-direction:column;gap:.6rem}
+  .sheet h3{font-size:1.4rem}
+  .own .oh{font-size:1.4rem;min-width:0}.own .two{grid-template-columns:1fr;gap:.5rem}.osend{flex-direction:column;align-items:stretch;gap:.9rem}.osend .cta{justify-content:space-between}
+  .sheet .row{grid-template-columns:1fr;gap:.2rem;padding:.8rem 0}
+  .sheet .say dd{font-size:1.12rem}
+  #proof{padding-top:1rem}
+  .proofrow{grid-template-columns:1fr;gap:2.5rem}
+  .chart{gap:1rem}.col{grid-template-rows:17rem auto}.col b{bottom:calc(var(--h)*17rem + 5.6rem)}.col.win b{left:.9rem;top:1.1rem}.col span{font-size:.92rem;min-height:5rem}
+  #how{padding-top:4.5rem;padding-bottom:4.5rem}
+  .howrow{grid-template-columns:1fr;gap:3rem}
+  #how .ub span{white-space:normal}
+  .eng{height:34rem}
+  .nums{grid-template-columns:1fr 1fr;gap:2rem 1.5rem;margin-top:3.5rem}
+  #try{padding-top:4.5rem;padding-bottom:3.5rem}
+  .offer{grid-template-columns:1fr;gap:1.8rem}
+  .offer p{font-size:1.1rem}
+  .offer div:last-child{justify-content:stretch}
+  .fears{grid-template-columns:1fr;gap:1.6rem;margin-top:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="First Dial, home"><svg viewBox="37 -895 5356 950" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M159 -432H701V-287H159Z M718 -750V-604H161L247 -691V0H77V-750Z" fill="currentColor"/><path d="M818 -575 901 -559 985 -575V0H818Z" fill="currentColor"/><path d="M901 -634Q856 -634 827.5 -657.5Q799 -681 799 -720Q799 -760 827.5 -783.5Q856 -807 901 -807Q947 -807 975.0 -783.5Q1003 -760 1003 -720Q1003 -681 975.0 -657.5Q947 -634 901 -634Z" fill="currentColor"/><path d="M1084 -569H1253L1287 -364V0H1120V-382Z M1564 -575V-431Q1538 -437 1512.0 -440.0Q1486 -443 1463 -443Q1413 -443 1373.0 -422.0Q1333 -401 1310.0 -357.0Q1287 -313 1287 -246L1252 -288Q1258 -349 1274.0 -402.5Q1290 -456 1318.5 -496.5Q1347 -537 1389.0 -560.5Q1431 -584 1489 -584Q1508 -584 1527.5 -581.5Q1547 -579 1564 -575Z" fill="currentColor"/><path d="M2252 -179Q2252 -118 2216.5 -74.0Q2181 -30 2111.0 -7.5Q2041 15 1940 15Q1836 15 1759.0 -10.5Q1682 -36 1639.0 -83.0Q1596 -130 1593 -192H1763Q1769 -164 1793.0 -143.5Q1817 -123 1855.5 -112.0Q1894 -101 1945 -101Q2016 -101 2052.5 -117.0Q2089 -133 2089 -165Q2089 -188 2063.5 -200.0Q2038 -212 1970 -218L1864 -226Q1769 -234 1713.0 -258.0Q1657 -282 1633.5 -318.5Q1610 -355 1610 -399Q1610 -460 1648.0 -501.0Q1686 -542 1754.5 -563.0Q1823 -584 1913 -584Q2005 -584 2077.0 -559.0Q2149 -534 2192.5 -490.0Q2236 -446 2242 -388H2072Q2068 -409 2049.5 -427.5Q2031 -446 1996.0 -458.0Q1961 -470 1905 -470Q1842 -470 1808.0 -455.5Q1774 -441 1774 -412Q1774 -392 1795.0 -379.5Q1816 -367 1873 -362L2011 -351Q2103 -343 2156.0 -320.5Q2209 -298 2230.5 -262.0Q2252 -226 2252 -179Z" fill="currentColor"/><path d="M2283 -443V-517L2402 -556L2473 -719H2569V-569H2821V-443H2569V-236Q2569 -170 2596.5 -143.5Q2624 -117 2692 -117Q2735 -117 2768.0 -125.0Q2801 -133 2831 -148V-18Q2802 -6 2754.0 4.5Q2706 15 2655 15Q2566 15 2510.5 -13.5Q2455 -42 2428.5 -93.0Q2402 -144 2402 -212V-443Z" fill="currentColor"/><path d="M3546 -750Q3677 -750 3775.5 -703.0Q3874 -656 3929.0 -572.0Q3984 -488 3984 -375Q3984 -263 3929.0 -178.5Q3874 -94 3775.5 -47.0Q3677 0 3546 0H3190V-750Z M3359 -67 3273 -150H3559Q3635 -150 3692.5 -178.0Q3750 -206 3781.0 -257.0Q3812 -308 3812 -375Q3812 -443 3781.0 -493.5Q3750 -544 3692.5 -572.0Q3635 -600 3559 -600H3273L3359 -683Z" fill="currentColor"/><path d="M4086.9 -575 4169.9 -559 4253.9 -575V0H4086.9Z" fill="currentColor"/><path d="M4169.9 -634Q4124.9 -634 4096.4 -657.5Q4067.9 -681 4067.9 -720Q4067.9 -760 4096.4 -783.5Q4124.9 -807 4169.9 -807Q4215.9 -807 4243.9 -783.5Q4271.9 -760 4271.9 -720Q4271.9 -681 4243.9 -657.5Q4215.9 -634 4169.9 -634Z" fill="var(--signal)"/><path d="M4900.9 0 4876.9 -208 4903.9 -284 4876.9 -359 4900.9 -569H5073.9L5040.9 -284L5073.9 0Z M4944.9 -284Q4928.9 -194 4886.4 -126.5Q4843.9 -59 4779.4 -22.0Q4714.9 15 4634.9 15Q4551.9 15 4487.9 -22.5Q4423.9 -60 4388.4 -127.5Q4352.9 -195 4352.9 -284Q4352.9 -374 4388.4 -441.5Q4423.9 -509 4487.9 -546.5Q4551.9 -584 4634.9 -584Q4714.9 -584 4779.4 -547.0Q4843.9 -510 4886.9 -442.5Q4929.9 -375 4944.9 -284Z M4521.9 -284Q4521.9 -234 4542.4 -196.0Q4562.9 -158 4598.9 -136.5Q4634.9 -115 4681.9 -115Q4728.9 -115 4770.4 -136.5Q4811.9 -158 4843.9 -196.0Q4875.9 -234 4893.9 -284Q4875.9 -334 4843.9 -372.5Q4811.9 -411 4770.4 -432.5Q4728.9 -454 4681.9 -454Q4634.9 -454 4598.9 -432.5Q4562.9 -411 4542.4 -372.5Q4521.9 -334 4521.9 -284Z" fill="currentColor"/><path d="M5185.9 -770H5352.9V0H5185.9Z" fill="currentColor"/><path d="M4040.2 -711.9V-720.5A129.7 114.2 0 0 1 4299.6 -720.5V-711.9" fill="none" stroke="currentColor" stroke-width="20.8"/><rect x="4022.9" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="currentColor"/><rect x="4282.3" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="currentColor"/><path d="M4040.2 -711.9A129.7 114.2 0 0 0 4109.0 -619.7" fill="none" stroke="currentColor" stroke-width="12.9" stroke-linecap="round"/><circle cx="4109.0" cy="-619.7" r="17.3" fill="currentColor"/></svg></a>
-    <nav class="nav" aria-label="Main">
-      <span class="links"><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a></span>
-      <button class="theme" type="button" id="theme" aria-label="Switch between dark and light" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-      </button>
-      <a class="btn small" href="/contact.html#sample">Get 3 RQLs free</a>
-      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</button>
-    </nav>
+<header class="top"><span class="l"><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a></span><a href="#" aria-label="First Dial home"><svg class="logo-svg" viewBox="37 -895 5356 950" role="img" aria-label="First Dial" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest"><path d="M159 -432H701V-287H159Z M718 -750V-604H161L247 -691V0H77V-750Z" fill="currentColor"/><path d="M818 -575 901 -559 985 -575V0H818Z" fill="currentColor"/><path d="M901 -634Q856 -634 827.5 -657.5Q799 -681 799 -720Q799 -760 827.5 -783.5Q856 -807 901 -807Q947 -807 975.0 -783.5Q1003 -760 1003 -720Q1003 -681 975.0 -657.5Q947 -634 901 -634Z" fill="currentColor"/><path d="M1084 -569H1253L1287 -364V0H1120V-382Z M1564 -575V-431Q1538 -437 1512.0 -440.0Q1486 -443 1463 -443Q1413 -443 1373.0 -422.0Q1333 -401 1310.0 -357.0Q1287 -313 1287 -246L1252 -288Q1258 -349 1274.0 -402.5Q1290 -456 1318.5 -496.5Q1347 -537 1389.0 -560.5Q1431 -584 1489 -584Q1508 -584 1527.5 -581.5Q1547 -579 1564 -575Z" fill="currentColor"/><path d="M2252 -179Q2252 -118 2216.5 -74.0Q2181 -30 2111.0 -7.5Q2041 15 1940 15Q1836 15 1759.0 -10.5Q1682 -36 1639.0 -83.0Q1596 -130 1593 -192H1763Q1769 -164 1793.0 -143.5Q1817 -123 1855.5 -112.0Q1894 -101 1945 -101Q2016 -101 2052.5 -117.0Q2089 -133 2089 -165Q2089 -188 2063.5 -200.0Q2038 -212 1970 -218L1864 -226Q1769 -234 1713.0 -258.0Q1657 -282 1633.5 -318.5Q1610 -355 1610 -399Q1610 -460 1648.0 -501.0Q1686 -542 1754.5 -563.0Q1823 -584 1913 -584Q2005 -584 2077.0 -559.0Q2149 -534 2192.5 -490.0Q2236 -446 2242 -388H2072Q2068 -409 2049.5 -427.5Q2031 -446 1996.0 -458.0Q1961 -470 1905 -470Q1842 -470 1808.0 -455.5Q1774 -441 1774 -412Q1774 -392 1795.0 -379.5Q1816 -367 1873 -362L2011 -351Q2103 -343 2156.0 -320.5Q2209 -298 2230.5 -262.0Q2252 -226 2252 -179Z" fill="currentColor"/><path d="M2283 -443V-517L2402 -556L2473 -719H2569V-569H2821V-443H2569V-236Q2569 -170 2596.5 -143.5Q2624 -117 2692 -117Q2735 -117 2768.0 -125.0Q2801 -133 2831 -148V-18Q2802 -6 2754.0 4.5Q2706 15 2655 15Q2566 15 2510.5 -13.5Q2455 -42 2428.5 -93.0Q2402 -144 2402 -212V-443Z" fill="currentColor"/><path d="M3546 -750Q3677 -750 3775.5 -703.0Q3874 -656 3929.0 -572.0Q3984 -488 3984 -375Q3984 -263 3929.0 -178.5Q3874 -94 3775.5 -47.0Q3677 0 3546 0H3190V-750Z M3359 -67 3273 -150H3559Q3635 -150 3692.5 -178.0Q3750 -206 3781.0 -257.0Q3812 -308 3812 -375Q3812 -443 3781.0 -493.5Q3750 -544 3692.5 -572.0Q3635 -600 3559 -600H3273L3359 -683Z" fill="currentColor"/><path d="M4086.9 -575 4169.9 -559 4253.9 -575V0H4086.9Z" fill="currentColor"/><path d="M4169.9 -634Q4124.9 -634 4096.4 -657.5Q4067.9 -681 4067.9 -720Q4067.9 -760 4096.4 -783.5Q4124.9 -807 4169.9 -807Q4215.9 -807 4243.9 -783.5Q4271.9 -760 4271.9 -720Q4271.9 -681 4243.9 -657.5Q4215.9 -634 4169.9 -634Z" fill="var(--signal)"/><path d="M4900.9 0 4876.9 -208 4903.9 -284 4876.9 -359 4900.9 -569H5073.9L5040.9 -284L5073.9 0Z M4944.9 -284Q4928.9 -194 4886.4 -126.5Q4843.9 -59 4779.4 -22.0Q4714.9 15 4634.9 15Q4551.9 15 4487.9 -22.5Q4423.9 -60 4388.4 -127.5Q4352.9 -195 4352.9 -284Q4352.9 -374 4388.4 -441.5Q4423.9 -509 4487.9 -546.5Q4551.9 -584 4634.9 -584Q4714.9 -584 4779.4 -547.0Q4843.9 -510 4886.9 -442.5Q4929.9 -375 4944.9 -284Z M4521.9 -284Q4521.9 -234 4542.4 -196.0Q4562.9 -158 4598.9 -136.5Q4634.9 -115 4681.9 -115Q4728.9 -115 4770.4 -136.5Q4811.9 -158 4843.9 -196.0Q4875.9 -234 4893.9 -284Q4875.9 -334 4843.9 -372.5Q4811.9 -411 4770.4 -432.5Q4728.9 -454 4681.9 -454Q4634.9 -454 4598.9 -432.5Q4562.9 -411 4542.4 -372.5Q4521.9 -334 4521.9 -284Z" fill="currentColor"/><path d="M5185.9 -770H5352.9V0H5185.9Z" fill="currentColor"/><path d="M4040.2 -711.9V-720.5A129.7 114.2 0 0 1 4299.6 -720.5V-711.9" fill="none" stroke="currentColor" stroke-width="20.8"/><rect x="4022.9" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="currentColor"/><rect x="4282.3" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="currentColor"/><path d="M4040.2 -711.9A129.7 114.2 0 0 0 4109.0 -619.7" fill="none" stroke="currentColor" stroke-width="12.9" stroke-linecap="round"/><circle cx="4109.0" cy="-619.7" r="17.3" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOTYxMDQ4Mi0wMDQ3LTQ4YmMtOGFiNC0zZGJhYzhmMmU1NzEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIxq7SsS75PAfkvd5/7ijcIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNmIyYzU5ZS1lNGUzLTRkMTItYmZlZC1lOTljZDQ3YzIyMTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoF9zhSTnCUgATfVdN7zrUAQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZTi2OmymHA4iaCJdJpT6GMbQacAE0KFX7m7v9PxJwK6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBG3AAXA4Fsib8XSYPYkGGAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIL6REwnEXx40DStgUxAxZ+xIJZ03NP9r7xyxDoHVl2ezZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQ9aZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5NjEwNDgyLTAwNDctNDhiYy04YWI0LTNkYmFjOGYyZTU3MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMyM2Q0MWY3LWU0OTktNDIyZS05ZGNiLTMzODllOTY2MDRjNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBlOLY6bKYcDiJoIl0mlPoYxtBpwATQoVfubu/0/EnArqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHVjfU80rZ6LsQ5NT8Kxj3b4f9VYcHjOhpGtu4dLfJ/GiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9kAEdq8DsxAbwMWMEZGbEp9AzHgFWGHRMQS5JXIvl+90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLpFlOftWJviJnq+oa3iHyr/QtFuvqhfyJCQrOm/ewflTibdnyNtFLdD7O7mxot0oN9vIUfl8Z+lWHm7iT0DeWI=</c2pa:manifest></metadata></svg></a><span class="r"><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a></span></header>
+<main>
+<section class="hero">
+  <div class="num" id="num" aria-hidden="true">97</div>
+  <img class="obj" src="/assets/img/headset.png" alt="" id="hs">
+  <div class="right">
+    <h1 class="ub"><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">97 </span>of every 100 cold calls go nowhere.</h1>
+    <p class="hook">Too many are lost before the phone even rings. We send Research Qualified Leads, or RQLs. Each one has the four causes taken out before your team dials.</p>
+    <ul class="led">
+      <li><s>The wrong company</s><span>A company that fits your brief</span></li>
+      <li><s>The wrong person</s><span>The right people to ask for</span></li>
+      <li><s>The wrong time</s><span>A change that has just happened</span></li>
+      <li><s>No reason to call</s><span>A real reason to call, with the evidence</span></li>
+    </ul>
+    <p class="why">Five tests on every account. <b>Only what passes is sent.</b></p>
+    <div class="acts"><a class="cta" href="/contact.html#sample">Get 3 RQLs free<i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a><a class="wat" href="#film" data-film><i><svg viewBox="0 0 24 24"><path d="M8.5 5.5v13l11-6.5z"/></svg></i><span>Watch it in <b>46 seconds</b></span></a></div>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
-    <a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/find.html">Play Find the RQL</a><a href="/contact.html">Contact</a>
-    <a class="btn" href="/contact.html#sample">Get 3 RQLs free</a>
-  </nav>
-</header>
-<main id="main">
-
-<section class="hero v3">
-  <canvas class="field" id="field" aria-hidden="true"></canvas>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow"><span>Research Qualified Leads (RQL<span style="text-transform:none">s</span>) for sales teams that prospect by phone</span></p>
-      <h1>Qualified before the <span class="signal">first&nbsp;dial.</span></h1>
-      <p class="lede"><strong>Don&rsquo;t wait for qualified leads to come to you.</strong> We scan your whole market for the signals you choose and deliver the 30 accounts worth ringing this month, each with a checked reason to call and the right people to ask for.</p>
-      <div class="cta">
-        <a class="btn" href="/contact.html#sample">Try it on your market</a>
-        <a class="btn ghost watch" href="#film" data-watch><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch it in 46 seconds</a>
-      </div>
-      <p class="fine under-cta">3 sample RQLs, with you within two working days.</p>
-    </div>
-
-    <article class="rql build" id="build" aria-label="Sample account">
-      <div class="rql-bar"><span><i class="live"></i>What your team sees</span><span class="tag">Sample</span></div>
-      <div class="pick" role="group" aria-label="Choose a sample by what is being sold"><span>Selling</span><button type="button" aria-pressed="true">Support software</button><button type="button" aria-pressed="false">Managed security</button><button type="button" aria-pressed="false">Compliance software</button></div>
-      <div class="rql-top"><div><h3 id="s-co">Example Retail BV</h3><p id="s-sec">Online retail &middot; Netherlands</p></div><span class="grade"><b id="score">0</b> of 5 tests</span></div>
-      <dl>
-        <div class="row step"><dt>Trigger</dt><dd id="s-trig">Launched next-day delivery.<span class="src">Retail news site &middot; <span data-ago="6">3 Dec 2026</span></span></dd><dd class="tick" aria-hidden="true"></dd></div>
-        <div class="row step"><dt>Evidence</dt><dd id="s-ev">Its help page tells customers that order queries are answered &ldquo;by email within five working days&rdquo;.<span class="src">Company website</span></dd><dd class="tick" aria-hidden="true"></dd></div>
-        <div class="row step"><dt>People</dt><dd><div class="roles" id="s-roles" role="group" aria-label="Choose a job title to see its opener"><button type="button" aria-pressed="true">Head of Customer Service</button><button type="button" aria-pressed="false">Operations Director</button><button type="button" aria-pressed="false">Head of Ecommerce</button></div><span class="who" id="s-who"><strong>Sam Example</strong>, named on the company&rsquo;s own site</span><span class="src hint">Pick a job title and the opener changes.</span></dd><dd class="tick" aria-hidden="true"></dd></div>
-        <div class="row step"><dt>Opener</dt><dd><q class="opener" id="s-open"><span class="cb">I&rsquo;m calling because</span> <mark class="m1">Example Retail has launched next day delivery</mark>, yet <mark class="m2">its help page says order queries are answered by email within a working week</mark>, and <mark class="m3">Example Support helps retailers answer customer service queries</mark>, so <mark class="m4">who answers a customer whose parcel arrives before the reply does?</mark></q><ul class="okey" aria-label="What each colour marks"><li><i class="m1"></i>What changed</li><li><i class="m2"></i>The evidence</li><li><i class="m3"></i>Who you are and what you help with</li><li><i class="m4"></i>An open question</li></ul></dd><dd class="tick" aria-hidden="true"></dd></div>
-      </dl>
-      <button type="button" class="all-tests" id="all-tests" aria-expanded="false">See all five tests</button>
-      <div class="why step"><b>Why this line</b><p id="s-why">It puts the change next to the evidence, names your company and what it helps with, then asks the question the two raise together.</p></div>
-      <p class="rql-foot">Invented examples to show the format. Signals are agreed for each market.</p>
-    </article>
-  </div>
+  <a class="src" href="https://www.cognism.com/reports/cold-calling-report-2026" target="_blank" rel="noopener">Cognism, Cold Calling Report 2026</a>
 </section>
 
-<section class="band reveal">
-  <div class="wrap">
-    <ul class="nums" aria-label="What every market gets each month">
-      <li><b data-count="30">30</b><span>accounts a month, per market</span></li>
-      <li><b data-count="5">5</b><span>tests every account must pass</span></li>
-      <li><b data-count="2">2</b><span>public links behind each one</span></li>
-      <li><b data-count="3">3</b><span>roles to reach at most, named where public</span></li>
+<section class="sec" id="problem">
+  <div class="in">
+    <p class="label">What a wasted dial sounds like</p>
+    <ul class="heard">
+      <li><q>That’s not something we do here.</q><span>The wrong company</span></li>
+      <li><q>She left in March.</q><span>The wrong person</span></li>
+      <li><q>We signed a three-year deal in the summer.</q><span>The wrong time</span></li>
+      <li><q>Why are you calling?</q><span>No real reason to call</span></li>
     </ul>
   </div>
 </section>
 
-<section id="rql">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Meet the RQL</p>
-      <h2>A list tells your team who.<br>An <span class="signal">RQL</span> tells them why now.</h2>
-      <p>Most qualified leads have to come to you first. A Research Qualified Lead (RQL) is an account qualified by evidence, so your team knows exactly why they are calling before they dial.</p>
+<section class="sec" id="film">
+  <div class="in filmrow">
+    <div><h2 class="h2"><span style="display:block;white-space:nowrap">The difference,</span><span style="display:block;white-space:nowrap">in 46 seconds.</span></h2><p class="sub one">One account on your list, researched by <svg class="logo-in" role="img" aria-label="First Dial" viewBox="37 -895 5356 950" role="img" aria-label="First Dial" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest"><path d="M159 -432H701V-287H159Z M718 -750V-604H161L247 -691V0H77V-750Z" fill="currentColor"/><path d="M818 -575 901 -559 985 -575V0H818Z" fill="currentColor"/><path d="M901 -634Q856 -634 827.5 -657.5Q799 -681 799 -720Q799 -760 827.5 -783.5Q856 -807 901 -807Q947 -807 975.0 -783.5Q1003 -760 1003 -720Q1003 -681 975.0 -657.5Q947 -634 901 -634Z" fill="currentColor"/><path d="M1084 -569H1253L1287 -364V0H1120V-382Z M1564 -575V-431Q1538 -437 1512.0 -440.0Q1486 -443 1463 -443Q1413 -443 1373.0 -422.0Q1333 -401 1310.0 -357.0Q1287 -313 1287 -246L1252 -288Q1258 -349 1274.0 -402.5Q1290 -456 1318.5 -496.5Q1347 -537 1389.0 -560.5Q1431 -584 1489 -584Q1508 -584 1527.5 -581.5Q1547 -579 1564 -575Z" fill="currentColor"/><path d="M2252 -179Q2252 -118 2216.5 -74.0Q2181 -30 2111.0 -7.5Q2041 15 1940 15Q1836 15 1759.0 -10.5Q1682 -36 1639.0 -83.0Q1596 -130 1593 -192H1763Q1769 -164 1793.0 -143.5Q1817 -123 1855.5 -112.0Q1894 -101 1945 -101Q2016 -101 2052.5 -117.0Q2089 -133 2089 -165Q2089 -188 2063.5 -200.0Q2038 -212 1970 -218L1864 -226Q1769 -234 1713.0 -258.0Q1657 -282 1633.5 -318.5Q1610 -355 1610 -399Q1610 -460 1648.0 -501.0Q1686 -542 1754.5 -563.0Q1823 -584 1913 -584Q2005 -584 2077.0 -559.0Q2149 -534 2192.5 -490.0Q2236 -446 2242 -388H2072Q2068 -409 2049.5 -427.5Q2031 -446 1996.0 -458.0Q1961 -470 1905 -470Q1842 -470 1808.0 -455.5Q1774 -441 1774 -412Q1774 -392 1795.0 -379.5Q1816 -367 1873 -362L2011 -351Q2103 -343 2156.0 -320.5Q2209 -298 2230.5 -262.0Q2252 -226 2252 -179Z" fill="currentColor"/><path d="M2283 -443V-517L2402 -556L2473 -719H2569V-569H2821V-443H2569V-236Q2569 -170 2596.5 -143.5Q2624 -117 2692 -117Q2735 -117 2768.0 -125.0Q2801 -133 2831 -148V-18Q2802 -6 2754.0 4.5Q2706 15 2655 15Q2566 15 2510.5 -13.5Q2455 -42 2428.5 -93.0Q2402 -144 2402 -212V-443Z" fill="currentColor"/><path d="M3546 -750Q3677 -750 3775.5 -703.0Q3874 -656 3929.0 -572.0Q3984 -488 3984 -375Q3984 -263 3929.0 -178.5Q3874 -94 3775.5 -47.0Q3677 0 3546 0H3190V-750Z M3359 -67 3273 -150H3559Q3635 -150 3692.5 -178.0Q3750 -206 3781.0 -257.0Q3812 -308 3812 -375Q3812 -443 3781.0 -493.5Q3750 -544 3692.5 -572.0Q3635 -600 3559 -600H3273L3359 -683Z" fill="currentColor"/><path d="M4086.9 -575 4169.9 -559 4253.9 -575V0H4086.9Z" fill="currentColor"/><path d="M4169.9 -634Q4124.9 -634 4096.4 -657.5Q4067.9 -681 4067.9 -720Q4067.9 -760 4096.4 -783.5Q4124.9 -807 4169.9 -807Q4215.9 -807 4243.9 -783.5Q4271.9 -760 4271.9 -720Q4271.9 -681 4243.9 -657.5Q4215.9 -634 4169.9 -634Z" fill="var(--signal)"/><path d="M4900.9 0 4876.9 -208 4903.9 -284 4876.9 -359 4900.9 -569H5073.9L5040.9 -284L5073.9 0Z M4944.9 -284Q4928.9 -194 4886.4 -126.5Q4843.9 -59 4779.4 -22.0Q4714.9 15 4634.9 15Q4551.9 15 4487.9 -22.5Q4423.9 -60 4388.4 -127.5Q4352.9 -195 4352.9 -284Q4352.9 -374 4388.4 -441.5Q4423.9 -509 4487.9 -546.5Q4551.9 -584 4634.9 -584Q4714.9 -584 4779.4 -547.0Q4843.9 -510 4886.9 -442.5Q4929.9 -375 4944.9 -284Z M4521.9 -284Q4521.9 -234 4542.4 -196.0Q4562.9 -158 4598.9 -136.5Q4634.9 -115 4681.9 -115Q4728.9 -115 4770.4 -136.5Q4811.9 -158 4843.9 -196.0Q4875.9 -234 4893.9 -284Q4875.9 -334 4843.9 -372.5Q4811.9 -411 4770.4 -432.5Q4728.9 -454 4681.9 -454Q4634.9 -454 4598.9 -432.5Q4562.9 -411 4542.4 -372.5Q4521.9 -334 4521.9 -284Z" fill="currentColor"/><path d="M5185.9 -770H5352.9V0H5185.9Z" fill="currentColor"/><path d="M4040.2 -711.9V-720.5A129.7 114.2 0 0 1 4299.6 -720.5V-711.9" fill="none" stroke="currentColor" stroke-width="20.8"/><rect x="4022.9" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="currentColor"/><rect x="4282.3" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="currentColor"/><path d="M4040.2 -711.9A129.7 114.2 0 0 0 4109.0 -619.7" fill="none" stroke="currentColor" stroke-width="12.9" stroke-linecap="round"/><circle cx="4109.0" cy="-619.7" r="17.3" fill="currentColor"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOTYxMDQ4Mi0wMDQ3LTQ4YmMtOGFiNC0zZGJhYzhmMmU1NzEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIxq7SsS75PAfkvd5/7ijcIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNmIyYzU5ZS1lNGUzLTRkMTItYmZlZC1lOTljZDQ3YzIyMTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoF9zhSTnCUgATfVdN7zrUAQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZTi2OmymHA4iaCJdJpT6GMbQacAE0KFX7m7v9PxJwK6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBG3AAXA4Fsib8XSYPYkGGAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIL6REwnEXx40DStgUxAxZ+xIJZ03NP9r7xyxDoHVl2ezZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQ9aZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5NjEwNDgyLTAwNDctNDhiYy04YWI0LTNkYmFjOGYyZTU3MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMyM2Q0MWY3LWU0OTktNDIyZS05ZGNiLTMzODllOTY2MDRjNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBlOLY6bKYcDiJoIl0mlPoYxtBpwATQoVfubu/0/EnArqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHVjfU80rZ6LsQ5NT8Kxj3b4f9VYcHjOhpGtu4dLfJ/GiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9kAEdq8DsxAbwMWMEZGbEp9AzHgFWGHRMQS5JXIvl+90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLpFlOftWJviJnq+oa3iHyr/QtFuvqhfyJCQrOm/ewflTibdnyNtFLdD7O7mxot0oN9vIUfl8Z+lWHm7iT0DeWI=</c2pa:manifest></metadata></svg></p></div>
+    <div class="vwrap"><video id="explainer" playsinline muted preload="metadata" poster="/assets/video/first-dial-explainer-poster.jpg" width="1920" height="1080" aria-label="The First Dial film, 46 seconds, music and no speech"><source src="/assets/video/first-dial-explainer.mp4" type="/assets/video/mp4"></video><button type="button" class="snd" id="snd" aria-label="Play from the start with sound"><i><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.2V5.3L7.6 9.5z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M17.9 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></i>Play with sound</button>
+<div class="vend" id="vend" hidden><div class="vend-btns"><a class="vb" href="/contact.html#sample">Get 3 RQLs free</a><a class="vb ghost" href="/how-it-works.html">See the full research method</a><a class="vb ghost" href="/find.html">Play Find the RQL</a></div>
+<button type="button" class="vagain" id="vagain"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3a5 5 0 1 1-4.6 3H1.8A6.5 6.5 0 1 0 3.3 3.6L2 2.3V6h3.7L4.4 4.7A5 5 0 0 1 8 3z" fill="currentColor"/></svg>Watch again</button></div></div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <div class="in same">
+    <div>
+      <h2 class="h2">The same dial, researched first.</h2>
+      <p class="sub">Every account arrives with the reason to call, the evidence behind it, and the right people to ask for, each with its source.</p>
+      <p class="built">Built on your market and your signals.</p>
+      <p class="turn">Pick what your team sells to see an account it would ring, or ask for three on your own market.</p>
+      <div class="queue" id="queue" role="radiogroup" aria-label="What your team sells"></div>
+      <p class="built whole">Work the whole account, not one name.</p>
+      <p class="turn">Every account names the right people to ask for and gives each their own opening line. If one is out, your team already has the next call ready. Pick a person on the sheet to see their line.</p>
     </div>
-    <div class="swap reveal" id="swap" data-on="0">
-      <div class="swap-tabs" role="group" aria-label="Compare a row on a list with an RQL"><button type="button" aria-pressed="true">Your list today</button><button type="button" aria-pressed="false">With an RQL</button></div>
-      <div class="swap-panes">
-        <div class="pane" data-pane="0">
-          <p class="pane-h">Your list today</p>
-          <div class="listrow"><span><small>Company</small>Example Software Ltd</span><span><small>Name</small>Sam Example</span><span><small>Title</small>Chief Revenue Officer</span></div>
-          <div class="facts none"><p><small>Trigger</small>Not on a list.</p><p><small>Evidence</small>Not on a list.</p></div>
-          <p class="say"><small>What your team says</small><q>I&rsquo;m calling from Example Forecasting. We work with companies like yours to make sales forecasts more accurate. Have you got a few minutes to hear how?</q></p>
-          <p class="thinks"><small>What the prospect is thinking</small>&ldquo;Another sales call. How do I get off the phone?&rdquo;</p>
-          <p class="verdict">No reason to call today.</p>
-        </div>
-        <div class="pane" data-pane="1">
-          <p class="pane-h">With an RQL</p>
-          <div class="listrow"><span><small>Company</small>Example Software Ltd</span><span><small>Name</small>Sam Example</span><span><small>Title</small>Chief Revenue Officer</span></div>
-          <div class="facts"><p><small>Trigger</small>Bought a rival software firm.<span class="src">Press release &middot; <span data-ago="6">3 Dec 2026</span></span></p><p><small>Evidence</small>In a trade press interview, its finance director says the forecast is &ldquo;still built in spreadsheets every Monday&rdquo;.<span class="src">Trade press</span></p></div>
-          <p class="say ok"><small>What your team says</small><q><span class="cb">I&rsquo;m calling because</span> <mark class="m1">Example Software has acquired a rival software firm</mark> while <mark class="m2">its finance director told the trade press the forecast is built in spreadsheets each week</mark>, and <mark class="m3">Example Forecasting helps revenue leaders keep one sales forecast</mark>, so <mark class="m4">who decides which spreadsheet wins once both pipelines are merged?</mark></q></p><ul class="okey" aria-label="What each colour marks"><li><i class="m1"></i>What changed</li><li><i class="m2"></i>The evidence</li><li><i class="m3"></i>Who you are and what you help with</li><li><i class="m4"></i>An open question</li></ul>
-          <p class="thinks ok"><small>What the prospect is thinking</small>&ldquo;They have actually looked at what we are doing. I will hear this out.&rdquo;</p>
-          <p class="verdict ok">A reason to call today.</p>
-        </div>
-      </div>
-      <p class="stage-note">Invented example to show the difference.</p>
+    <article class="sheet" id="sheet" aria-live="polite" aria-label="A sample account">
+      <div id="ex"><header><div><h3 id="c-co">Example Retail BV</h3><div class="where" id="c-sec">Online retail, Netherlands</div></div><div class="passed tk">5 of 5 tests passed</div></header>
+      <dl>
+        <div class="row"><dt>What changed</dt><dd><span id="c-ch">Launched next-day delivery.</span><small id="c-chs">Retail news site, 6 days ago</small></dd></div>
+        <div class="row"><dt>The evidence</dt><dd><span id="c-ev">Its help page tells customers that order queries are answered “by email within five working days”.</span><small id="c-evs">Company website</small></dd></div>
+        <div class="row"><dt>Who to ask for</dt><dd><div class="ppl" id="ppl" role="radiogroup" aria-label="Who to ask for"></div></dd></div>
+        <div class="row say"><dt>What to say</dt><dd><b class="to" id="c-to"></b><span class="cb">“I’m calling because</span> <span id="c-op"></span>”<ul class="okey" aria-label="The parts of the opening line"><li><i class="m1"></i>What changed</li><li><i class="m2"></i>The evidence</li><li><i class="m3"></i>Who you are and what you help with</li><li><i class="m4"></i>An open question</li></ul></dd></div>
+      </dl>
+      <footer>An invented example of what your team receives.</footer></div>
+      <form class="own" id="own" hidden novalidate>
+        <header><div><label class="sr" for="o-co">Your company</label><input class="oh" id="o-co" name="agency" autocomplete="organization" required placeholder="Your company"><div class="where">Your market, researched by us</div></div><div class="passed free">3 RQLs, free</div></header>
+        <dl>
+          <div class="row"><dt><label for="o-sells">What you sell</label></dt><dd><textarea id="o-sells" name="sells" rows="2" required placeholder="One or two sentences. If you are an agency, your client’s product."></textarea></dd></div>
+          <div class="row"><dt><label for="o-prof">Who it is sold to</label></dt><dd><textarea id="o-prof" name="profile" rows="2" required placeholder="Industry, company size and countries."></textarea></dd></div>
+          <div class="row"><dt><label for="o-tit">Who to ask for</label></dt><dd><input id="o-tit" name="titles" required placeholder="The job titles your team asks for"></dd></div>
+          <div class="row"><dt>Where to send them</dt><dd class="two"><label class="sr" for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" required placeholder="Your name"><label class="sr" for="o-mail">Work email</label><input id="o-mail" name="email" type="email" autocomplete="email" required placeholder="Work email"></dd></div>
+          <div class="row"><dt>Talk it through?</dt><dd><label class="ochk"><input type="checkbox" name="call" value="yes"><i aria-hidden="true"></i><span>Yes, book a short call when my samples are ready</span></label><small>Optional</small></dd></div>
+        </dl>
+        <p class="oerr" id="o-err" role="alert" hidden>Please fill in all six boxes.</p>
+        <div class="osend"><button class="cta" type="submit">Send my request<i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></button><p>Three accounts on your market, each with the reason to call, the evidence and the right people to ask for. With you within two working days.</p></div>
+        <p class="ook" id="o-ok" role="status" hidden></p>
+        <footer>We use your details only to reply to you. See the <a href="/privacy.html">privacy notice</a>.</footer>
+      </form>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="proof">
+  <div class="in proofrow">
+    <div>
+      <h2 class="h2">A real reason to call changes the result.</h2>
+      <p class="sub">The share of cold calls that succeed, on average and for a team that built its calling around signals and event triggers.</p>
+      <a class="src" href="https://www.cognism.com/reports/cold-calling-report-2026" target="_blank" rel="noopener">Cognism, Cold Calling Report 2026</a>
     </div>
-    <div class="props three reveal">
-      <div class="prop"><em>01</em><div class="pd pd1" aria-hidden="true"><span class="x">Funding round</span><span class="x">Hiring spree</span><span class="g">The signal you chose</span></div><h3>Signals built around what you are selling</h3><p>Not the funding rounds and hiring sprees everyone gets. We agree signals with you that point at the problem your product solves, then find how each company works today, so the opener fits what you sell.</p></div>
-      <div class="prop"><em>02</em><div class="pd pd2" aria-hidden="true"><span class="g">New security chief</span><i></i><span>Security</span><span>IT</span><span>Finance</span></div><h3>One reason to call, an angle for each title</h3><p>The same trigger and evidence, angled for each job title, so a director and a manager each hear why it matters to them. Each opener is a suggested line your team can say in their own words.</p></div>
-      <div class="prop"><em>03</em><div class="pd pd3" aria-hidden="true"><div class="bar"><b></b></div><div class="lab"><span>Drop</span><span class="g">Yours alone, 14 days</span></div></div><h3>Researched for you, and only you</h3><p>Researched for your market. Not supplied to any other client for 14 days after its drop.</p></div>
-    </div>
-    <div class="lift reveal">
-      <p class="eyebrow">Researched. Checked. Ready to dial.</p>
-      <h3>We do the heavy lifting. <span>You make the call.</span></h3>
-      <p>Every account arrives with the reason to call, the evidence behind it, and the right people to ask for, each with its source.</p>
+    <div class="chart" role="img" aria-label="Bar chart. Industry average cold call success rate 2.7 percent. A team calling on signals and event triggers 16 percent.">
+      <div class="col" style="--h:.169"><b>2.7%</b><i style="height:16.9%"></i><span>The industry average</span></div>
+      <div class="col win"><b>16%</b><i style="height:100%"></i><span>A team calling on signals and event triggers</span></div>
     </div>
   </div>
 </section>
 
-<section id="funnel">
-  <div class="wrap funnel-wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Your market, your signals</p>
-      <h2>Most companies don&rsquo;t make the list.</h2>
-      <p>We scan every company that fits the profile you give us and keep only the ones that pass every test. What reaches your team is what is left.</p>
-      <p class="rules"><span tabindex="0" data-step="1">No source link, <span class="signal">no signal.</span></span> <span tabindex="0" data-step="2">No evidence, <span class="signal">no RQL.</span></span></p>
+<section class="sec" id="how">
+  <div class="in">
+   <div class="howrow">
+    <div>
+      <h2 class="ub"><span>We do the</span><span>heavy lifting.</span><span>You make the call.</span></h2>
+      <p class="sub">Every account arrives with the reason to call, the evidence behind it, and the right people to ask for, each with its source.</p>
+      <ul class="prom">
+        <li class="tk">Every reason to call checked twice.</li>
+        <li class="tk">People named from a public source, checked the week of your drop.</li>
+        <li class="tk">Yours alone for 14 days, and replaced if it fails a test.</li>
+      </ul>
     </div>
-    <div class="funnel-box">
-      <ol class="funnel reveal" aria-label="How a market narrows to 30 accounts">
-        <li style="--w:100%" tabindex="0" data-k="Left out" data-out="Every company outside your profile, and every name on your exclusion list."><span>Companies that fit the profile</span></li>
-        <li style="--w:78%" tabindex="0" data-k="Left out" data-out="Companies where nothing has changed. No change, no reason to call this week."><span>With a dated trigger</span></li>
-        <li style="--w:58%" tabindex="0" data-k="Left out" data-out="Changes with nothing to show the company has the problem you sell to."><span>And evidence of the problem</span></li>
-        <li style="--w:42%" tabindex="0" data-k="Left out" data-out="Accounts where we cannot identify who owns the problem."><span>And the right role to reach</span></li>
-        <li style="--w:30%" tabindex="0" data-k="What is left" data-out="30 accounts a month, each with a checked reason to call and an opener for every role." class="last"><span>30 RQLs</span></li>
-      </ol>
-      <p class="funnel-note" id="funnel-note" aria-live="polite" hidden><b></b><span></span></p>
+    <div class="eng" id="eng" role="img" aria-label="Moving diagram. Companies from across your market enter at the top and pass through five tests: the right company, a change that has just happened, evidence behind it, the right people, and what to say. Most are stopped. The few that pass all five are sent to your team, ready to dial.">
+      <canvas id="engc"></canvas>
+      <div class="eng-in"><b>Your market</b><span>Company news, filings, job adverts, company sites, trade press</span></div>
+      <p class="g" style="top:25%">The right company</p>
+      <p class="g" style="top:38.5%">A change that has just happened</p>
+      <p class="g" style="top:52%">Evidence behind it</p>
+      <p class="g" style="top:65.5%">The right people to ask for</p>
+      <p class="g" style="top:79%">What to say</p>
+      <div class="eng-out"><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i><b>Ready to dial</b><span>Sent to your team in weekly drops</span><em id="engn">0</em></div>
+    </div>
+   </div>
+    <div class="nums">
+      <div><b>30</b><span>accounts a month for each market, in weekly drops</span></div>
+      <div><b>5</b><span>tests on every account</span></div>
+      <div><b>14</b><span>days each account is yours alone</span></div>
+      <div><b>£25</b><span>per researched account. <a href="/pricing.html">Full pricing</a></span></div>
     </div>
   </div>
 </section>
 
-<section id="film">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">The difference, on film</p>
-      <h2>See it in 46 seconds.</h2>
+<section class="sec" id="try">
+  <div class="in">
+    <h2 class="ub"><span>Try it on your</span><span>own market first.</span></h2>
+    <div class="offer">
+      <p>Tell us about one market you sell into. We research three accounts for it, free, to the same five tests as a paid drop, and send them within two working days.</p>
+      <div><a class="cta dark" href="/contact.html#sample">Get 3 RQLs free<i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a></div>
     </div>
-    <figure class="vid reveal">
-      <div class="vbox">
-      <video id="explainer" muted playsinline controls preload="none" poster="/assets/video/first-dial-explainer-poster.jpg?v=7" width="1920" height="1080" aria-label="A 45-second video with background music and no speech: two title cards, One account on your list, Researched by First Dial, then a field of companies where one has changed, a generic cold call beside a Research Qualified Lead, the five tests narrowing the field to 30 accounts in weekly drops, and three promises.">
-        <source src="/assets/video/first-dial-explainer.webm?v=18" type="video/webm; codecs=&quot;av01.0.08M.08, opus&quot;">
-        <source src="/assets/video/first-dial-explainer.mp4?v=18" type="video/mp4">
-      </video>
-      <button type="button" class="vsound" id="vsound" hidden><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><b>Play<em> from the start</em> with sound</b><span>46 seconds</span></button>
-      <div class="vend" id="vend" hidden>
-        <div class="vend-btns">
-          <a class="btn" href="/contact.html#sample">Get 3 RQLs free</a>
-          <a class="btn ghost go" href="/how-it-works.html">See the full research method</a>
-          <a class="btn ghost go" href="/find.html">Play Find the RQL</a>
-        </div>
-        <button type="button" class="vagain" id="vagain"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3a5 5 0 1 1-4.6 3H1.8A6.5 6.5 0 1 0 3.3 3.6L2 2.3V6h3.7L4.4 4.7A5 5 0 0 1 8 3z" fill="currentColor"/></svg>Watch again</button>
-      </div>
-      </div>
-      <ol class="vchap" id="vchap" aria-label="Chapters">
-        <li><button type="button" data-t="0"><i></i><b>01</b> Your list</button></li>
-        <li><button type="button" data-t="15.5"><i></i><b>02</b> The RQL</button></li>
-        <li><button type="button" data-t="28.05"><i></i><b>03</b> Five tests</button></li>
-        <li><button type="button" data-t="33.8"><i></i><b>04</b> Weekly drops</button></li>
-        <li><button type="button" data-t="37.5"><i></i><b>05</b> Promises</button></li>
-      </ol>
-      <figcaption>The example is invented to show the difference.</figcaption>
-    </figure>
+    <div class="fears">
+      <div><h3>What if an account is wrong?</h3><p>If it fails any of the five tests, tell us within 14 days of its drop and we replace it free.</p></div>
+      <div><h3>What if a competitor gets the same ones?</h3><p>For 14 days after its drop, no other First Dial client is given the same company, whatever they sell.</p></div>
+      <div><h3>Is there a catch with the samples?</h3><p>No. They are free and come with no commitment. It is one free sample for each business that asks.</p></div>
+    </div>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">What a month looks like</p>
-      <h2>A fresh drop <span class="signal">every week</span>, ready to dial.</h2>
-      <p>Each drop is researched in the week it is delivered. Signal freshness is agreed with you for every market. It arrives as one file, laid out for upload to your data tool.</p>
-    </div>
-    <ol class="month reveal" id="track">
-      <li><em>Before week 1</em><b>Brief</b><span class="mdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p class="mtot"><b>0</b> of 30 so far</p><span>You send the product, the target profile and the job titles. We agree the signals to look for.</span><small class="mcall">20-minute call</small></li>
-      <li><em>Week 1</em><b>Drop 1</b><span class="mdots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p class="mtot"><b>7</b> of 30 so far</p><span>7 or 8 accounts, researched that week.</span><small class="mcall">20-minute handover</small></li>
-      <li><em>Week 2</em><b>Drop 2</b><span class="mdots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p class="mtot"><b>15</b> of 30 so far</p><span>7 or 8 more accounts.</span></li>
-      <li><em>Week 3</em><b>Drop 3</b><span class="mdots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p class="mtot"><b>22</b> of 30 so far</p><span>7 or 8 more accounts.</span><small class="mcall">20-minute call</small></li>
-      <li class="last"><em>Week 4</em><b>Drop 4</b><span class="mdots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><p class="mtot"><b>30</b> of 30 so far</p><span>The month reaches 30 accounts.</span></li>
-    </ol>
-    <p class="more reveal"><a href="/sample-drop.html">Open a sample drop file</a></p>
-    <p class="more reveal" style="margin-top:0.6rem"><a href="/how-it-works.html">See everything that is included, and what is not</a></p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Pricing</p>
-      <h2>&pound;25 per researched account. <span class="signal">No price per lead.</span></h2>
-      <p>On a monthly plan. A one-off trial batch is &pound;30 an account.</p>
-    </div>
-    <button type="button" class="check-open" id="check-open" aria-expanded="false" aria-controls="check"><b>Does your list pass the five tests?</b><span>Tick what your team does now. Takes ten seconds.</span></button>
-    <div class="calc check reveal" id="check">
-      <div class="calc-in">
-        <h3>Does your list pass the five tests?</h3>
-        <p>Tick what your team does for every account before a call. Nothing you tick leaves this page.</p>
-        <label><input type="checkbox" data-t="company fit"><span>Check the company fits the profile you sell to</span></label>
-        <label><input type="checkbox" data-t="change"><span>Confirm something has just changed at the company</span></label>
-        <label><input type="checkbox" data-t="evidence of the problem"><span>Find evidence they have the problem you solve</span></label>
-        <label><input type="checkbox" data-t="people"><span>Name the people in the roles that own the problem</span></label>
-        <label><input type="checkbox" data-t="opener"><span>Write an opener that ties the change to what you sell</span></label>
-      </div>
-      <div class="calc-out" aria-live="polite">
-        <p id="k-out" hidden><small>Your list today</small><b id="k-n">0 of 5</b><span id="k-line"></span><span id="k-miss" class="miss"></span></p>
-        <p id="k-wait"><small>Your list today</small><b>&hellip; of 5</b><span>Tick what applies to see where your list stands.</span></p>
-      </div>
-    </div>
-    <div class="standard reveal"><p class="eyebrow">The First Dial standard</p><p class="standard-line">Built on your market and your signals. Every reason to call checked twice. <span class="signal">People named from a public source, checked the week of your drop.</span></p></div>
-    <div class="promises reveal">
-      <div><em>Promise 01</em><b>The replacement guarantee</b><span>If an account fails any of the five tests, tell us within 14 days of its drop and we replace it free. That covers a person who has left the role, a signal that is wrong, or a company on your exclusion list.</span></div>
-      <div><em>Promise 02</em><b>Yours alone</b><span>For 14 days after its drop, no other First Dial client is given the same company, whatever they sell. Your team&rsquo;s call is the only one we send their way.</span></div>
-      <div><em>Promise 03</em><b>One client per market</b><span>For as long as we research a market for you, we do not work for a product that competes directly with the one you are selling.</span></div>
-    </div>
-    <p class="more reveal"><a href="/pricing.html">See full pricing and the founding rate</a></p>
-  </div>
-</section>
-
-<section id="questions">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Common questions</p>
-      <h2>The doubts we would have too.</h2>
-    </div>
-    <div class="faq home-faq reveal">
-      <details><summary>We have a signal tool, or ChatGPT. What is different?</summary><p>A signal tool or ChatGPT can tell you something happened. Someone still has to check it is true, decide whether it matters to what you sell, find who owns the problem and work out what to say. An RQL is that work finished: a signal chosen for the product you are selling, separate evidence that they have the problem, the right roles to reach, named where public, and an opener for each, reviewed and signed off by a person before it reaches you.</p><p>A tool sends the same alert to everyone who set the same filter. An RQL is researched for one client and not supplied to another client for 14 days. The quickest way to judge it is side by side: tell us about one market you sell into and compare our 3 free samples with what your team would have found. If you already have someone doing this well for every market you sell into, you do not need us.</p></details>
-      <details><summary>Do you supply phone numbers and emails?</summary><p>No. Each drop is laid out for upload to the data tool you already pay for, with a one-page guide to enriching it there. Every row carries the company&rsquo;s website, which is what data tools match on. Where the company publishes a switchboard number we add it, so the account can still be rung if your tool finds no direct line.</p></details>
-      <details><summary>Does an RQL mean the company wants to buy?</summary><p>No. Nobody on the list has shown interest yet. An RQL is a company with a documented reason to be called now. It is not a sign of buying intent or a promise of a meeting.</p></details>
-      <details><summary>Will anyone else get the same accounts?</summary><p>Not from us. An account we deliver to you is not supplied to any other First Dial client for 14 days after its drop. The companies are public, so we cannot stop someone else finding them on their own. What we promise is that we will not sell the same research twice. We also take one client per market: while we research a market for you, we do not take on a product that competes directly with the one you are selling. We agree what counts as a direct competitor at the brief.</p></details>
-      <details><summary>Can we try it before paying?</summary><p>Yes. Tell us about one market you sell into and we will research 3 sample RQLs for it, free, to the same five tests as a paid drop. It is one free sample for each business that asks. If you want a fuller test after that, the trial batch is 15 accounts with no commitment.</p></details>
-    </div>
-    <p class="more reveal"><a href="/questions.html">See all thirteen questions</a></p>
-  </div>
-</section>
-
-<section class="final">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap reveal">
-    <h2>Every dial <span class="signal">with a reason.</span></h2>
-    <p>Tell us about one market you sell into and we will research 3 sample RQLs for it, free. One free sample for each business that asks.</p>
-    <div class="cta"><a class="btn" href="/contact.html#sample">Tell us your market</a></div>
-  </div>
-</section>
-
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-brand">
-      <svg viewBox="3930 -950 480 480" class="avatar" aria-hidden="true" focusable="false" width="40" height="40" xmlns="http://www.w3.org/2000/svg"><rect x="3930" y="-950" width="480" height="480" rx="106" fill="#F6F2EA"/><path d="M4169.9 -634Q4124.9 -634 4096.4 -657.5Q4067.9 -681 4067.9 -720Q4067.9 -760 4096.4 -783.5Q4124.9 -807 4169.9 -807Q4215.9 -807 4243.9 -783.5Q4271.9 -760 4271.9 -720Q4271.9 -681 4243.9 -657.5Q4215.9 -634 4169.9 -634Z" fill="#177A45"/><path d="M4040.2 -711.9V-720.5A129.7 114.2 0 0 1 4299.6 -720.5V-711.9" fill="none" stroke="#16181C" stroke-width="20.8"/><rect x="4022.9" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="#16181C"/><rect x="4282.3" y="-745.6" width="34.6" height="67.5" rx="14.5" fill="#16181C"/><path d="M4040.2 -711.9A129.7 114.2 0 0 0 4109.0 -619.7" fill="none" stroke="#16181C" stroke-width="12.9" stroke-linecap="round"/><circle cx="4109.0" cy="-619.7" r="17.3" fill="#16181C"/></svg>
-    </div>
-    <nav aria-label="Footer">
-      <a href="/how-it-works.html">How it works</a>
-      <a href="/pricing.html">Pricing</a>
-      <a href="/questions.html">Questions</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/privacy.html">Privacy notice</a>
-      <a href="/privacy.html#who">Legal</a>
-      <a href="mailto:contact@firstdial.co.uk">contact@firstdial.co.uk</a>
-    </nav>
-    <p>&copy; 2026 First Dial</p>
-  </div>
-</footer>
-<div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="/contact.html#sample" tabindex="-1">Get 3 RQLs free</a><span>Free, no commitment</span></div>
+<footer class="foot"><span>© 2026 First Dial</span><nav aria-label="Footer"><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* first screen entrance */
+  var num=document.getElementById('num'),hs=document.getElementById('hs'),rows=[].slice.call(document.querySelectorAll('.led li')),timers=[],raf=0,D=1500;
+  function done(){num.textContent='97';rows.forEach(function(r){r.classList.add('x')});document.body.classList.remove('pre')}
+  function play(){
+    timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);hs.style.transform='';
+    if(reduce){done();return}
+    document.body.classList.add('pre');rows.forEach(function(r){r.classList.remove('x')});
+    var t0=performance.now();
+    (function tick(now){var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);num.textContent=String(Math.round(97*e));if(p<1)raf=requestAnimationFrame(tick)})(t0);
+    [.25,.5,.75,.97].forEach(function(q,i){timers.push(setTimeout(function(){rows[i].classList.add('x')},D*(1-Math.pow(1-q,1/3))+i*140))});
+    timers.push(setTimeout(done,D+650));
+    timers.push(setTimeout(done,D+4000));
+  }
+  num.addEventListener('click',play);
+  if(!reduce&&matchMedia('(pointer:fine)').matches&&matchMedia('(min-width:901px)').matches){
+    document.querySelector('.hero').addEventListener('pointermove',function(e){if(document.body.classList.contains('pre'))return;
+      var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+      hs.style.transition='transform .5s ease-out';hs.style.transform='translate('+(x*14)+'px,'+(y*10)+'px) rotate('+(-17+x*2.2)+'deg)';});
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(play);else play();
+
+  /* the bars grow once, when the chart is first seen */
+  var ch=document.querySelector('.chart');
+  if(!reduce&&'IntersectionObserver' in window){ch.classList.add('wait');new IntersectionObserver(function(en,o){if(en[0].isIntersecting){ch.classList.remove('wait');o.disconnect()}},{threshold:.35}).observe(ch)}
+
+  /* the engine: companies fall through the five tests; it stops when 30 are ready */
+  (function(){
+    var box=document.getElementById('eng'),c=document.getElementById('engc'),x=c.getContext('2d'),out=box.querySelector('.eng-out'),cnt=document.getElementById('engn');
+    var W=0,H=0,dots=[],last=0,acc=0,run=false,over=false,ready=0,through=0,G=[.25,.385,.52,.655,.79],P=[.48,.5,.6,.7,.82],bins=[{},{},{},{},{}],seed=11,BW=9;
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    function size(){var r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);[].forEach.call(box.querySelectorAll('.g'),function(e,i){e.style.top=Math.round(H*G[i])+'px'})}
+    function spawn(){dots.push({x:6+rnd()*(W-12),y:box.querySelector('.eng-in').offsetHeight+6,v:(H/6.2)*(.8+rnd()*.4),g:0,st:0})}
+    function stop(p){var b=Math.floor(p.x/BW),n=bins[p.g][b]||0,top=p.g?H*G[p.g-1]:box.querySelector('.eng-in').offsetHeight,mx=Math.floor((H*G[p.g]-top-16)/6.5);if(n>=mx){var nb=Math.floor(W/BW),best=b;for(var q=0;q<nb;q++){if((bins[p.g][q]||0)<(bins[p.g][best]||0))best=q}b=best;n=bins[p.g][b]||0}bins[p.g][b]=n+1;p.x=b*BW+BW/2;p.y=H*G[p.g]-5-n*6.5;p.st=1}
+    function step(dt){
+      if(through<30){acc+=dt;var every=.034;while(acc>every){acc-=every;spawn()}}
+      var endY=H-out.offsetHeight-6,moving=0;
+      for(var i=dots.length-1;i>=0;i--){var p=dots[i];if(p.st)continue;moving++;
+        p.y+=p.v*dt;
+        if(p.g<5&&p.y>=H*G[p.g]-5){if(through>=30||rnd()>P[p.g]){stop(p);continue}else{p.g++;if(p.g===5)through++}}
+        if(p.g===5){p.x+=(W*.5-p.x)*Math.min(1,dt*1.2)}
+        if(p.y>=endY){dots.splice(i,1);ready++;cnt.textContent=ready;out.classList.add('hit');setTimeout(function(){out.classList.remove('hit')},260)}
+      }
+      if(ready>=30&&!moving)over=true;
+    }
+    function draw(){
+      x.clearRect(0,0,W,H);
+      x.strokeStyle='#CFC8BA';x.lineWidth=1;G.forEach(function(g){var y=Math.round(H*g)-.5;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()});
+      dots.forEach(function(p){
+        x.fillStyle=p.st?'#B9B1A2':p.g>=5?'#177A45':p.g>=3?'#4E8F6B':p.g>=1?'#7C8279':'#9A958A';
+        x.beginPath();x.arc(p.x,p.y,p.st?3:p.g>=5?6:4.2,0,6.2832);x.fill()});
+    }
+    function frame(t){if(!run)return;var dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);draw();if(over){run=false;return}requestAnimationFrame(frame)}
+    size();addEventListener('resize',function(){size();draw()});
+    if(reduce||!('IntersectionObserver' in window)){for(var k=0;k<6000&&!over;k++)step(.033);draw();return}
+    new IntersectionObserver(function(en){var on=en[0].isIntersecting;if(on&&!run&&!over){run=true;last=performance.now();requestAnimationFrame(frame)}else if(!on){run=false}},{threshold:.25}).observe(box);
+  })();
+
+  /* the film plays silently once while it is on screen; one button restarts it with sound; it ends on the logo with the next steps */
+  var v=document.getElementById('explainer'),snd=document.getElementById('snd'),vend=document.getElementById('vend'),withSound=false,fin=false,HOLD=45.7;
+  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function loud(){if(window.fdTrack)window.fdTrack('film_played',{sound:true});withSound=true;fin=false;vend.hidden=true;v.muted=false;v.controls=true;v.currentTime=0;snd.classList.add('off');go()}
+  function finish(){if(fin)return;fin=true;if(window.fdTrack)window.fdTrack('film_finished',{sound:withSound});v.pause();v.controls=false;snd.classList.add('off');vend.hidden=false}
+  function watch(){if(fin||v.paused)return;if(v.currentTime>=HOLD){finish();return}requestAnimationFrame(watch)}
+  v.addEventListener('playing',function(){requestAnimationFrame(watch)});
+  v.addEventListener('ended',function(){try{v.currentTime=HOLD}catch(e){}finish()});
+  snd.addEventListener('click',loud);document.getElementById('vagain').addEventListener('click',loud);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){var on=en[0].isIntersecting;
+    if(on){if(!fin&&!reduce&&(!withSound||v.currentTime>0))go()}else if(!fin){v.pause()}},{threshold:.4}).observe(v)}
+  document.querySelectorAll('[data-film]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+    document.getElementById('film').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});loud();});});
+
+  /* what your team sells: pick one and the account changes; pick a person and the opening line changes */
+  var M=[{"k": "Support software", "co": "Example Retail BV", "sec": "Online retail, Netherlands", "ch": "Launched next-day delivery.", "chs": "Retail news site, 6 days ago", "ev": "Its help page tells customers that order queries are answered “by email within five working days”.", "evs": "Company website", "p": [{"n": "Sam Example", "t": "Head of Customer Service", "s": "Named on the company’s own site", "o": "<mark class=\"m1\">Example Retail has launched next day delivery</mark>, yet <mark class=\"m2\">its help page says order queries are answered by email within a working week</mark>, and <mark class=\"m3\">Example Support helps retailers answer customer service queries</mark>, so <mark class=\"m4\">who answers a customer whose parcel arrives before the reply does?</mark>"}, {"n": "Alex Sample", "t": "Operations Director", "s": "Named in the company’s annual report", "o": "<mark class=\"m1\">Example Retail now delivers the next day</mark>, yet <mark class=\"m2\">its help page tells customers order queries are answered by email within a working week</mark>, and <mark class=\"m3\">Example Support helps retailers handle customer service queries</mark>, so <mark class=\"m4\">how does the operation keep replies moving as fast as the vans?</mark>"}, {"n": "Jo Sample", "t": "Head of Ecommerce", "s": "Named in a trade press interview", "o": "<mark class=\"m1\">Next day delivery is live at Example Retail</mark> while <mark class=\"m2\">its help page says order queries get an email reply within a working week</mark>, and <mark class=\"m3\">Example Support helps ecommerce teams answer customer queries</mark>, so <mark class=\"m4\">who looks after the shopper whose parcel beats the reply?</mark>"}]}, {"k": "Managed security", "co": "Example Logistics Ltd", "sec": "Logistics, United Kingdom", "ch": "Won the contract to deliver medicines overnight for a hospital group.", "chs": "Trade press, 3 days ago", "ev": "Its advert for two security analysts says the firm has “no out-of-hours cover today”.", "evs": "Careers page", "p": [{"n": "Alex Sample", "t": "Chief Information Security Officer", "s": "Named in the company’s annual report", "o": "<mark class=\"m1\">Example Logistics has won the overnight medicines contract for a hospital group</mark> while <mark class=\"m2\">its security analyst advert says the firm has no out of hours cover</mark>, and <mark class=\"m3\">Example Security helps companies with security monitoring outside office hours</mark>, so <mark class=\"m4\">who watches the network overnight?</mark>"}, {"n": "Jo Sample", "t": "Head of IT", "s": "Named on the company’s own site", "o": "<mark class=\"m1\">Example Logistics now delivers medicines overnight for a hospital group</mark>, but <mark class=\"m2\">its security analyst advert says there is no out of hours cover</mark>, and <mark class=\"m3\">Example Security helps IT teams with monitoring after hours</mark>, so <mark class=\"m4\">who sees an alert raised in the middle of the night?</mark>"}, {"n": "Sam Example", "t": "Chief Technology Officer", "s": "Named at Companies House", "o": "<mark class=\"m1\">Example Logistics has won a hospital group’s overnight medicines contract</mark>, yet <mark class=\"m2\">its advert for security analysts says the firm has no out of hours cover</mark>, and <mark class=\"m3\">Example Security helps technology leaders with monitoring outside office hours</mark>, so <mark class=\"m4\">who answers for the network after dark?</mark>"}]}, {"k": "Compliance software", "co": "Example Payments Ltd", "sec": "Payments, United Kingdom", "ch": "Authorised by the Financial Conduct Authority as an electronic money institution.", "chs": "Regulator’s register, 5 days ago", "ev": "Its latest filed accounts say customer checks are “carried out manually by the compliance team”.", "evs": "Filed accounts", "p": [{"n": "Jo Sample", "t": "Head of Compliance", "s": "Named on the regulator’s register", "o": "<mark class=\"m1\">Example Payments is authorised as an electronic money institution</mark> while <mark class=\"m2\">its filed accounts say customer checks are carried out manually by the compliance team</mark>, and <mark class=\"m3\">Example Compliance helps compliance teams with customer checks</mark>, so <mark class=\"m4\">who handles those checks as the customer base grows?</mark>"}, {"n": "Sam Example", "t": "Chief Operating Officer", "s": "Named at Companies House", "o": "<mark class=\"m1\">Example Payments has been authorised as an electronic money institution</mark>, yet <mark class=\"m2\">its filed accounts say the compliance team carries out customer checks manually</mark>, and <mark class=\"m3\">Example Compliance helps payment firms with customer checks</mark>, so <mark class=\"m4\">how do those checks keep up as new customers sign up?</mark>"}, {"n": "Alex Sample", "t": "Chief Financial Officer", "s": "Named in the filed accounts", "o": "<mark class=\"m1\">Example Payments is authorised by the regulator as an electronic money institution</mark> while <mark class=\"m2\">its filed accounts say the compliance team checks customers by hand</mark>, and <mark class=\"m3\">Example Compliance helps finance leaders see what customer checks cost</mark>, so <mark class=\"m4\">how is that work costed as customer numbers grow?</mark>"}]}, {"k": "Sales forecasting", "co": "Example Software Ltd", "sec": "B2B software, United Kingdom", "ch": "Bought a rival software firm.", "chs": "Press release, 4 days ago", "ev": "In a trade press interview, its finance director says the forecast is “still built in spreadsheets every Monday”.", "evs": "Trade press", "p": [{"n": "Sam Example", "t": "Chief Revenue Officer", "s": "Named in the press release", "o": "<mark class=\"m1\">Example Software has acquired a rival software firm</mark> while <mark class=\"m2\">its finance director told the trade press the forecast is built in spreadsheets each week</mark>, and <mark class=\"m3\">Example Forecasting helps revenue leaders keep one sales forecast</mark>, so <mark class=\"m4\">who decides which spreadsheet wins once both pipelines are merged?</mark>"}, {"n": "Jo Sample", "t": "Head of Revenue Operations", "s": "Named on the company’s own site", "o": "<mark class=\"m1\">Example Software has bought a rival software firm</mark>, yet <mark class=\"m2\">its finance director told the trade press the forecast is built in spreadsheets each week</mark>, and <mark class=\"m3\">Example Forecasting helps revenue operations teams build a single forecast</mark>, so <mark class=\"m4\">how do both sets of deals reach it?</mark>"}, {"n": "Alex Sample", "t": "Sales Director", "s": "Named at Companies House", "o": "<mark class=\"m1\">A rival software firm now belongs to Example Software</mark> while <mark class=\"m2\">its finance director told the trade press the forecast is built in spreadsheets each week</mark>, and <mark class=\"m3\">Example Forecasting helps sales leaders trust a single forecast</mark>, so <mark class=\"m4\">who calls the forecast when both teams disagree?</mark>"}]}, {"k": "Cloud cost software", "co": "Example Travel Ltd", "sec": "Online travel, Ireland", "ch": "Moved its booking platform to the public cloud.", "chs": "Its cloud provider’s announcement, 6 days ago", "ev": "Its engineering blog says cloud bills are “checked by hand at the end of each quarter”.", "evs": "Company blog", "p": [{"n": "Sam Example", "t": "Head of Platform Engineering", "s": "Named on the company’s own site", "o": "<mark class=\"m1\">Example Travel has moved its booking platform onto the public cloud</mark>, yet <mark class=\"m2\">its engineering blog says cloud bills are checked by hand at quarter end</mark>, and <mark class=\"m3\">Example Spend helps platform teams track cloud spend</mark>, so <mark class=\"m4\">who spots a runaway service before the quarter closes?</mark>"}, {"n": "Alex Sample", "t": "Chief Financial Officer", "s": "Named on the Irish companies register", "o": "<mark class=\"m1\">Example Travel’s booking platform has moved to the public cloud</mark> while <mark class=\"m2\">its engineering blog says the cloud bills get checked by hand once a quarter</mark>, and <mark class=\"m3\">Example Spend helps finance teams keep track of cloud bills</mark>, so <mark class=\"m4\">who explains a surprise invoice at quarter end?</mark>"}, {"n": "Jo Sample", "t": "Engineering Manager", "s": "Named on the company’s engineering blog", "o": "<mark class=\"m1\">Example Travel has put its bookings on the public cloud</mark>, while <mark class=\"m2\">its engineering blog says cloud bills are checked by hand each quarter</mark>, and <mark class=\"m3\">Example Spend helps engineering managers track cloud spend</mark>, so <mark class=\"m4\">how does a squad learn what a new feature costs to run?</mark>"}]}, {"k": "Payroll for staff abroad", "co": "Example Robotics Ltd", "sec": "Robotics, United Kingdom", "ch": "Opened an engineering site in Poland.", "chs": "Business news, 4 days ago", "ev": "Its advert for a finance assistant in Kraków lists “preparing monthly payroll in spreadsheets”.", "evs": "Careers page", "p": [{"n": "Alex Sample", "t": "Finance Director", "s": "Named at Companies House", "o": "<mark class=\"m1\">Example Robotics has opened an engineering site in Poland</mark>, yet <mark class=\"m2\">its advert for a Kraków finance assistant lists preparing monthly payroll in spreadsheets</mark>, and <mark class=\"m3\">Example Payroll helps UK companies with payroll abroad</mark>, so <mark class=\"m4\">how does finance check a Polish pay run built in a spreadsheet?</mark>"}, {"n": "Jo Sample", "t": "Head of People", "s": "Named on the company’s own site", "o": "<mark class=\"m1\">Example Robotics now has an engineering site in Poland</mark>, yet <mark class=\"m2\">its advert for a finance assistant in Kraków lists preparing monthly payroll in spreadsheets</mark>, and <mark class=\"m3\">Example Payroll helps people teams pay staff abroad</mark>, so <mark class=\"m4\">who answers a Polish engineer whose first payslip looks wrong?</mark>"}, {"n": "Sam Example", "t": "Chief Operating Officer", "s": "Named at Companies House", "o": "<mark class=\"m1\">An engineering site in Poland is open at Example Robotics</mark> while <mark class=\"m2\">its Kraków finance assistant advert lists preparing monthly payroll in spreadsheets</mark>, and <mark class=\"m3\">Example Payroll helps UK companies run payroll abroad</mark>, so <mark class=\"m4\">who owns Polish payroll as the new site takes on staff?</mark>"}]}],q=document.getElementById('queue'),sheet=document.getElementById('sheet'),ppl=document.getElementById('ppl'),hand=document.querySelector('.cta i').innerHTML,cur=0,per=0;
+  function set(id,t){document.getElementById(id).textContent=t}
+  function person(k,focus){per=k;var p=M[cur].p[k];
+    [].forEach.call(ppl.children,function(b,j){b.setAttribute('aria-checked',j===k?'true':'false');b.tabIndex=j===k?0:-1;if(j===k&&focus)b.focus()});
+    set('c-to','To the '+p.t);document.getElementById('c-op').innerHTML=p.o}
+  function people(m){ppl.textContent='';m.p.forEach(function(p,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');
+    var n=document.createElement('span'),nb=document.createElement('b');nb.textContent=p.n;n.appendChild(nb);n.appendChild(document.createTextNode(', '+p.t));b.appendChild(n);
+    var sm=document.createElement('small');sm.textContent=p.s;b.appendChild(sm);
+    b.addEventListener('click',function(){halt();pick(k)});ppl.appendChild(b)})}
+  function fillAll(m,k){set('c-co',m.co);set('c-sec',m.sec);set('c-ch',m.ch);set('c-chs',m.chs);set('c-ev',m.ev);set('c-evs',m.evs);people(m);person(k)}
+  function pick(k,focus){if(reduce){person(k,focus);return}sheet.classList.add('sp');setTimeout(function(){person(k,focus);sheet.classList.remove('sp')},180)}
+  var ex=document.getElementById('ex'),own=document.getElementById('own'),mine=false;
+  function mark(i,focus){[].forEach.call(q.children,function(b,j){b.setAttribute('aria-checked',j===i?'true':'false');b.tabIndex=j===i?0:-1;if(j===i&&focus)b.focus()})}
+  function yours(focus){mine=true;mark(M.length,focus);function sw(){ex.hidden=true;own.hidden=false;sheet.classList.remove('sw')}
+    if(reduce){sw()}else{sheet.classList.add('sw');setTimeout(sw,220)}}
+  function show(i,focus){
+    cur=i;var m=M[i];mine=false;mark(i,focus);ex.hidden=false;own.hidden=true;
+    if(reduce){fillAll(m,0)}else{sheet.classList.add('sw');setTimeout(function(){fillAll(m,0);sheet.classList.remove('sw')},220)}
+  }
+  M.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',i===0?'true':'false');b.tabIndex=i===0?0:-1;
+    var s=document.createElement('span');s.textContent=m.k;b.appendChild(s);var k=document.createElement('i');k.innerHTML=hand;k.setAttribute('aria-hidden','true');b.appendChild(k);
+    b.addEventListener('click',function(){halt();show(i)});q.appendChild(b)});
+  (function(){var b=document.createElement('button');b.type='button';b.className='yours';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.tabIndex=-1;
+    var s=document.createElement('span');s.textContent='Your own market';b.appendChild(s);var k=document.createElement('i');k.innerHTML=hand;k.setAttribute('aria-hidden','true');b.appendChild(k);
+    b.addEventListener('click',function(){halt();yours()});q.appendChild(b)})();
+  
+  own.addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('o-err'),ok=document.getElementById('o-ok'),btn=own.querySelector('button[type=submit]'),label=btn.firstChild;
+    if(!own.checkValidity()){own.classList.add('tried');err.textContent='Please fill in all six boxes.';err.hidden=false;ok.hidden=true;var f=own.querySelector(':invalid');if(f)f.focus();return}
+    err.hidden=true;var v=function(n){return (own.elements[n].value||'').trim()},subject='Sample request: '+v('agency'),lines=['Request for 3 sample RQLs',''],data={access_key:'1db6ab9e-0094-4ff6-892d-78953c690be8',subject:subject,botcheck:false};
+    [['name','Name'],['email','Work email'],['agency','Company'],['sells','What is being sold'],['profile','Who it is sold to'],['titles','Job titles to call']].forEach(function(r){lines.push(r[1]+': '+v(r[0]));data[r[1]]=v(r[0])});
+    if(own.elements.call&&own.elements.call.checked){lines.push('Call: yes, wants a short call');data['Call']='Yes, wants a short call'}
+    data.email=v('email');data['Asking for']='Request for 3 sample RQLs';data['Sent from']='Home page';
+    btn.disabled=true;label.textContent='Sending';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    .then(function(r){if(r.status!==200)throw new Error('not sent');if(window.fdTrack)window.fdTrack('sample_form_submitted',{asked_for:'sample',from:'home'},true);label.textContent='Sent';setTimeout(function(){window.location.href='/thanks.html'},250)})
+    .catch(function(){btn.disabled=false;label.textContent='Send my request';err.textContent='That did not send. We have opened it in your email app instead, or you can write to contact@firstdial.co.uk.';err.hidden=false;
+      window.location.href='mailto:contact@firstdial.co.uk?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'))})});
+
+  /* hold the sheet at its tallest state, so the page below does not move as it steps */
+  function fit(){var kc=cur,kp=per,mx=0;sheet.style.minHeight='';M.forEach(function(m,i){cur=i;people(m);set('c-co',m.co);set('c-ch',m.ch);set('c-chs',m.chs);set('c-ev',m.ev);set('c-evs',m.evs);m.p.forEach(function(p,k){person(k);mx=Math.max(mx,sheet.offsetHeight)})});
+    cur=kc;fillAll(M[kc],kp);sheet.style.minHeight=mx+'px'}
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  var fw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==fw){fw=window.innerWidth;fit()}});
+  /* it steps by itself every three seconds: through the three people, then on to the next account, until the visitor picks */
+  var auto=null,stopped=reduce;
+  function halt(){stopped=true;if(auto){clearInterval(auto);auto=null}}
+  function step(){if(per<M[cur].p.length-1)pick(per+1);else show((cur+1)%M.length)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){
+    if(en[0].isIntersecting&&!stopped){if(!auto)auto=setInterval(step,3000)}
+    else if(auto){clearInterval(auto);auto=null}},{threshold:.3}).observe(document.getElementById('what'))}
+  function keys(box,n,get,go){box.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!d)return;e.preventDefault();halt();go((get()+d+n())%n(),true)})}
+  keys(q,function(){return M.length+1},function(){return mine?M.length:cur},function(i,f){if(i===M.length)yours(f);else show(i,f)});
+  keys(ppl,function(){return M[cur].p.length},function(){return per},pick);
+})();
+</script>
 <script src="/assets/analytics.js?v=2" defer></script>
-<script src="/assets/site.js?v=72" defer></script>
 </body>
 </html>
