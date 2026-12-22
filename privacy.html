@@ -43,9 +43,9 @@ h1,h2,h3,p{margin:0}
 
 /* first screen */
 .hero{position:relative;height:calc(100*var(--u));overflow:hidden}
-.num{position:absolute;left:calc(var(--side) + 2.2vw);top:calc(19*var(--u));font-family:Unbounded;font-weight:500;font-size:calc(66*var(--u));line-height:1;letter-spacing:-.07em;color:var(--signal);z-index:1;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
-.obj{position:absolute;left:calc(var(--side) + 2.2vw + 20.5*var(--u));top:calc(6*var(--u));height:calc(54.2*var(--u));z-index:2;transform:rotate(-17deg);filter:drop-shadow(30px 36px 28px rgba(40,30,10,.32)) drop-shadow(4px 6px 5px rgba(40,30,10,.35));transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.9,.25,1);will-change:transform}
-.right{position:absolute;right:calc(var(--side) + var(--pad));top:calc(26.7*var(--u));height:calc(50*var(--u));width:clamp(calc(50*var(--u)),32vw,calc(56*var(--u)));z-index:3;display:flex;flex-direction:column}
+.num{position:absolute;left:calc(var(--side) + 2.2vw);top:calc(24*var(--u));font-family:Unbounded;font-weight:500;font-size:calc(66*var(--u));line-height:1;letter-spacing:-.07em;color:var(--signal);z-index:1;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
+.obj{position:absolute;left:calc(var(--side) + 2.2vw + 20.5*var(--u));top:calc(11*var(--u));height:calc(54.2*var(--u));z-index:2;transform:rotate(-17deg);filter:drop-shadow(30px 36px 28px rgba(40,30,10,.32)) drop-shadow(4px 6px 5px rgba(40,30,10,.35));transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.9,.25,1);will-change:transform}
+.right{position:absolute;right:calc(var(--side) + var(--pad));top:calc(31.7*var(--u));height:calc(50*var(--u));width:clamp(calc(50*var(--u)),32vw,calc(56*var(--u)));z-index:3;display:flex;flex-direction:column}
 .hero h1{font-size:calc(5*var(--u))}
 .hook{font-size:1.06rem;line-height:1.42;margin:1.3rem 0 0;color:var(--muted)}
 .led{list-style:none;margin:.8rem 0 0;padding:0}
@@ -68,7 +68,7 @@ h1,h2,h3,p{margin:0}
 .wat span{line-height:1.15}.wat b{display:block;font-weight:700}
 .wat:hover i{background:var(--ink)}.wat:hover svg{fill:#fff}
 .src{font-size:.8rem;color:var(--muted)}
-.hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(82.3*var(--u));z-index:3}
+.hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(87.3*var(--u));z-index:3}
 /* entrance: rows wipe in as the number climbs */
 .led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
 .led li.x{clip-path:inset(0)}
@@ -152,7 +152,7 @@ body.pre .obj{opacity:0;transform:translateY(-40px) rotate(-26deg)}
 .ppl button[aria-checked=true]::before{background:var(--signal);border-color:var(--signal)}
 .ppl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sheet .say .to{display:block;font-size:.84rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-bottom:.45rem}
-#c-op,#c-to{transition:opacity .2s ease}.sheet.sp #c-op,.sheet.sp #c-to{opacity:.15}
+.op3,#c-to{transition:opacity .2s ease}.sheet.sp .op3,.sheet.sp #c-to{opacity:.15}
 .built.whole{margin-top:2rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .queue button.yours{color:var(--signal)}.queue button.yours:hover,.queue button.yours[aria-checked=true]{color:var(--signal)}
@@ -297,6 +297,21 @@ mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-colo
   .fears{grid-template-columns:1fr;gap:1.6rem;margin-top:3.5rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* the account card: facts first, then the opener as three labelled lines */
+.op3{margin-top:.1rem}
+.op3 p,.ifeng p{margin:0}
+.ol{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);line-height:1.3;margin:.95rem 0 .2rem!important}
+.op3 .ol:first-child{margin-top:0!important}
+.op3 p:not(.ol){font-size:1.2rem;line-height:1.38;font-weight:520;letter-spacing:-.01em}
+.op3 p.ask{color:var(--signal);font-weight:650}
+.ifeng{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.2rem}
+.ifeng button{all:unset;cursor:pointer;font-size:.92rem;font-weight:620;letter-spacing:0;padding:.7rem 0 .3rem;display:flex;align-items:center;gap:.55rem}
+.ifeng button::before{content:"+";display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;border:1.5px solid var(--signal);color:var(--signal);font-weight:600;font-size:.95rem;line-height:1}
+.ifeng button[aria-expanded=true]::before{content:"\2212"}
+.ifeng button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ifeng p:not(.ol){font-size:1rem;line-height:1.5;font-weight:480;letter-spacing:0}
+@media(max-width:900px){.op3 p:not(.ol){font-size:1.08rem}}
 
 
 /* ===== inner pages ===== */
@@ -509,6 +524,18 @@ main .sec:not(#helps) .big3 h3{color:var(--signal)}
 .std .fineline{margin-top:3rem}
 @media(max-width:900px){.nb{white-space:normal}.std3,.back3{grid-template-columns:1fr}.std3 li{border-left:0;border-top:1px solid var(--line);padding:1.8rem 1.4rem}.std3 li:first-child{border-top:0}.std3 svg{width:2.4rem;height:2.4rem;margin-bottom:1rem}.back3{gap:0}.back3 li{padding:1.6rem 0;border-bottom:1px solid var(--line)}}
 .rule2 .nb{color:var(--ink)}
+
+/* 22 Dec: opener as three labelled lines (find, fit, ask) */
+.op3 p{margin:0}
+.ol{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);line-height:1.3;margin:.95rem 0 .2rem!important;max-width:none}
+.op3 .ol:first-child{margin-top:0!important}
+.op3 p:not(.ol){font-size:1.2rem;line-height:1.38;font-weight:520;letter-spacing:-.01em;color:var(--ink);max-width:none}
+.op3 p.ask{color:var(--signal);font-weight:650}
+.sheet .ang{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}.sheet .ang .to{margin-bottom:.7rem}
+.vs .op3{margin-top:1.4rem}.vs .op3 p:not(.ol){font-size:clamp(1.2rem,1.7vw,1.7rem);margin-top:0}.vs .op3 .ol{color:var(--muted)}
+@media(max-width:900px){.op3 p:not(.ol){font-size:1.08rem}}
+
+.xl td.say{min-width:22rem}.xl td.say.s2{min-width:15rem}.xl td.ask{color:var(--signal);font-weight:650}.xl table{min-width:236rem}
 </style>
 </head>
 <body class="inner">
