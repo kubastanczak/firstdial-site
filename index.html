@@ -43,9 +43,9 @@ h1,h2,h3,p{margin:0}
 
 /* first screen */
 .hero{position:relative;height:calc(100*var(--u));overflow:hidden}
-.num{position:absolute;left:calc(var(--side) + 2.2vw);top:calc(19*var(--u));font-family:Unbounded;font-weight:500;font-size:calc(66*var(--u));line-height:1;letter-spacing:-.07em;color:var(--signal);z-index:1;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
-.obj{position:absolute;left:calc(var(--side) + 2.2vw + 20.5*var(--u));top:calc(6*var(--u));height:calc(54.2*var(--u));z-index:2;transform:rotate(-17deg);filter:drop-shadow(30px 36px 28px rgba(40,30,10,.32)) drop-shadow(4px 6px 5px rgba(40,30,10,.35));transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.9,.25,1);will-change:transform}
-.right{position:absolute;right:calc(var(--side) + var(--pad));top:calc(26.7*var(--u));height:calc(50*var(--u));width:clamp(calc(50*var(--u)),32vw,calc(56*var(--u)));z-index:3;display:flex;flex-direction:column}
+.num{position:absolute;left:calc(var(--side) + 2.2vw);top:calc(24*var(--u));font-family:Unbounded;font-weight:500;font-size:calc(66*var(--u));line-height:1;letter-spacing:-.07em;color:var(--signal);z-index:1;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none}
+.obj{position:absolute;left:calc(var(--side) + 2.2vw + 20.5*var(--u));top:calc(11*var(--u));height:calc(54.2*var(--u));z-index:2;transform:rotate(-17deg);filter:drop-shadow(30px 36px 28px rgba(40,30,10,.32)) drop-shadow(4px 6px 5px rgba(40,30,10,.35));transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.9,.25,1);will-change:transform}
+.right{position:absolute;right:calc(var(--side) + var(--pad));top:calc(31.7*var(--u));height:calc(50*var(--u));width:clamp(calc(50*var(--u)),32vw,calc(56*var(--u)));z-index:3;display:flex;flex-direction:column}
 .hero h1{font-size:calc(5*var(--u))}
 .hook{font-size:1.06rem;line-height:1.42;margin:1.3rem 0 0;color:var(--muted)}
 .led{list-style:none;margin:.8rem 0 0;padding:0}
@@ -68,7 +68,7 @@ h1,h2,h3,p{margin:0}
 .wat span{line-height:1.15}.wat b{display:block;font-weight:700}
 .wat:hover i{background:var(--ink)}.wat:hover svg{fill:#fff}
 .src{font-size:.8rem;color:var(--muted)}
-.hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(82.3*var(--u));z-index:3}
+.hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(87.3*var(--u));z-index:3}
 /* entrance: rows wipe in as the number climbs */
 .led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
 .led li.x{clip-path:inset(0)}
