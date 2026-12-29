@@ -70,10 +70,12 @@ h1,h2,h3,p{margin:0}
 .src{font-size:.8rem;color:var(--muted)}
 .hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(87.3*var(--u));z-index:3}
 /* entrance: rows wipe in as the number climbs */
-.led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
-.led li.x{clip-path:inset(0)}
+.led li{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+body.pre .led li{clip-path:inset(0 100% 0 0)}
+body.pre .led li.x{clip-path:inset(0)}
 .why,.acts{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 body.pre .why,body.pre .hero .acts{opacity:0;transform:translateY(10px)}
+body.wait .num{opacity:0}
 body.pre .obj{opacity:0;transform:translateY(-40px) rotate(-26deg)}
 
 /* shared section pieces */
@@ -654,7 +656,7 @@ main .sec:not(#helps) .big3 h3{color:var(--signal)}
 <main>
 <section class="ph plain tall"><div class="in"><div class="pt"><p class="label">Request received</p><h1 class="xl">Thank you. It is with us.</h1><p class="lede">We reply within one working day, to the email address you gave. If RQLs will help, your 3 samples arrive within two working days.</p><p class="lede">While you wait, see what a weekly drop looks like, or try the one-minute game.</p><div class="bandacts top2"><a class="cta " href="/sample-drop.html">See a sample drop<i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a><a class="tl" href="/find.html">Play Find the RQL</a></div></div></div></section>
 </main>
-<footer class="foot" id="foot"><span>© 2026 First Dial</span><nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
+<footer class="foot" id="foot"><span>© First Dial</span><nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
 <script>
 (function(){var t=document.querySelector('.top'),m=t&&t.querySelector('.menu'),n=document.getElementById('mnav');if(!m||!n)return;
 function set(o){t.classList.toggle('open',o);m.setAttribute('aria-expanded',o?'true':'false');m.textContent=o?'Close':'Menu'}

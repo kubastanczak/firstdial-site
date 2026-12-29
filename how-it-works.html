@@ -70,10 +70,12 @@ h1,h2,h3,p{margin:0}
 .src{font-size:.8rem;color:var(--muted)}
 .hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(87.3*var(--u));z-index:3}
 /* entrance: rows wipe in as the number climbs */
-.led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
-.led li.x{clip-path:inset(0)}
+.led li{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+body.pre .led li{clip-path:inset(0 100% 0 0)}
+body.pre .led li.x{clip-path:inset(0)}
 .why,.acts{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 body.pre .why,body.pre .hero .acts{opacity:0;transform:translateY(10px)}
+body.wait .num{opacity:0}
 body.pre .obj{opacity:0;transform:translateY(-40px) rotate(-26deg)}
 
 /* shared section pieces */
@@ -670,7 +672,7 @@ main .sec:not(#helps) .big3 h3{color:var(--signal)}
 <li><h3><em>More</em> than one way in</h3><p><b>Up to three roles to reach per account</b>, in call order, starting with the one that owns the problem. Where a public source names the person, the name is in the file. Where it does not, you get the exact role and a search line for your own data tool.</p></li>
 </ul></div></section><section class="sec deep" id="fit"><div class="in"><p class="label">Who it is for</p><h2 class="h2 w">Built for sales teams that prospect by phone.</h2><div class="cols2"><div class="col2 "><h3>A good fit</h3><ul><li><span><b>Sales agencies and in-house sales teams</b> that win meetings by phone.</span></li><li><span><b>A new market, product or client,</b> where the first weeks have to show results.</span></li><li><span><b>A team short of conversations,</b> that needs a better reason to ring.</span></li><li><span><b>Teams with their own data tool</b> for phone numbers and emails.</span></li></ul></div><div class="col2 no"><h3>Not a fit</h3><ul><li><span><b>You need contact data.</b> We do not supply phone numbers or emails.</span></li><li><span><b>You need thousands of rows.</b> We research 30 accounts a month per market.</span></li><li><span><b>The offer is the problem.</b> If prospects hear the pitch and say no, a better list will not fix it.</span></li></ul></div></div></div></section><section class="sec" id="try"><div class="in"><h2 class="ub"><span>Ready to try it</span><span>on one market?</span></h2><div class="offer"><p>Tell us about one market you sell into and we will research 3 sample RQLs for it, free.</p><div class="bandacts"><a class="cta dark" href="/contact.html#sample">Tell us your market<i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a><a class="tl light" href="/pricing.html">See prices</a></div></div></div></section>
 </main>
-<footer class="foot" id="foot"><span>© 2026 First Dial</span><nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
+<footer class="foot" id="foot"><span>© First Dial</span><nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
 <script>(function(){var l=document.getElementById('tlist'),s=document.getElementById('tsheet');if(!l)return;function on(t){[].forEach.call(s.querySelectorAll('.row'),function(r){r.classList.toggle('dim',t!=null&&r.getAttribute('data-t')!==t)});[].forEach.call(l.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)})}
 [].forEach.call(l.querySelectorAll('button'),function(b){var t=b.getAttribute('data-t');b.addEventListener('mouseenter',function(){on(t)});b.addEventListener('focus',function(){on(t)});b.addEventListener('click',function(){on(t)})});l.addEventListener('mouseleave',function(){on(null)})})();
 (function(){var t=document.querySelector('.top'),m=t&&t.querySelector('.menu'),n=document.getElementById('mnav');if(!m||!n)return;

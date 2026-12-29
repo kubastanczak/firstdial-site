@@ -70,10 +70,12 @@ h1,h2,h3,p{margin:0}
 .src{font-size:.8rem;color:var(--muted)}
 .hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(87.3*var(--u));z-index:3}
 /* entrance: rows wipe in as the number climbs */
-.led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
-.led li.x{clip-path:inset(0)}
+.led li{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+body.pre .led li{clip-path:inset(0 100% 0 0)}
+body.pre .led li.x{clip-path:inset(0)}
 .why,.acts{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 body.pre .why,body.pre .hero .acts{opacity:0;transform:translateY(10px)}
+body.wait .num{opacity:0}
 body.pre .obj{opacity:0;transform:translateY(-40px) rotate(-26deg)}
 
 /* shared section pieces */
@@ -669,7 +671,7 @@ main .sec:not(#helps) .big3 h3{color:var(--signal)}
 <footer>Prefer to write your own? <a href="mailto:contact@firstdial.co.uk?subject=First%20Dial%3A%20a%20market%20to%20look%20at">contact@firstdial.co.uk</a></footer>
 </form></div></section>
 </main>
-<footer class="foot" id="foot"><span>© 2026 First Dial</span><nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
+<footer class="foot" id="foot"><span>© First Dial</span><nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/questions.html">Questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy notice</a></nav></footer>
 <script>(function(){var f=document.getElementById('brief');if(!f)return;var err=document.getElementById('brief-err'),ok=document.getElementById('brief-ok'),H=document.getElementById('want-h'),P=document.getElementById('want-p');
 var W={sample:['Get 3 sample RQLs free.','Tell us about one market you sell into. We reply within one working day. If RQLs will help, your 3 samples arrive within two working days. Nothing to sign. One free sample for each business that asks.'],
 trial:['Ask about a trial batch.','Tell us about your market. We reply within one working day, and we test your brief before anything is paid. Sending this form commits you to nothing.'],
