@@ -70,10 +70,12 @@ h1,h2,h3,p{margin:0}
 .src{font-size:.8rem;color:var(--muted)}
 .hero>.src{position:absolute;left:calc(var(--side) + 5.2vw);top:calc(87.3*var(--u));z-index:3}
 /* entrance: rows wipe in as the number climbs */
-.led li{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
-.led li.x{clip-path:inset(0)}
+.led li{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+body.pre .led li{clip-path:inset(0 100% 0 0)}
+body.pre .led li.x{clip-path:inset(0)}
 .why,.acts{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 body.pre .why,body.pre .hero .acts{opacity:0;transform:translateY(10px)}
+body.wait .num{opacity:0}
 body.pre .obj{opacity:0;transform:translateY(-40px) rotate(-26deg)}
 
 /* shared section pieces */
