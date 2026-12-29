@@ -386,6 +386,77 @@ mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-colo
   .mnav a[aria-current]{color:#177A45}
 }
 
+/* phones, direction A "the poster" (29 Dec): one idea a screen, each screen at least one screen tall with its content in the middle */
+@media(max-width:700px){
+  :root{--gap:1.5rem;--btn:calc(4.3rem + env(safe-area-inset-bottom))}
+  .sec{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:var(--gap) var(--pad) calc(var(--gap) + var(--btn))}
+  .sheet .row dt{font-size:.8rem;font-weight:650;color:var(--muted)}
+  .ol{font-size:.8rem}
+  .sec>.in{width:100%;margin:0}
+  /* the four wasted dials */
+  .ledm .in{display:flex;flex-direction:column}
+  .ledm .label{order:0;margin:0}
+  .ledm .led.hl{order:1;margin-top:.5rem}
+  .ledm .hook{order:2;margin:1.1rem 0 0;font-size:.95rem;line-height:1.4;color:var(--muted)}
+  .ledm .why{display:none}
+  .led.hl li{display:block;padding:.85rem 0 .8rem}
+  .led.hl li:last-child{border-bottom:1px solid var(--line)}
+  .led.hl q{display:block;font-size:clamp(1.4rem,6.9vw,1.7rem);font-weight:700;line-height:1.08}
+  .led.hl s{display:none}
+  .led.hl span{margin-top:.5rem;font-size:.95rem}
+  /* the film */
+  #film .h2{font-size:1.9rem}
+  #film{padding-top:var(--gap);padding-bottom:calc(var(--gap) + var(--btn))}
+  /* one account, readable */
+  #what .h2{font-size:1.75rem}
+  #what .sub,#what .built,#what .turn{display:none}
+  #what .same{gap:1.1rem}
+  .queue{margin-top:1.1rem}
+  .sheet{background:none;box-shadow:none;padding:0;border-radius:0;min-height:0!important}
+  .sheet header{padding-bottom:1rem}
+  .sheet h3{font-size:1.75rem;font-weight:700}
+  .sheet .row{padding:.9rem 0}
+  .op3 p:not(.ol){font-size:1.2rem;line-height:1.32}
+  .op3 p.ask{font-size:1.45rem;line-height:1.18;font-weight:700;letter-spacing:-.015em}
+  .sheet footer{margin-top:.2rem;border-top:0}
+  /* the proof as two numbers */
+  #proof{padding:0;display:block}
+  #proof .proofrow{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:100vh;min-height:100svh}
+  #proof .chart{display:contents}
+  #proof .col{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad);box-sizing:border-box}
+  #proof .col i{display:none}
+  #proof .col b{position:static;order:2;font-size:clamp(4.6rem,27vw,7rem);color:#9A948A;margin-top:.5rem}
+  #proof .col span{order:1;border:0;padding:0;min-height:0;font-size:.95rem;color:var(--muted)}
+  #proof .col:not(.win){order:1;flex:1 1 0;padding-top:2rem;padding-bottom:1.8rem}
+  #proof .col.win{order:2;background:var(--signal);padding-top:2rem}
+  #proof .col.win b{color:#fff;font-size:clamp(5.6rem,34vw,8.6rem)}
+  #proof .col.win span{color:rgba(255,255,255,.88)}
+  #proof .proofrow>div:first-child{order:3;flex:1.25 1 0;background:var(--signal);color:#fff;padding:1.3rem var(--pad) 2.2rem}
+  #proof .h2{font-size:1.5rem;line-height:1.14}
+  #proof .sub{font-size:.95rem;margin-top:.7rem;color:rgba(255,255,255,.88)}
+  #proof .src{color:rgba(255,255,255,.8);margin-top:.9rem}
+  /* what you get, as four numbers */
+  #how .eng,#how .prom{display:none}
+  #how h2.ub{font-size:1.65rem}
+  .nums{display:flex;flex-direction:column;margin-top:1.2rem;padding-top:0}
+  .nums>div{display:grid;grid-template-columns:8.6rem 1fr;align-items:center;column-gap:.6rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .nums>div:last-child{order:-1}
+  .nums>div:nth-child(3){border-bottom:0;padding-bottom:0}
+  .nums b{font-size:3.5rem;color:var(--ink)}
+  .nums>div:last-child b{color:var(--signal)}
+  .nums span{margin:0;font-size:1rem;max-width:none}
+  /* the ask fills the screen */
+  #try{padding-top:2.2rem;padding-bottom:2.2rem}
+  #try .ub{font-size:clamp(1.7rem,8.7vw,2.4rem)}
+  #try .offer{margin-top:1.3rem;gap:1.3rem}
+  #try .offer p{font-size:1.02rem}
+  #try .cta.dark{height:3.7rem;font-size:1.08rem;padding-left:1.4rem}
+  #try .cta.dark i{width:2.8rem;height:2.8rem}
+  #try .fears{margin-top:1.5rem}
+
+  .foot{padding-bottom:2.2rem}
+}
+
 
 /* ===== inner pages ===== */
 .top .menu{display:none}
@@ -485,6 +556,8 @@ mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-colo
 /* thanks, privacy */
 .ph.tall{min-height:calc(100vh - 6rem);display:flex;align-items:center}.ph.tall .in{width:100%}
 .ph h1.xl{font-size:clamp(2.6rem,6.4vw,6.6rem)}
+/* 29 Dec: the big heading shares the name "xl" with the sample table; keep the table's panel off it */
+.ph h1.xl{background:none;box-shadow:none;border-radius:0;overflow:visible}
 .top2{margin-top:2.4rem}
 .prose{max-width:46rem;border-top:1.5px solid var(--ink)}
 .prose h2{font-size:1.45rem;font-weight:650;letter-spacing:-.02em;margin:2.4rem 0 .6rem}
@@ -648,6 +721,50 @@ main .sec:not(#helps) .big3 h3{color:var(--signal)}
   .back3 h4{margin-top:.6rem;font-size:1.15rem}
   .cv2 h4.pfh{margin-bottom:0;padding:.2rem 0}
   .cv2 .pf.open h4.pfh{margin-bottom:.6rem}
+}
+/* 29 Dec, phones: the poster style carried to the inner pages. Each first screen fills the phone with its content in the middle, sections are centred, type and tap targets are larger. */
+@media(max-width:700px){
+  body.inner .sec{padding:2.4rem var(--pad)}
+  body.inner .sec.tight{padding-top:2.4rem}
+  body.inner .ph{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:5.2rem var(--pad) 1.4rem}
+  body.inner .ph .in{width:100%}
+  body.inner .ph.plain:not(.tall){min-height:0;display:block;padding:6.5rem var(--pad) 2.5rem}
+  body.inner .ph.dh{padding-top:4.8rem}
+  body.inner .ph.dh .big{font-size:27vw}
+  body.inner .ph .cta{max-width:100%;box-sizing:border-box}
+  body.inner .ph h1{font-size:2.2rem}
+  body.inner .ph .lede{font-size:1.06rem}
+  body.inner .h2,body.inner .state{font-size:1.85rem}
+  /* nothing smaller than comfortable reading size */
+  body.inner .label,body.inner .fig .cap,body.inner .weeks small,body.inner .rec-tag{font-size:.875rem;letter-spacing:.1em}
+  body.inner small,body.inner .sheet footer,body.inner .sheet .row dt,body.inner .ol,body.inner .to.pfh,body.inner dt,body.inner dt label,body.inner .own footer,body.inner .own footer a{font-size:.9rem}
+  body.inner .xl th,body.inner .xl td,body.inner .xl td span{font-size:.95rem}
+  body.inner .xl .grp th{font-size:.875rem}
+  /* the five tests, large */
+  .tlist button{padding:1.2rem 0}
+  .tlist b{font-size:1.75rem}
+  .tlist span{font-size:1.02rem;margin-top:.4rem}
+  .weeks b{font-size:2.1rem}
+  /* each plan is its own screen with the price large */
+  .plans{display:block;border-top:0;padding-top:0}
+  .plan{min-height:100vh;min-height:100svh;box-sizing:border-box;justify-content:center;padding:2rem 0;border-top:1.5px solid var(--ink)}
+  .plan:first-child{border-top:0}
+  .plan h3{font-size:1.5rem}
+  .plan .price{font-size:clamp(4rem,21vw,5.4rem)}
+  .plan .per{font-size:1.02rem}
+  .plan li,.plan li:last-child{font-size:1rem}
+  .plan .cta,.plan .tl{margin-top:0}
+  /* tap targets */
+  body.inner .foot nav{gap:0 1.8rem}
+  body.inner .foot nav a{display:inline-block;padding:.75rem 0}
+  body.inner .tl{padding-top:.75rem;padding-bottom:.3rem}
+  body.inner .pfh{padding-top:.6rem;padding-bottom:.6rem}
+  body.inner .pfh::after{top:calc(.6rem + .08em)}
+  body.inner .pick{padding:.7rem 0}
+  body.inner .own input:not([type=checkbox]):not([type=radio]),body.inner .own textarea{min-height:2.9rem;font-size:1.05rem}
+}
+@media(max-width:350px){
+  body.inner .ph .cta,body.inner .cta{font-size:.86rem;padding-left:1rem;gap:.7rem}
 }
 </style>
 </head>

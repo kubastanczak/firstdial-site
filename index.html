@@ -385,6 +385,77 @@ mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-colo
   .mnav a:first-child{border-top:0}
   .mnav a[aria-current]{color:#177A45}
 }
+
+/* phones, direction A "the poster" (29 Dec): one idea a screen, each screen at least one screen tall with its content in the middle */
+@media(max-width:700px){
+  :root{--gap:1.5rem;--btn:calc(4.3rem + env(safe-area-inset-bottom))}
+  .sec{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:var(--gap) var(--pad) calc(var(--gap) + var(--btn))}
+  .sheet .row dt{font-size:.8rem;font-weight:650;color:var(--muted)}
+  .ol{font-size:.8rem}
+  .sec>.in{width:100%;margin:0}
+  /* the four wasted dials */
+  .ledm .in{display:flex;flex-direction:column}
+  .ledm .label{order:0;margin:0}
+  .ledm .led.hl{order:1;margin-top:.5rem}
+  .ledm .hook{order:2;margin:1.1rem 0 0;font-size:.95rem;line-height:1.4;color:var(--muted)}
+  .ledm .why{display:none}
+  .led.hl li{display:block;padding:.85rem 0 .8rem}
+  .led.hl li:last-child{border-bottom:1px solid var(--line)}
+  .led.hl q{display:block;font-size:clamp(1.4rem,6.9vw,1.7rem);font-weight:700;line-height:1.08}
+  .led.hl s{display:none}
+  .led.hl span{margin-top:.5rem;font-size:.95rem}
+  /* the film */
+  #film .h2{font-size:1.9rem}
+  #film{padding-top:var(--gap);padding-bottom:calc(var(--gap) + var(--btn))}
+  /* one account, readable */
+  #what .h2{font-size:1.75rem}
+  #what .sub,#what .built,#what .turn{display:none}
+  #what .same{gap:1.1rem}
+  .queue{margin-top:1.1rem}
+  .sheet{background:none;box-shadow:none;padding:0;border-radius:0;min-height:0!important}
+  .sheet header{padding-bottom:1rem}
+  .sheet h3{font-size:1.75rem;font-weight:700}
+  .sheet .row{padding:.9rem 0}
+  .op3 p:not(.ol){font-size:1.2rem;line-height:1.32}
+  .op3 p.ask{font-size:1.45rem;line-height:1.18;font-weight:700;letter-spacing:-.015em}
+  .sheet footer{margin-top:.2rem;border-top:0}
+  /* the proof as two numbers */
+  #proof{padding:0;display:block}
+  #proof .proofrow{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:100vh;min-height:100svh}
+  #proof .chart{display:contents}
+  #proof .col{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad);box-sizing:border-box}
+  #proof .col i{display:none}
+  #proof .col b{position:static;order:2;font-size:clamp(4.6rem,27vw,7rem);color:#9A948A;margin-top:.5rem}
+  #proof .col span{order:1;border:0;padding:0;min-height:0;font-size:.95rem;color:var(--muted)}
+  #proof .col:not(.win){order:1;flex:1 1 0;padding-top:2rem;padding-bottom:1.8rem}
+  #proof .col.win{order:2;background:var(--signal);padding-top:2rem}
+  #proof .col.win b{color:#fff;font-size:clamp(5.6rem,34vw,8.6rem)}
+  #proof .col.win span{color:rgba(255,255,255,.88)}
+  #proof .proofrow>div:first-child{order:3;flex:1.25 1 0;background:var(--signal);color:#fff;padding:1.3rem var(--pad) 2.2rem}
+  #proof .h2{font-size:1.5rem;line-height:1.14}
+  #proof .sub{font-size:.95rem;margin-top:.7rem;color:rgba(255,255,255,.88)}
+  #proof .src{color:rgba(255,255,255,.8);margin-top:.9rem}
+  /* what you get, as four numbers */
+  #how .eng,#how .prom{display:none}
+  #how h2.ub{font-size:1.65rem}
+  .nums{display:flex;flex-direction:column;margin-top:1.2rem;padding-top:0}
+  .nums>div{display:grid;grid-template-columns:8.6rem 1fr;align-items:center;column-gap:.6rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .nums>div:last-child{order:-1}
+  .nums>div:nth-child(3){border-bottom:0;padding-bottom:0}
+  .nums b{font-size:3.5rem;color:var(--ink)}
+  .nums>div:last-child b{color:var(--signal)}
+  .nums span{margin:0;font-size:1rem;max-width:none}
+  /* the ask fills the screen */
+  #try{padding-top:2.2rem;padding-bottom:2.2rem}
+  #try .ub{font-size:clamp(1.7rem,8.7vw,2.4rem)}
+  #try .offer{margin-top:1.3rem;gap:1.3rem}
+  #try .offer p{font-size:1.02rem}
+  #try .cta.dark{height:3.7rem;font-size:1.08rem;padding-left:1.4rem}
+  #try .cta.dark i{width:2.8rem;height:2.8rem}
+  #try .fears{margin-top:1.5rem}
+
+  .foot{padding-bottom:2.2rem}
+}
 </style>
 </head>
 <body>
@@ -677,12 +748,18 @@ mark.m4{background:none;padding:0;text-decoration:underline;text-decoration-colo
   keys(ppl,function(){return M[cur].p.length},function(){return per},pick);
 })();
 
+  /* phone: put the first screen's content exactly midway between the header and the bottom of the screen */
+  (function(){var h=document.querySelector('.hero'),o=document.getElementById('hs'),t=document.querySelector('.top'),c=document.querySelector('.hero>.src');if(!h||!o||!t||!c)return;var lw=0;
+    function fit(){if(!matchMedia('(max-width:700px)').matches){h.style.removeProperty('--lift');lw=0;return}if(innerWidth===lw)return;lw=innerWidth;h.style.removeProperty('--lift');
+      var g=document.querySelector('.hero .right'),L0=parseFloat(getComputedStyle(g).marginTop)||0,above=o.offsetTop+o.offsetHeight*.028-t.offsetHeight,below=innerHeight-(c.offsetTop+c.offsetHeight);
+      h.style.setProperty('--lift',Math.max(0,L0+(below-above)/2)+'px')}
+    fit();addEventListener('resize',fit);addEventListener('load',function(){lw=0;fit()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lw=0;fit()})})();
   /* phone: pin the main button once the first one has scrolled away, and hide it where another one is on screen */
   (function(){var pin=document.getElementById('pin'),first=document.querySelector('.hero .cta');if(!pin||!first||!('IntersectionObserver' in window))return;
    var vis=new Set(),past=false;function set(){var on=past&&vis.size===0;pin.classList.toggle('on',on);pin.setAttribute('aria-hidden',on?'false':'true');pin.tabIndex=on?0:-1}
    new IntersectionObserver(function(en){past=!en[0].isIntersecting&&en[0].boundingClientRect.top<0;set()}).observe(first);
    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});set()});
-   ['#try','#foot','#own','.vend-btns'].forEach(function(q){var e=document.querySelector(q);if(e)io.observe(e)});})();
+   ['#try','#foot','#own','.vend-btns','#proof'].forEach(function(q){var e=document.querySelector(q);if(e)io.observe(e)});})();
 
 (function(){var t=document.querySelector('.top'),m=t&&t.querySelector('.menu'),n=document.getElementById('mnav');if(!m||!n)return;
 function set(o){t.classList.toggle('open',o);m.setAttribute('aria-expanded',o?'true':'false');m.textContent=o?'Close':'Menu'}
